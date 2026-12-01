@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
-import { rename, rm, stat } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, rename, rm, stat } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import type { DownloadManager } from '../download/DownloadManager.js';
 import type { LoaderId } from '../instance/InstanceManager.js';
 import { getLogger } from '../logging/Logger.js';
@@ -57,6 +58,8 @@ export interface SearchOptions {
   sort: SearchSort;
   offset: number;
   limit: number;
+  /** Modrinth project type: 'mod', 'modpack', 'resourcepack', 'shader' or 'datapack'. */
+  projectType?: 'mod' | 'modpack' | 'resourcepack' | 'shader' | 'datapack';
 }
 
 export interface SearchHit {
@@ -192,7 +195,8 @@ export class ModrinthService {
   constructor(private readonly http: Http, private readonly mods: ModManager) {}
 
   async search(options: SearchOptions): Promise<{ hits: SearchHit[]; total: number; offset: number }> {
-    const facets: string[][] = [['project_type:mod']];
+    const projectType = options.projectType ?? 'mod';
+    const facets: string[][] = [[`project_type:${projectType}`]];
     if (options.loader) facets.push([`categories:${options.loader}`]);
     if (options.gameVersion) facets.push([`versions:${options.gameVersion}`]);
     const params = new URLSearchParams({ query: options.query, index: options.sort, offset: String(options.offset), limit: String(options.limit), facets: JSON.stringify(facets) });
@@ -433,6 +437,56 @@ export class ModrinthService {
     const sha1 = await sha1File(path);
     this.hashCache.set(path, { size: info.size, mtimeMs: info.mtimeMs, sha1 });
     return sha1;
+  }
+
+  /**
+   * Downloads a modpack (.mrpack) from Modrinth to a temporary file and returns the file path
+   * plus the pack's name, Minecraft version and loader. The caller is responsible for deleting
+   * the temporary file after use.
+   */
+  async downloadModpack(projectId: string, signal?: AbortSignal): Promise<{
+    filePath: string;
+    name: string;
+    minecraftVersion: string;
+    loader: LoaderId;
+    loaderVersion: string | null;
+  }> {
+    const versions = await this.http.fetchJson<ModrinthVersion[]>(
+      `${API}/project/${encodeURIComponent(projectId)}/version`,
+      signal,
+    );
+    if (!Array.isArray(versions) || versions.length === 0) {
+      throw new ModInstallError('Modrinth returned no versions for this modpack.');
+    }
+    const project = await this.http.fetchJson<{ id?: string; title?: string }>(
+      `${API}/project/${encodeURIComponent(projectId)}`,
+      signal,
+    ).catch(() => null as { id?: string; title?: string } | null);
+    const name = project?.title ? text(project.title, 120) : projectId;
+
+    // Pick the latest release version that has a primary .mrpack file.
+    const candidates = versions.filter((v) => Array.isArray(v.files) && v.files.some((f) => f.primary && f.filename.endsWith('.mrpack')));
+    candidates.sort((a, b) => String(b.date_published).localeCompare(String(a.date_published)));
+    const version = candidates[0];
+    if (!version) throw new ModInstallError('This modpack has no downloadable .mrpack file.');
+
+    const file = version.files.find((f) => f.primary && f.filename.endsWith('.mrpack')) ?? version.files[0];
+    if (!file) throw new ModInstallError('This modpack has no downloadable file.');
+
+    const filePath = join(tmpdir(), `lucid-modpack-${projectId}-${version.id}.mrpack`);
+    await mkdir(dirname(filePath), { recursive: true });
+    await this.http.downloadAll(
+      [{ url: file.url, dest: filePath, sha1: file.hashes?.sha1, size: file.size, label: file.filename }],
+      signal,
+    );
+
+    return {
+      filePath,
+      name,
+      minecraftVersion: version.game_versions[0] ?? '',
+      loader: (version.loaders[0] as LoaderId) ?? 'vanilla',
+      loaderVersion: version.loaders?.[1] ?? null,
+    };
   }
 
   /** Serialises changes per instance so two installs never race on the same mods folder. */

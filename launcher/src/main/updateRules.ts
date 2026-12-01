@@ -90,13 +90,6 @@ export function describeUpdateFailure(raw: unknown): { title: string; message: s
       ['Free up a few hundred megabytes on your system drive.', 'Then press Retry.'],
     );
   }
-  if (/404|not found|cannot find|no published versions|latest\.yml/.test(text)) {
-    return of(
-      'No update was published',
-      'The update server answered, but it has no release LUCID can read. This is usually temporary while a release is being published.',
-      ['Try again in a few minutes.', 'The version you have keeps working in the meantime.'],
-    );
-  }
   if (/403|429|rate limit/.test(text)) {
     return of(
       'The update server is busy',

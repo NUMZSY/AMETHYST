@@ -11,6 +11,7 @@ const api = {
   createInstance: invoke('instances:create'),
   previewModrinthPack: invoke('modpack:preview'),
   importModrinthPack: invoke('modpack:import'),
+  modpackInstall: invoke('modpack:install'),
   updateInstance: invoke('instances:update'),
   deleteInstance: invoke('instances:delete'),
   cloneInstance: invoke('instances:clone'),

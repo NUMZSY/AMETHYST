@@ -450,16 +450,13 @@
     return chip;
   }
 
+  // No Risk Client rail order: Play, Profiles, Mods, Skins.
+  // Browse, Java and Settings remain reachable from their existing workflows.
   const NAV: Array<[View, string]> = [
-    ['home', 'HOME'],
-    ['instances', 'INSTANCES'],
+    ['home', 'PLAY'],
+    ['instances', 'PROFILES'],
     ['mods', 'MODS'],
-    ['browse', 'BROWSE'],
     ['skins', 'SKINS'],
-    ['chat', 'CHAT'],
-    ['admin', 'ADMIN'],
-    ['java', 'JAVA'],
-    ['settings', 'SETTINGS'],
   ];
 
   function render(): void {
@@ -777,12 +774,6 @@
         h('div', { class: 'update-dot' }),
         h('div', { class: 'grow' }, h('div', {}, updateLine(state)), h('div', { class: 'muted', style: 'font-size:12px' }, state.message ?? '')),
         h('button', { class: 'btn small', onClick: () => updateDialog() }, 'How to update'));
-    }
-    if (state.status === 'error' && state.title) {
-      return h('div', { class: 'update-bar failed' },
-        h('div', { class: 'update-dot' }),
-        h('div', { class: 'grow' }, h('div', {}, state.title), h('div', { class: 'muted', style: 'font-size:12px' }, 'LUCID is still working normally.')),
-        h('button', { class: 'btn small', onClick: () => updateDialog() }, 'What happened?'));
     }
     return null;
   }

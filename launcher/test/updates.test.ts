@@ -48,7 +48,7 @@ describe('describeUpdateFailure', () => {
     ['corrupt download', 'sha512 checksum mismatch, expected abc got def', 'The download was damaged'],
     ['permissions', 'EPERM: operation not permitted, rename', "LUCID couldn't write the update"],
     ['disk full', 'ENOSPC: no space left on device', 'Not enough disk space'],
-    ['no release', 'Cannot find latest.yml in the latest release', 'No update was published'],
+    ['no release', 'Cannot find latest.yml in the latest release', "The update couldn't be checked"],
     ['rate limited', 'HTTP 429 rate limit exceeded', 'The update server is busy'],
     ['unknown', 'something nobody predicted', "The update couldn't be checked"],
   ];

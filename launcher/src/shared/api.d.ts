@@ -84,11 +84,14 @@ declare namespace Snowball {
     message: string;
   }
 
-  type ModSort = 'relevance' | 'downloads' | 'follows' | 'updated' | 'newest';
+  type ModSort = 'relevance' | 'downloads' | 'follows' | 'updated' | 'newest' | 'name';
   type ModProvider = 'modrinth' | 'curseforge';
+  /** Browseable resource categories, mirroring Modrinth's project_type values. */
+  type ResourceType = 'modpacks' | 'mods' | 'resourcepacks' | 'shaders' | 'datapacks';
 
   interface ModSearchOptions {
     provider?: ModProvider;
+    resourceType?: ResourceType;
     query: string;
     loader: string | null;
     gameVersion: string | null;
@@ -470,6 +473,8 @@ declare namespace Snowball {
     previewModrinthPack(): Promise<ModpackPreview | null>;
     /** Imports the previously previewed pack as a new isolated instance. */
     importModrinthPack(token: string, name: string): Promise<Instance>;
+    /** Downloads a modpack from search results and installs it as a new isolated instance. */
+    modpackInstall(options: { projectId: string; name?: string }): Promise<{ id: string }>;
     updateInstance(id: string, patch: InstancePatch): Promise<Instance>;
     deleteInstance(id: string): Promise<void>;
     cloneInstance(id: string, name: string): Promise<Instance>;

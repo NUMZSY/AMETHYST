@@ -1,11 +1,12 @@
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
+import { rm } from 'node:fs/promises';
 import { LOADER_IDS, PERFORMANCE_PROFILES as PROFILE_IDS, type InstanceConfig, type InstanceSummary } from '../core/instance/InstanceManager.js';
 import { recommendMemory } from '../core/java/JavaManager.js';
 import type { Launcher } from '../core/Launcher.js';
 import { getLogger, logSink } from '../core/logging/Logger.js';
-import { modrinthLoaders, SEARCH_SORTS } from '../core/mods/Modrinth.js';
+import { modrinthLoaders } from '../core/mods/Modrinth.js';
 import { inspectModrinthPack } from '../core/mods/ModrinthPack.js';
 import { PERFORMANCE_PROFILES } from '../core/performance/PerformanceProfiles.js';
 import { splitArgs } from '../core/process/LaunchArguments.js';
@@ -286,6 +287,22 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     return dto(config.id);
   });
 
+  handle('modpack:install', async (raw: unknown) => {
+    const options = raw as {
+      projectId?: unknown;
+      name?: unknown;
+    };
+    const projectId = str(options?.projectId, 'project id', 64);
+    const name = typeof options?.name === 'string' ? str(options.name, 'instance name', 64) : undefined;
+    const { filePath, name: packName } = await launcher.modrinth.downloadModpack(projectId);
+    try {
+      const config = await launcher.importModrinthPack(filePath, name ?? packName);
+      return dto(config.id);
+    } finally {
+      await rm(filePath, { force: true }).catch(() => undefined);
+    }
+  });
+
   handle('instances:update', async (id: unknown, patch: Snowball.InstancePatch) => {
     const iid = await instanceId(id);
     if (launcher.processes.isRunning(iid) || launcher.launchPhase(iid)) throw new Error('Stop the game before editing this instance.');
@@ -381,13 +398,22 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
 
   handle('browse:search', async (raw: Snowball.ModSearchOptions) => {
     const offset = Number.isInteger(raw?.offset) ? Math.min(Math.max(raw.offset, 0), 10_000) : 0;
+    const resourceType = raw?.resourceType ?? 'mods';
+    const projectType = ({
+      modpacks: 'modpack',
+      mods: 'mod',
+      resourcepacks: 'resourcepack',
+      shaders: 'shader',
+      datapacks: 'datapack',
+    } as const)[resourceType] ?? 'mod';
     const options = {
       query: typeof raw?.query === 'string' ? str(raw.query, 'search text', 200) : '',
       loader: typeof raw?.loader === 'string' && MOD_LOADERS.includes(raw.loader) ? raw.loader : null,
       gameVersion: raw?.gameVersion ? str(raw.gameVersion, 'Minecraft version', 64) : null,
-      sort: SEARCH_SORTS.includes(raw?.sort) ? raw.sort : 'relevance',
+      sort: (raw?.sort === 'name' ? 'relevance' : raw?.sort ?? 'relevance') as Exclude<Snowball.ModSort, 'name'>,
       offset,
       limit: 20,
+      projectType,
     } as const;
     if (raw?.provider === 'curseforge') return launcher.curseforge.search(options);
     return launcher.modrinth.search(options);
