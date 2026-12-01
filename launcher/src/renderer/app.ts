@@ -3134,7 +3134,7 @@
       h('div', { class: 'card' },
         h('div', { class: 'section-title' }, 'ACCOUNTS'),
         accounts,
-        settingRow('Microsoft app ID', 'This build ships no upstream sign-in app. Use your own registered and approved application ID.', h('div', { class: 'row', style: 'width:360px;flex:none' }, microsoftClientId, h('button', { class: 'btn', onClick: () => void saveMicrosoftClientId() }, 'Save'))),
+        settingRow('Microsoft app ID', 'LUCID includes its approved sign-in app. Only change this if you are running your own registered build.', h('div', { class: 'row', style: 'width:360px;flex:none' }, microsoftClientId, h('button', { class: 'btn', onClick: () => void saveMicrosoftClientId() }, 'Save'))),
         h('div', { class: 'row', style: 'margin-top:12px' },
           h('button', { class: 'btn primary', onClick: () => microsoftSignIn() }, 'Sign in with Microsoft'),
           h('button', { class: 'btn', disabled: !state.canAddOffline, title: state.canAddOffline ? '' : 'Requires a Microsoft account first', onClick: () => offlineDialog() }, 'Add offline profile'))),
