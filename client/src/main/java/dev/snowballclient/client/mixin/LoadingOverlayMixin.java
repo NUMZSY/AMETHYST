@@ -4,6 +4,8 @@ import dev.snowballclient.client.SnowballClient;
 import dev.snowballclient.client.gui.LoadingArt;
 import dev.snowballclient.client.gui.theme.Theme;
 import dev.snowballclient.client.platform.GuiCanvas;
+import dev.snowballclient.client.platform.MinecraftTextures;
+import dev.snowballclient.client.ui.UiTexture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;
@@ -20,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Draws the LUCID loading screen over Minecraft's own. Minecraft keeps doing its own work - the
+ * Draws the Amethyst loading screen over Minecraft's own. Minecraft keeps doing its own work - the
  * reload, the timings, the fades - and this only covers the picture, with the same fade so the two
  * never show through each other.
  */
@@ -42,11 +44,13 @@ public class LoadingOverlayMixin {
 	@Unique
 	private final GuiCanvas snowball$canvas = new GuiCanvas();
 	@Unique
+	private final UiTexture snowball$logo = MinecraftTextures.INSTANCE.bundled("textures/gui/logo.png", 320, 320);
+	@Unique
 	private long snowball$firstFrame;
 
 	/**
-	 * Minecraft's own background, drawn in Snowball's colour. While the screen fades in over a game
-	 * that is already running, Minecraft's fill and Snowball's picture are both part-transparent; in
+	 * Minecraft's own background, drawn in Amethyst's colour. While the screen fades in over a game
+	 * that is already running, Minecraft's fill and Amethyst's picture are both part-transparent; in
 	 * Minecraft's red the two would mix into a red tint for half a second.
 	 */
 	@ModifyVariable(method = "replaceAlpha(II)I", at = @At("HEAD"), argsOnly = true, ordinal = 0)
@@ -55,8 +59,8 @@ public class LoadingOverlayMixin {
 	}
 
 	/**
-	 * Minecraft's logo stays invisible while Snowball's screen is up. It fades in along with the
-	 * screen, so for half a second it would show through Snowball's picture.
+	 * Minecraft's logo stays invisible while Amethyst's screen is up. It fades in along with the
+	 * screen, so for half a second it would show through Amethyst's picture.
 	 */
 	@ModifyArg(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;white(F)I"))
@@ -64,7 +68,7 @@ public class LoadingOverlayMixin {
 		return SnowballClient.showLoadingScreen() ? 0.0F : alpha;
 	}
 
-	/** Minecraft's progress bar, for the same reason: LUCID draws its own. */
+	/** Minecraft's progress bar, for the same reason: Amethyst draws its own. */
 	//? if >=26.1 {
 	@Inject(method = "extractProgressBar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIF)V", at = @At("HEAD"), cancellable = true)
 	//?} else {
@@ -100,9 +104,9 @@ public class LoadingOverlayMixin {
 		// text has neither its shader nor its font until that first load is done. Asking for it earlier
 		// logged "Couldn't compile pipeline minecraft:pipeline/gui_text" and drew nothing, and switching
 		// it on as the load finished would pop the words in a second before the screen fades. So the
-		// first start shows the snowball and the bar; a reload while playing (fadeIn) shows the words too.
+		// first start shows the shard and the bar; a reload while playing (fadeIn) shows the words too.
 		boolean textReady = minecraft.font != null && fadeIn;
 		LoadingArt.draw(snowball$canvas.wrap(graphics), currentProgress, alpha, theme,
-				(now - snowball$firstFrame) / 1000.0F, textReady);
+				(now - snowball$firstFrame) / 1000.0F, textReady, snowball$logo);
 	}
 }

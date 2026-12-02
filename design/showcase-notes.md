@@ -1,8 +1,8 @@
 # Notes from the client showcase video
 
 Notes on a 77-second showcase of another client's menus (recorded on Minecraft 1.21.11 with
-Snowball loaded alongside), screen by screen, and what each means for Snowball. Nothing is copied:
-these are notes on layout, motion and feel, so Snowball's own screens can be built to the same
+Amethyst loaded alongside), screen by screen, and what each means for Amethyst. Nothing is copied:
+these are notes on layout, motion and feel, so Amethyst's own screens can be built to the same
 standard.
 
 ## The look everywhere
@@ -34,7 +34,7 @@ standard.
 - Right: your own player standing, a name pill above, a Wardrobe button below.
 - Game version in the bottom left corner.
 
-**Snowball:** `TitleMenuView` has the buttons and a client card. Missing: the animated sky, the
+**Amethyst:** `TitleMenuView` has the buttons and a client card. Missing: the animated sky, the
 changelog column, your player with a Wardrobe button, and the sky switcher.
 
 ## 2. Wardrobe (0:01-0:02)
@@ -49,7 +49,7 @@ changelog column, your player with a Wardrobe button, and the sky switcher.
 - Right column: search box and a sort menu (Newest), then a two-wide grid of cards. Each card
   shows the item's art, its name, a "Beta" tag and a padlock when locked. "None" is the first card.
 
-**Snowball:** `CosmeticsView` is a grid of capes and a studio button. Needed: the three-column
+**Amethyst:** `CosmeticsView` is a grid of capes and a studio button. Needed: the three-column
 window, a turning player preview wearing the selection, search and sort, tags and padlocks.
 
 ## 3. Client menu: category cards (0:03, 0:22-0:25)
@@ -74,7 +74,7 @@ window, a turning player preview wearing the selection, search and sort, tags an
   fields with a label above, collapsible groups ("Text options", "Background options").
 - Search opens as its own panel in the carousel, with a text field at the top.
 
-**Snowball:** `RadialMenuView` (wheel and side panel) and `ModuleSettingsView`. Needed: a cards
+**Amethyst:** `RadialMenuView` (wheel and side panel) and `ModuleSettingsView`. Needed: a cards
 layout with this carousel, module rows with icons and switches, settings in place, and the dock.
 Keep the wheel as a choice for players who like it.
 
@@ -85,7 +85,7 @@ Keep the wheel as a choice for players who like it.
 - Create world: vanilla's screen and tabs, restyled with the same outline buttons on the sky.
 - Loading terrain: a small square tile with a progress bar above it, over the blurred world.
 
-**Snowball:** Minecraft's own screens are left alone today. The sky behind them and the button
+**Amethyst:** Minecraft's own screens are left alone today. The sky behind them and the button
 style are the reachable parts.
 
 ## 6. Pause menu (0:19)
@@ -95,7 +95,7 @@ style are the reachable parts.
 - Under the buttons, a player card: your face, your name large, and the world's name and mode
   ("New World · Singleplayer").
 
-**Snowball:** not restyled yet. The player card and icons are worth doing.
+**Amethyst:** not restyled yet. The player card and icons are worth doing.
 
 ## 7. Friends and profiles (1:12-1:14)
 
@@ -103,13 +103,13 @@ style are the reachable parts.
   "Public stories" with a "New story" button, and a hint to pick a friend to see their items.
 - Profiles: a panel in the carousel with Saved and Public tabs.
 
-**Snowball:** chat, friends and config profiles exist in the launcher and client; they can open
+**Amethyst:** chat, friends and config profiles exist in the launcher and client; they can open
 from the dock.
 
 ## 8. HUD seen in passing
 
 - FPS counter top left, a "Nothing playing" music line top centre, toggle-sprint text and a
-  rank line ("Snowball Owner") bottom left. Snowball already has all of these.
+  rank line ("Amethyst Owner") bottom left. Amethyst already has all of these.
 
 ## What to build, in order
 

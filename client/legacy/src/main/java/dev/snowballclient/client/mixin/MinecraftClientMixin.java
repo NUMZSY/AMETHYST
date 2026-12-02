@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(MinecraftClient.class)
 public class MinecraftClientMixin {
-	/** Replaces the title screen with Snowball's main menu as it is opened. */
+	/** Replaces the title screen with Amethyst's main menu as it is opened. */
 	@ModifyVariable(method = "setScreen", at = @At("HEAD"), argsOnly = true)
 	private Screen snowball$mainMenu(Screen screen) {
 		return SnowballTitle.replace(screen);

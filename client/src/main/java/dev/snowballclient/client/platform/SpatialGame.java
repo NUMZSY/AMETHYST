@@ -30,7 +30,7 @@ import java.util.Arrays;
 import java.util.function.Function;
 
 /**
- * Snowball's menus as windows in the world on this version: opens them in front of the camera,
+ * Amethyst's menus as windows in the world on this version: opens them in front of the camera,
  * feeds the windows the camera and the mouse, and draws their pages as quads while the world is
  * drawn. The windows themselves are {@link SpatialWindows}.
  */

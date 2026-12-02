@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const from = join(tmpdir(), 'snowball-icon');
+const from = join(tmpdir(), 'amethyst-icon');
 const sizes = [16, 24, 32, 48, 64, 128, 256];
 
 const images = sizes.map((size) => ({ size, data: readFileSync(join(from, `${size}.png`)) }));

@@ -89,7 +89,7 @@ public final class SnowballAntiCrashGameTest implements FabricClientGameTest {
 
 	private static void nickHider(ClientGameTestContext context, TestSingleplayerContext world) {
 		String name = onClient(context, mc -> mc.player.getGameProfile().name());
-		world.getServer().runCommand("scoreboard objectives add snowball dummy \"Snowball test\"");
+		world.getServer().runCommand("scoreboard objectives add snowball dummy \"Amethyst test\"");
 		world.getServer().runCommand("scoreboard players set " + name + " snowball 7");
 		world.getServer().runCommand("scoreboard players set " + name + "_2 snowball 3");
 		world.getServer().runCommand("scoreboard objectives setdisplay sidebar snowball");
@@ -138,16 +138,16 @@ public final class SnowballAntiCrashGameTest implements FabricClientGameTest {
 		Path levelDat = world.getWorldSave().getSaveDirectory().resolve("level.dat");
 		FileTime before = modified(levelDat);
 		holdServer = true;
-		crashNext = "Snowball Anti-Crash test crash in a world";
+		crashNext = "Amethyst Anti-Crash test crash in a world";
 		context.waitFor(mc -> crashView(mc) != null, 1200);
 		CrashDetails details = onClient(context, mc -> {
 			check(mc.level == null && mc.getSingleplayerServer() == null, "the world was left");
 			return crashView(mc).details();
 		});
 		check(details.place() == CrashDetails.Place.SINGLEPLAYER, "the screen knows a singleplayer world was open, got " + details.place());
-		check(details.error().contains("Snowball Anti-Crash test crash in a world"), "the screen shows the error, got " + details.error());
+		check(details.error().contains("Amethyst Anti-Crash test crash in a world"), "the screen shows the error, got " + details.error());
 		check(details.suspect() != null && details.suspect().contains("snowballclient-gametest"), "the test mod is named as the likely cause, got " + details.suspect());
-		checkReport(context, details, "Snowball Anti-Crash test crash in a world");
+		checkReport(context, details, "Amethyst Anti-Crash test crash in a world");
 		FileTime after = modified(levelDat);
 		check(after != null && (before == null || after.compareTo(before) > 0), "the world was saved on the way out (level.dat " + before + " -> " + after + ")");
 		context.takeScreenshot("anti_crash_world");
@@ -167,11 +167,11 @@ public final class SnowballAntiCrashGameTest implements FabricClientGameTest {
 	}
 
 	private static void crashOnTitle(ClientGameTestContext context) {
-		crashNext = "Snowball Anti-Crash test crash on the title screen";
+		crashNext = "Amethyst Anti-Crash test crash on the title screen";
 		context.waitFor(mc -> crashView(mc) != null, 600);
 		CrashDetails details = onClient(context, mc -> crashView(mc).details());
 		check(details.place() == CrashDetails.Place.MENUS, "no world was open, got " + details.place());
-		checkReport(context, details, "Snowball Anti-Crash test crash on the title screen");
+		checkReport(context, details, "Amethyst Anti-Crash test crash on the title screen");
 		context.takeScreenshot("anti_crash_menu");
 		LOG.info("Anti-Crash: a crash on the title screen showed {}", details);
 		pressTitle(context);
@@ -183,7 +183,7 @@ public final class SnowballAntiCrashGameTest implements FabricClientGameTest {
 		try {
 			String text = Files.readString(report);
 			check(text.contains(message), "the report holds the error");
-			check(text.contains("Snowball Anti-Crash caught this error"), "the report says the game stayed open");
+			check(text.contains("Amethyst Anti-Crash caught this error"), "the report says the game stayed open");
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}

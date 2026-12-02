@@ -40,7 +40,7 @@ public final class DiscordPresenceModule extends Module {
 	private int countdown;
 
 	public DiscordPresenceModule(String minecraftVersion) {
-		super("discord_presence", "Discord presence", "Tell Discord you are on Snowball Client", ModuleCategory.MISC, false);
+		super("discord_presence", "Discord presence", "Tell Discord you are on Amethyst Client", ModuleCategory.MISC, false);
 		this.minecraftVersion = minecraftVersion;
 	}
 
@@ -65,11 +65,11 @@ public final class DiscordPresenceModule extends Module {
 		SnowballClient client = SnowballClient.get();
 		String version = client != null ? client.version() : "";
 		discord.set(new Presence(
-				activity.get() + " with LUCID",
+				activity.get() + " with Amethyst",
 				where(MinecraftClient.getInstance(), showServer.isOn()),
 				showTime.isOn() ? startSeconds : 0,
 				"lucid",
-				showVersion.isOn() ? "LUCID " + version + " on Minecraft " + minecraftVersion : "LUCID"));
+				showVersion.isOn() ? "Amethyst " + version + " on Minecraft " + minecraftVersion : "Amethyst"));
 	}
 
 	/** Where the player is, read from the game, naming a server only when it is public and allowed. */

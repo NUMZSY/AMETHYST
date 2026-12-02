@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Smooth text for Snowball's menus, in Inter (SIL Open Font License, shipped with the client).
+ * Smooth text for Amethyst's menus, in Inter (SIL Open Font License, shipped with the client).
  * Glyphs are drawn once with Java's own font rasteriser at the exact number of screen pixels they
  * cover and kept on shared textures, so text is anti-aliased and sharp at every GUI scale, on every
  * Minecraft version, in a few texture draws. Render thread only.
@@ -77,7 +77,7 @@ public final class SmoothText {
 		return enabled;
 	}
 
-	/** Set by every LUCID screen as it opens. */
+	/** Set by every Amethyst screen as it opens. */
 	public static void use(Textures source) {
 		if (source == textures) return;
 		// Textures of another source cannot be released through this one: start afresh.
@@ -87,7 +87,7 @@ public final class SmoothText {
 		textures = source;
 	}
 
-	/** Called as each frame of a LUCID screen begins. */
+	/** Called as each frame of a Amethyst screen begins. */
 	public static void frameStarted() {
 		frame++;
 		if (RETIRED.isEmpty() || textures == null) return;

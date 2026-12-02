@@ -9,12 +9,18 @@ val minecraftRange = project.property("mod.mc_compat").toString()
 val minecraftVersion = sc.current.version
 
 version = "$modVersion+${sc.current.version}"
-base.archivesName = "snowball-client"
+base.archivesName = "amethyst-client"
 
 val requiredJava: JavaVersion = if (sc.current.parsed >= "26.1") JavaVersion.VERSION_25 else JavaVersion.VERSION_21
 
 dependencies {
-    minecraft("com.mojang:minecraft:${sc.current.version}")
+    minecraft("com.mojang:minecraft:${sc.current.version}") {
+        // Minecraft 26.2 references a Mojang-published LWJGL FreeType build whose POM
+        // is served with an unsupported content type. Keep it out of resolution and
+        // provide the verified compile-time JAR below; the game supplies its runtime libraries.
+        exclude(group = "org.lwjgl", module = "lwjgl-freetype")
+    }
+    compileOnly(files(rootProject.file("gradle/maven/org/lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar")))
     // Mojang mappings on obfuscated versions (1.21.x); 26.x ships with readable names.
     loomx.applyMojangMappings()
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
@@ -31,6 +37,10 @@ dependencies {
         val config = if (configurations.findByName("modLocalRuntime") != null) "modLocalRuntime" else "localRuntime"
         add(config, fileTree(dir) { include("*.jar") })
     }
+}
+
+configurations.configureEach {
+    exclude(group = "org.lwjgl", module = "lwjgl-freetype")
 }
 
 loom {
@@ -88,7 +98,7 @@ tasks {
     }
 
     withType<Jar>().configureEach {
-        from(rootProject.file("../LICENSE")) { rename { "${it}_snowball-client" } }
+        from(rootProject.file("../LICENSE")) { rename { "${it}_amethyst-client" } }
     }
 
     // Collects every version's jar into build/libs/launcher/, the folder the launcher bundles and reads in development.

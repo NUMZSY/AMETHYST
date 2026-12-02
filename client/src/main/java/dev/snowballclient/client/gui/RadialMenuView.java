@@ -125,7 +125,7 @@ public final class RadialMenuView extends View {
 	private boolean cachedExpanded;
 
 	public RadialMenuView(SnowballClient client) {
-		super("LUCID");
+		super("Amethyst");
 		this.client = client;
 		this.theme = client.theme();
 		this.layout = client.radialLayout();

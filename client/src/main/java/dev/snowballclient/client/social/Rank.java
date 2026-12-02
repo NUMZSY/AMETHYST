@@ -3,25 +3,25 @@ package dev.snowballclient.client.social;
 import java.util.Locale;
 
 /**
- * What a LUCID account is: the rank the backend says it holds, the badge it wears in the player
+ * What a Amethyst account is: the rank the backend says it holds, the badge it wears in the player
  * list, and what it is allowed to do. The client never decides a rank - it only ever displays the
  * one the server sent - so editing these files gives nobody anything.
  *
  * <p>Ranks are listed from least to most: {@link #outranks} compares them by that order.
  */
 public enum Rank {
-	// Each badge is a glyph of Snowball's own icon font, published by client/tools/make-rank-badges.mjs
-	// in this order: a glass chip with a mark in it. LUCID wears the logo's snowball on dark glass,
-	// LUCID+ the snowball and a plus on ice blue, and every rank above them its own mark on its own
+	// Each badge is a glyph of Amethyst's own icon font, published by client/tools/make-rank-badges.mjs
+	// in this order: a glass chip with a mark in it. Amethyst wears the supplied shard on dark glass,
+	// Amethyst+ the shard and a plus on the accent surface, and every rank above them its own mark on its own
 	// colour.
-	SNOWBALL("snowball", "LUCID", "LUCID", '\uE000', 0xFFC7D2DD),
-	PLUS("plus", "LUCID+", "LUCID+", '\uE001', 0xFF9FD8FF),
-	TESTER("tester", "LUCID Tester", "Tester", '\uE002', 0xFF5CD6A8),
-	BUG_HUNTER("bug_hunter", "LUCID Bug Hunter", "Bug Hunter", '\uE003', 0xFFFFD166),
-	PARTNER("partner", "LUCID Partner", "Partner", '\uE004', 0xFFFFA24D),
-	STAFF("staff", "LUCID Staff", "Staff", '\uE005', 0xFF5C8CFF),
-	DEVELOPER("developer", "LUCID Developer", "Developer", '\uE006', 0xFFB57BFF),
-	OWNER("owner", "LUCID Owner", "Owner", '\uE007', 0xFF7FCBFF);
+	SNOWBALL("snowball", "Amethyst", "Amethyst", '\uE000', 0xFFC7D2DD),
+	PLUS("plus", "Amethyst+", "Amethyst+", '\uE001', 0xFF9FD8FF),
+	TESTER("tester", "Amethyst Tester", "Tester", '\uE002', 0xFF5CD6A8),
+	BUG_HUNTER("bug_hunter", "Amethyst Bug Hunter", "Bug Hunter", '\uE003', 0xFFFFD166),
+	PARTNER("partner", "Amethyst Partner", "Partner", '\uE004', 0xFFFFA24D),
+	STAFF("staff", "Amethyst Staff", "Staff", '\uE005', 0xFF5C8CFF),
+	DEVELOPER("developer", "Amethyst Developer", "Developer", '\uE006', 0xFFB57BFF),
+	OWNER("owner", "Amethyst Owner", "Owner", '\uE007', 0xFF7FCBFF);
 
 	/** What the backend calls this rank. */
 	private final String id;
@@ -29,7 +29,7 @@ public enum Rank {
 	private final String name;
 	/** The rank's short name. The player list shows the badge rather than writing it out. */
 	private final String tag;
-	/** The glyph of Snowball's own icon font that draws this rank's badge. */
+	/** The glyph of Amethyst's own icon font that draws this rank's badge. */
 	private final char badge;
 	private final int color;
 
@@ -61,7 +61,7 @@ public enum Rank {
 		return color;
 	}
 
-	/** LUCID+ features belong to Plus and to every rank above it. */
+	/** Amethyst+ features belong to Plus and to every rank above it. */
 	public boolean hasPlus() {
 		return ordinal() >= PLUS.ordinal();
 	}

@@ -20,6 +20,7 @@ import dev.snowballclient.client.ui.View;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.GradientPaint;
+import java.awt.Polygon;
 import java.awt.RadialGradientPaint;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.RoundRectangle2D;
@@ -29,8 +30,8 @@ import java.util.List;
 import static dev.snowballclient.client.gui.ToggleWidget.scaleAlpha;
 
 /**
- * Snowball's main menu, shown instead of Minecraft's title screen. Every button opens the game's own
- * screen, so nothing the player could do before is lost; the extras are the LUCID menu and your
+ * Amethyst's main menu, shown instead of Minecraft's title screen. Every button opens the game's own
+ * screen, so nothing the player could do before is lost; the extras are the Amethyst menu and your
  * account. Smooth and rounded: text in the menu font, shapes with anti-aliased edges at any GUI
  * scale. Turn it off under Menu &amp; Accessibility to get the vanilla title screen back.
  */
@@ -52,7 +53,7 @@ public final class TitleMenuView extends View {
 	private enum Kind {
 		/** Singleplayer, Multiplayer: the wide dark buttons. */
 		BUTTON,
-		/** The LUCID menu: the wide button in the menu colour. */
+		/** The Amethyst menu: the wide button in the menu colour. */
 		ACCENT,
 		/** Quitting the game, under the column. */
 		QUIT,
@@ -106,7 +107,7 @@ public final class TitleMenuView extends View {
 	private float age;
 
 	public TitleMenuView(SnowballClient client, TitleActions actions) {
-		super("LUCID");
+		super("Amethyst");
 		this.client = client;
 		this.actions = actions;
 		this.theme = client.theme();
@@ -145,7 +146,7 @@ public final class TitleMenuView extends View {
 			x += ICON_BUTTON + GAP;
 		}
 
-		// The column in the middle: the logo with the name, the game's buttons, the LUCID menu, Quit.
+		// The column in the middle: the logo with the name, the game's buttons, the Amethyst menu, Quit.
 		int top = EDGE + ICON_BUTTON + 10;
 		int bottom = height - 22;
 		int[] layout = LAYOUTS[LAYOUTS.length - 1];
@@ -170,7 +171,7 @@ public final class TitleMenuView extends View {
 		multi.blocked = actions.multiplayerBlockedReason();
 		place(multi, bx, by, BUTTON_W, buttonH);
 		by += buttonH + buttonGap + 4;
-		place(new Item(Kind.ACCENT, "LUCID MENU", null, null, this::openSnowballMenu), bx, by, BUTTON_W, buttonH);
+		place(new Item(Kind.ACCENT, "Amethyst MENU", null, null, this::openSnowballMenu), bx, by, BUTTON_W, buttonH);
 		by += buttonH + layout[4];
 		int quitW = 90;
 		place(new Item(Kind.QUIT, "Quit Game", null, null, actions::quit), width / 2 - quitW / 2, by, quitW, QUIT_H);
@@ -266,9 +267,9 @@ public final class TitleMenuView extends View {
 		}
 
 		// Both footer lines share one row, so on a narrow window the version line gives way first.
-		String version = "LUCID " + client.version() + "  ·  Minecraft " + actions.minecraftVersion();
+		String version = "Amethyst " + client.version() + "  ·  Minecraft " + actions.minecraftVersion();
 		int disclaimerW = UiText.width(c, DISCLAIMER, UiText.UI_SMALL);
-		if (!footerFits(c, version, disclaimerW)) version = "LUCID " + client.version();
+		if (!footerFits(c, version, disclaimerW)) version = "Amethyst " + client.version();
 		boolean showDisclaimer = footerFits(c, version, disclaimerW);
 		UiText.draw(c, version, UiText.UI_SMALL, EDGE, height - 16, scaleAlpha(theme.mutedText(), alpha));
 		int disclaimerX = width - EDGE - disclaimerW;
@@ -283,11 +284,11 @@ public final class TitleMenuView extends View {
 		return Math.max(0f, Math.min(1f, (age - 0.08f - n * 0.04f) / 0.3f));
 	}
 
-	/** The snowball and the name beside it, centred over the buttons. */
-	private void drawLogo(Canvas c, float alpha) {
-		if (alpha <= 0f) return;
-		String name = "SNOWBALL";
-		String rest = " CLIENT";
+		/** The amethyst crystal and the name beside it, centred over the buttons. */
+		private void drawLogo(Canvas c, float alpha) {
+			if (alpha <= 0f) return;
+			String name = "AMETHYST";
+			String rest = " CLIENT";
 		int nameW = UiText.width(c, name, UiText.TITLE);
 		int restW = UiText.width(c, rest, UiText.TITLE);
 		int gap = Math.max(6, logoSize / 4);
@@ -297,39 +298,14 @@ public final class TitleMenuView extends View {
 		c.push();
 		c.translate(x + logoSize / 2f, logoY + logoSize / 2f);
 		c.scale(bob, bob);
-		if (SmoothShapes.usable(c)) {
-			int accent = theme.accent();
-			SmoothShapes.painted(c, UiText.density(), "title_logo_" + Integer.toHexString(accent), -logoSize / 2f, -logoSize / 2f, logoSize, logoSize,
-					Theme.withAlpha(0xFFFFFFFF, alpha), (g, w, h) -> paintSnowball(g, w, accent));
-		} else {
-			GuiDraw.glow(c, 0, 0, logoSize, Theme.withAlpha(theme.accent(), 0.30f * alpha), 9);
-			c.drawTexture(logo, -logoSize / 2, -logoSize / 2, logoSize, logoSize, Theme.withAlpha(0xFFFFFFFF, alpha));
-		}
+		// Always use the supplied pixel-art shard. The procedural renderer used before the
+		// Amethyst asset was provided made the title screen look like a generic crystal.
+		GuiDraw.glow(c, 0, 0, logoSize, Theme.withAlpha(theme.accent(), 0.30f * alpha), 9);
+		c.drawTexture(logo, -logoSize / 2, -logoSize / 2, logoSize, logoSize, Theme.withAlpha(0xFFFFFFFF, alpha));
 		c.pop();
 		int textY = logoY + logoSize / 2 - Math.round(UiText.lineHeight(c, UiText.TITLE) / 2f) + 1;
 		UiText.draw(c, name, UiText.TITLE, x + logoSize + gap, textY, scaleAlpha(theme.text(), alpha));
 		UiText.draw(c, rest, UiText.TITLE, x + logoSize + gap + nameW, textY, scaleAlpha(theme.mutedText(), alpha));
-	}
-
-	/** A soft, round snowball lit from the top left, with a glow in the menu colour. */
-	private static void paintSnowball(java.awt.Graphics2D g, int pixels, int accent) {
-		float size = pixels;
-		float r = size * 0.36f;
-		float cx = size / 2f;
-		float cy = size / 2f;
-		g.setPaint(new RadialGradientPaint(cx, cy, size / 2f, new float[]{0.55f, 1f},
-				new Color[]{new Color(accent & 0xFFFFFF | 0x55000000, true), new Color(accent & 0xFFFFFF, true)}));
-		g.fill(new Ellipse2D.Float(0, 0, size, size));
-		g.setPaint(new RadialGradientPaint(cx - r * 0.35f, cy - r * 0.4f, r * 1.35f, new float[]{0f, 0.5f, 1f},
-				new Color[]{Color.WHITE, new Color(0xE8F3FF), new Color(0xA9CDEF)}));
-		g.fill(new Ellipse2D.Float(cx - r, cy - r, r * 2, r * 2));
-		g.setColor(new Color(0x7FB3E0 | 0x66000000, true));
-		float dot = Math.max(1.2f, r * 0.12f);
-		float[][] specks = {{0.30f, 0.25f}, {-0.15f, 0.45f}, {0.45f, -0.10f}, {-0.40f, 0.05f}};
-		for (float[] p : specks) g.fill(new Ellipse2D.Float(cx + p[0] * r - dot / 2, cy + p[1] * r - dot / 2, dot, dot));
-		g.setColor(new Color(255, 255, 255, 140));
-		g.setStroke(new BasicStroke(Math.max(1f, r * 0.06f)));
-		g.draw(new java.awt.geom.Arc2D.Float(cx - r * 0.78f, cy - r * 0.78f, r * 1.56f, r * 1.56f, 100, 70, java.awt.geom.Arc2D.OPEN));
 	}
 
 	/** A rounded rectangle with smooth edges where the canvas allows it, Minecraft's shapes otherwise. */
@@ -342,7 +318,7 @@ public final class TitleMenuView extends View {
 		if ((border >>> 24) != 0) GuiDraw.roundedOutline(c, x, y, w, h, radius, border);
 	}
 
-	/** The menu's buttons are capsules, like every button in Snowball; the square icon buttons and the account chip keep small corners. */
+	/** The menu's buttons are capsules, like every button in Amethyst; the square icon buttons and the account chip keep small corners. */
 	private static int radius(Item item) {
 		return item.kind == Kind.ICON || item.kind == Kind.CHIP ? RADIUS : item.h / 2;
 	}

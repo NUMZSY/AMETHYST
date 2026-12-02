@@ -19,7 +19,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The live channel to the LUCID backend: your emotes go out to the LUCID players who can see
+ * The live channel to the Amethyst backend: your emotes go out to the Amethyst players who can see
  * you, and theirs, and their new capes, come in as they happen. It opens with the ticket the
  * presence heartbeat already holds (so the account is proved the same way) and only while you are
  * in a world; it says which players you can see every so often, and nobody else's emotes are sent
@@ -139,13 +139,13 @@ public final class SnowballLive {
 		switch (type) {
 			case "emote" -> Emotes.started(player, group(ID, text), now);
 			case "stop" -> Emotes.stopped(player);
-			// Badges as soon as the backend knows: a player you can see who plays Snowball, or one
+			// Badges as soon as the backend knows: a player you can see who plays Amethyst, or one
 			// whose rank just changed, and one who stopped.
 			case "rank" -> SnowballPlayers.add(player, Rank.byId(group(RANK, text)));
 			case "gone" -> {
 				SnowballPlayers.remove(player);
 				Emotes.stopped(player);
-				// A LUCID cape covers the player's own; with them gone from Snowball, theirs is back.
+				// A Amethyst cape covers the player's own; with them gone from Amethyst, theirs is back.
 				Looks.setCape(player, null, 0);
 				Looks.setColour(player, null);
 			}

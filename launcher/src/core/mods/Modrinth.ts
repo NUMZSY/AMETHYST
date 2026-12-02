@@ -473,7 +473,7 @@ export class ModrinthService {
     const file = version.files.find((f) => f.primary && f.filename.endsWith('.mrpack')) ?? version.files[0];
     if (!file) throw new ModInstallError('This modpack has no downloadable file.');
 
-    const filePath = join(tmpdir(), `lucid-modpack-${projectId}-${version.id}.mrpack`);
+    const filePath = join(tmpdir(), `amethyst-modpack-${projectId}-${version.id}.mrpack`);
     await mkdir(dirname(filePath), { recursive: true });
     await this.http.downloadAll(
       [{ url: file.url, dest: filePath, sha1: file.hashes?.sha1, size: file.size, label: file.filename }],

@@ -16,7 +16,7 @@ const { Launcher } = await import(new URL('../dist/core/Launcher.js', import.met
 
 const [minecraftVersion = '1.21.11', loader = 'fabric'] = process.argv.slice(2);
 const timeoutMs = Number(process.env.SMOKE_TIMEOUT_MS ?? 15 * 60_000);
-const root = process.env.SMOKE_ROOT || mkdtempSync(join(tmpdir(), 'snowball-smoke-'));
+const root = process.env.SMOKE_ROOT || mkdtempSync(join(tmpdir(), 'amethyst-smoke-'));
 const cipher = { isAvailable: () => false, encrypt: (s) => s, decrypt: (s) => s };
 
 const launcher = await Launcher.create({
@@ -26,7 +26,7 @@ const launcher = await Launcher.create({
   launcherVersion: 'smoke',
   consoleLogs: false,
 });
-const name = 'SnowballCI';
+const name = 'AmethystCI';
 Object.defineProperty(launcher, 'auth', {
   value: {
     list: () => [{ id: 'smoke', type: 'offline', name }],
@@ -37,7 +37,7 @@ Object.defineProperty(launcher, 'auth', {
 const instance = await launcher.createInstance({ name: `Smoke ${minecraftVersion}`, minecraftVersion, loader });
 console.log(`[smoke] ${process.platform}/${process.arch}: Minecraft ${minecraftVersion} (${loader}), instance ${instance.id}, data in ${root}`);
 const support = launcher.snowballSupport(minecraftVersion, loader);
-console.log(`[smoke] LUCID for this version: ${support.supported ? support.version : 'not available'}`);
+console.log(`[smoke] Amethyst for this version: ${support.supported ? support.version : 'not available'}`);
 
 const tail = [];
 launcher.processes.on('log', (entry) => {

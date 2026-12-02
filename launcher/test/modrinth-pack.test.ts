@@ -55,7 +55,7 @@ function manifest(overrides: Record<string, unknown> = {}): Record<string, unkno
 }
 
 function writePack(index: Record<string, unknown>, extra: Record<string, string | Buffer> = {}): { file: string; root: string } {
-  const root = tempDir('lucid-mrpack-');
+  const root = tempDir('amethyst-mrpack-');
   const file = join(root, 'test-pack.mrpack');
   writeFileSync(file, makeZip({ 'modrinth.index.json': JSON.stringify(index), ...extra }));
   return { file, root };
@@ -146,14 +146,14 @@ describe('Modrinth modpack import', () => {
 
   it('installs a modpack into a new directory without touching an existing instance', async () => {
     // Existing instance directory with pre-existing content that must not be modified
-    const existingRoot = tempDir('lucid-existing-');
+    const existingRoot = tempDir('amethyst-existing-');
     const existingMods = join(existingRoot, 'mods');
     mkdirSync(existingMods, { recursive: true });
     writeFileSync(join(existingMods, 'existing-mod.jar'), bytes);
     const existingFile = join(existingMods, 'existing-mod.jar');
 
     // New instance directory (where the modpack must be installed)
-    const newRoot = tempDir('lucid-new-');
+    const newRoot = tempDir('amethyst-new-');
     mkdirSync(newRoot, { recursive: true });
 
     const { file } = writePack(manifest({
@@ -217,7 +217,7 @@ describe('Modrinth modpack import', () => {
 
   it('importModrinthPack creates a new isolated instance with zero existing instances', async () => {
     // Zero instances - empty temp dir
-    const root = tempDir('lucid-zero-instances-');
+    const root = tempDir('amethyst-zero-instances-');
     const manager = new InstanceManager(root);
     expect((await manager.list())).toHaveLength(0);
 
@@ -238,7 +238,7 @@ describe('Modrinth modpack import', () => {
       fetchImpl: async () => new Response(bytes, { status: 200 }),
     });
 
-    // Stub SnowballCore: no LUCID build found, ensure is a no-op
+    // Stub SnowballCore: no Amethyst build found, ensure is a no-op
     const core = {
       registry: { find: () => null },
       ensure: async () => {},
@@ -290,7 +290,7 @@ describe('Modrinth modpack import', () => {
 
   it('imports a modpack targeting a different version than an existing instance', async () => {
     // Existing instance on a different Minecraft version
-    const root = tempDir('lucid-existing-instance-');
+    const root = tempDir('amethyst-existing-instance-');
     const manager = new InstanceManager(root);
     await manager.create({
       name: 'Existing Instance',
@@ -322,7 +322,7 @@ describe('Modrinth modpack import', () => {
       fetchImpl: async () => new Response(bytes, { status: 200 }),
     });
 
-    // Stub SnowballCore: no LUCID build found, ensure is a no-op
+    // Stub SnowballCore: no Amethyst build found, ensure is a no-op
     const core = {
       registry: { find: () => null },
       ensure: async () => {},

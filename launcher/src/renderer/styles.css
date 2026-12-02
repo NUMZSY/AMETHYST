@@ -9,10 +9,10 @@
   --surface: #0b0f14;
   --surface-2: #10151c;
   --surface-3: #161d26;
-  --border: rgba(221, 243, 255, 0.08);
-  --border-strong: rgba(221, 243, 255, 0.16);
-  --accent: #7fcbff;
-  --accent-soft: rgba(127, 203, 255, 0.14);
+  --border: rgba(232, 210, 255, 0.08);
+  --border-strong: rgba(232, 210, 255, 0.16);
+  --accent: #b56cff;
+  --accent-soft: rgba(181, 108, 255, 0.14);
   --accent-glow: rgba(127, 203, 255, 0.35);
   --text: #f2f6fa;
   --muted: #8a94a0;
@@ -659,7 +659,7 @@ input[type='range'] {
   }
 }
 
-/* ---------- output & Snowball core ---------- */
+/* ---------- output & Amethyst core ---------- */
 .log-head {
   margin-bottom: 10px;
 }
@@ -1156,7 +1156,7 @@ body.reduce-motion .boot-bar > div {
   color: #04121d;
 }
 
-/* ---------- how many people are on Snowball ---------- */
+/* ---------- how many people are on Amethyst ---------- */
 .count-card {
   display: flex;
   align-items: center;
@@ -1927,7 +1927,7 @@ body.compact .log-view {
 
 /* ============================================================================
    The launchpad layout: a narrow icon rail, a greeting, and one large panel
-   that is the launch. No news column and no promoted tiles - Snowball has
+   that is the launch. No news column and no promoted tiles - Amethyst has
    nothing to advertise, and the front page should be the button you came for.
    ========================================================================== */
 
@@ -2322,7 +2322,7 @@ body:not(.reduce-motion) .count-dot {
 
 /* ---------- the one switch that turns it all off ---------- */
 /* Also honours the operating system's own "reduce motion", so somebody who has
-   asked Windows for less movement does not have to ask Snowball separately. */
+   asked Windows for less movement does not have to ask Amethyst separately. */
 body.reduce-motion *,
 body.reduce-motion *::before,
 body.reduce-motion *::after {
@@ -2752,7 +2752,7 @@ body.compact .skins-grid {
 
 
 /* ==========================================================================
-   LUCID launchpad: a generous play stage, navigation rail, and owner-editable
+   Amethyst launchpad: a generous play stage, navigation rail, and owner-editable
    featured/promotional spaces. Promotion artwork is local; no ad network or
    third-party scripts are loaded.
    ========================================================================== */
@@ -2780,7 +2780,7 @@ body.compact .skins-grid {
 .content {
   padding: 24px clamp(20px, 2.2vw, 38px) 26px;
 }
-.page-home.lucid-home {
+.page-home.amethyst-home {
   gap: 16px;
 }
 .home-topbar {
@@ -3220,56 +3220,56 @@ body.reduce-motion .promo-card {
 
 
 /* Compact launcher home: one dominant play stage and restrained news rail. */
-.lucid-home {
+.amethyst-home {
   min-height: calc(100vh - 50px);
 }
-.lucid-home .home-topbar {
+.amethyst-home .home-topbar {
   min-height: 48px;
   padding: 0 0 10px;
   align-items: center;
 }
-.lucid-home .welcome-hello {
+.amethyst-home .welcome-hello {
   font-size: 15px;
   letter-spacing: 0.16em;
 }
-.lucid-home .welcome-sub {
+.amethyst-home .welcome-sub {
   margin-top: 2px;
   font-size: 11px;
 }
-.lucid-home .home-grid {
+.amethyst-home .home-grid {
   grid-template-columns: minmax(0, 7fr) minmax(250px, 3fr);
   gap: 14px;
   min-height: calc(100vh - 136px);
 }
-.lucid-home .home-main {
+.amethyst-home .home-main {
   min-height: 0;
 }
-.lucid-home .launch-panel {
+.amethyst-home .launch-panel {
   min-height: calc(100vh - 136px);
   display: flex;
   flex-direction: column;
   padding: 20px clamp(18px, 2.3vw, 32px) 18px;
 }
-.lucid-home .launch-panel .hero-top {
+.amethyst-home .launch-panel .hero-top {
   flex: 0 0 auto;
 }
-.lucid-home .hero-name {
+.amethyst-home .hero-name {
   font-size: clamp(21px, 1.8vw, 29px);
 }
-.lucid-home .launch-scene {
+.amethyst-home .launch-scene {
   flex: 1 1 auto;
   min-height: 260px;
   margin: 10px 0 8px;
 }
-.lucid-home .launch-scene-mark {
+.amethyst-home .launch-scene-mark {
   width: 82px;
   height: 82px;
 }
-.lucid-home .launch-scene-orbit {
+.amethyst-home .launch-scene-orbit {
   width: min(390px, 62%);
   height: 148px;
 }
-.lucid-home .launch-meta {
+.amethyst-home .launch-meta {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -3279,30 +3279,30 @@ body.reduce-motion .promo-card {
   font-size: 11px;
   text-align: center;
 }
-.lucid-home .hero-actions {
+.amethyst-home .hero-actions {
   flex-wrap: wrap;
   margin-top: 10px;
 }
-.lucid-home .launch-secondary-actions {
+.amethyst-home .launch-secondary-actions {
   display: flex;
   gap: 8px;
 }
-.lucid-home .launch-panel .btn.play {
+.amethyst-home .launch-panel .btn.play {
   min-width: min(280px, 56%);
   padding: 14px 32px;
 }
-.lucid-home .home-aside {
+.amethyst-home .home-aside {
   max-height: none;
   overflow: visible;
 }
-.lucid-home .news-panel {
+.amethyst-home .news-panel {
   height: fit-content;
   min-height: 180px;
   padding: 15px;
   border-color: rgba(137, 165, 225, 0.24);
   background: linear-gradient(165deg, rgba(20, 29, 45, 0.82), rgba(9, 13, 21, 0.92));
 }
-.lucid-home .news-heading {
+.amethyst-home .news-heading {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3312,16 +3312,16 @@ body.reduce-motion .promo-card {
   font: 10px 'Monocraft', monospace;
   letter-spacing: 0.14em;
 }
-.lucid-home .news-heading svg {
+.amethyst-home .news-heading svg {
   width: 15px;
   height: 15px;
   color: var(--accent);
 }
-.lucid-home .news-list {
+.amethyst-home .news-list {
   display: flex;
   flex-direction: column;
 }
-.lucid-home .news-item {
+.amethyst-home .news-item {
   display: grid;
   grid-template-columns: 7px minmax(0, 1fr) auto;
   gap: 9px;
@@ -3335,17 +3335,17 @@ body.reduce-motion .promo-card {
   text-align: left;
   cursor: pointer;
 }
-.lucid-home .news-item:last-child {
+.amethyst-home .news-item:last-child {
   border-bottom: 0;
 }
-.lucid-home .news-item:disabled {
+.amethyst-home .news-item:disabled {
   cursor: default;
 }
-.lucid-home .news-item:not(:disabled):hover .news-copy strong,
-.lucid-home .news-item:not(:disabled):focus-visible .news-copy strong {
+.amethyst-home .news-item:not(:disabled):hover .news-copy strong,
+.amethyst-home .news-item:not(:disabled):focus-visible .news-copy strong {
   color: var(--accent);
 }
-.lucid-home .news-dot {
+.amethyst-home .news-dot {
   width: 5px;
   height: 5px;
   margin-top: 5px;
@@ -3353,20 +3353,20 @@ body.reduce-motion .promo-card {
   background: var(--accent);
   box-shadow: 0 0 9px rgba(105, 151, 255, 0.8);
 }
-.lucid-home .news-copy {
+.amethyst-home .news-copy {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
-.lucid-home .news-copy strong {
+.amethyst-home .news-copy strong {
   overflow: hidden;
   font-size: 12px;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.lucid-home .news-copy span {
+.amethyst-home .news-copy span {
   display: -webkit-box;
   overflow: hidden;
   color: var(--muted);
@@ -3375,11 +3375,11 @@ body.reduce-motion .promo-card {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.lucid-home .news-arrow {
+.amethyst-home .news-arrow {
   color: var(--accent);
   font-size: 13px;
 }
-.lucid-home .news-empty {
+.amethyst-home .news-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3391,37 +3391,37 @@ body.reduce-motion .promo-card {
   letter-spacing: 0.08em;
   text-align: center;
 }
-.lucid-home .news-empty-icon svg {
+.amethyst-home .news-empty-icon svg {
   width: 24px;
   height: 24px;
   color: rgba(157, 180, 235, 0.55);
 }
 @media (max-width: 980px) {
-  .lucid-home .home-grid {
+  .amethyst-home .home-grid {
     min-height: 0;
   }
-  .lucid-home .launch-panel {
+  .amethyst-home .launch-panel {
     min-height: 560px;
   }
 }
 @media (max-width: 620px) {
-  .lucid-home .launch-panel {
+  .amethyst-home .launch-panel {
     min-height: 520px;
     padding: 16px;
   }
-  .lucid-home .launch-scene {
+  .amethyst-home .launch-scene {
     min-height: 210px;
   }
-  .lucid-home .launch-meta {
+  .amethyst-home .launch-meta {
     flex-wrap: wrap;
   }
-  .lucid-home .launch-panel .btn.play {
+  .amethyst-home .launch-panel .btn.play {
     min-width: 100%;
   }
-  .lucid-home .launch-secondary-actions {
+  .amethyst-home .launch-secondary-actions {
     width: 100%;
   }
-  .lucid-home .launch-secondary-actions .btn {
+  .amethyst-home .launch-secondary-actions .btn {
     flex: 1;
   }
 }
@@ -3462,29 +3462,29 @@ html {
   border-color: rgba(214, 166, 255, 0.42);
   box-shadow: inset 0 0 22px rgba(173, 93, 255, 0.12), 0 7px 24px rgba(0, 0, 0, 0.22);
 }
-.lucid-home .home-topbar {
+.amethyst-home .home-topbar {
   padding-bottom: 9px;
   border-bottom-color: rgba(214, 166, 255, 0.18);
 }
-.lucid-home .home-topbar .welcome-hello {
+.amethyst-home .home-topbar .welcome-hello {
   color: #fff7ff;
   font-size: 15px;
   letter-spacing: 0.2em;
 }
-.lucid-home .home-topbar .picker {
+.amethyst-home .home-topbar .picker {
   min-width: 210px;
   border-color: rgba(214, 166, 255, 0.34);
   background: rgba(23, 12, 36, 0.9);
 }
-.lucid-home .home-grid {
+.amethyst-home .home-grid {
   grid-template-columns: minmax(0, 1fr) minmax(245px, 28%);
   gap: 0;
   min-height: calc(100vh - 126px);
 }
-.lucid-home .home-main {
+.amethyst-home .home-main {
   min-height: calc(100vh - 126px);
 }
-.lucid-home .launch-panel {
+.amethyst-home .launch-panel {
   min-height: calc(100vh - 126px);
   justify-content: center;
   padding: 28px clamp(18px, 4vw, 64px) 22px;
@@ -3493,7 +3493,7 @@ html {
   background: transparent;
   box-shadow: none;
 }
-.lucid-home .launch-panel::before {
+.amethyst-home .launch-panel::before {
   left: -12%;
   right: -12%;
   top: 38%;
@@ -3505,13 +3505,13 @@ html {
   mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 75%, transparent);
   opacity: 0.72;
 }
-.lucid-home .launch-panel::after {
+.amethyst-home .launch-panel::after {
   width: min(72%, 700px);
   height: 320px;
   top: 32%;
   background: radial-gradient(ellipse, rgba(163, 86, 244, 0.16), transparent 70%);
 }
-.lucid-home .launch-center {
+.amethyst-home .launch-center {
   position: relative;
   z-index: 2;
   display: flex;
@@ -3522,7 +3522,7 @@ html {
   min-height: 300px;
   text-align: center;
 }
-.lucid-home .launch-instance-name {
+.amethyst-home .launch-instance-name {
   max-width: min(70vw, 520px);
   overflow: hidden;
   color: rgba(247, 232, 255, 0.84);
@@ -3531,7 +3531,7 @@ html {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.lucid-home .launch-panel .btn.play {
+.amethyst-home .launch-panel .btn.play {
   min-width: 230px;
   padding: 17px 46px;
   border-color: rgba(228, 184, 255, 0.72);
@@ -3540,15 +3540,15 @@ html {
   font-size: 17px;
   letter-spacing: 0.18em;
 }
-.lucid-home .launch-panel .btn.play:hover {
+.amethyst-home .launch-panel .btn.play:hover {
   background: linear-gradient(135deg, #bd7af3, #8241bd);
   box-shadow: 0 15px 44px rgba(154, 76, 226, 0.46), inset 0 1px rgba(255, 255, 255, 0.28);
 }
-.lucid-home .launch-panel .play-group {
+.amethyst-home .launch-panel .play-group {
   display: inline-flex;
   justify-content: center;
 }
-.lucid-home .launch-panel .launch-progress {
+.amethyst-home .launch-panel .launch-progress {
   position: absolute;
   right: clamp(18px, 4vw, 64px);
   bottom: 22px;
@@ -3556,43 +3556,43 @@ html {
   z-index: 3;
   margin-top: 0;
 }
-.lucid-home .home-aside {
+.amethyst-home .home-aside {
   min-height: calc(100vh - 126px);
   padding-left: 18px;
   border-left: 1px solid rgba(214, 166, 255, 0.16);
   background: rgba(12, 7, 19, 0.26);
 }
-.lucid-home .news-panel {
+.amethyst-home .news-panel {
   min-height: 180px;
   border: 0;
   border-radius: 0;
   background: transparent;
 }
-.lucid-home .news-heading {
+.amethyst-home .news-heading {
   color: #e1c8f7;
   border-bottom-color: rgba(214, 166, 255, 0.2);
 }
-.lucid-home .news-heading svg,
-.lucid-home .news-item:not(:disabled):hover .news-copy strong,
-.lucid-home .news-item:not(:disabled):focus-visible .news-copy strong {
+.amethyst-home .news-heading svg,
+.amethyst-home .news-item:not(:disabled):hover .news-copy strong,
+.amethyst-home .news-item:not(:disabled):focus-visible .news-copy strong {
   color: var(--accent);
 }
-.lucid-home .news-item {
+.amethyst-home .news-item {
   border-bottom-color: rgba(214, 166, 255, 0.12);
 }
-.lucid-home .news-dot {
+.amethyst-home .news-dot {
   background: var(--accent);
   box-shadow: 0 0 9px rgba(201, 150, 255, 0.85);
 }
 @media (max-width: 980px) {
-  .lucid-home .home-grid {
+  .amethyst-home .home-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .lucid-home .home-main,
-  .lucid-home .launch-panel {
+  .amethyst-home .home-main,
+  .amethyst-home .launch-panel {
     min-height: 560px;
   }
-  .lucid-home .home-aside {
+  .amethyst-home .home-aside {
     min-height: 0;
     padding: 0;
     border-left: 0;
@@ -3600,14 +3600,14 @@ html {
   }
 }
 @media (max-width: 620px) {
-  .lucid-home .launch-panel {
+  .amethyst-home .launch-panel {
     min-height: 500px;
     padding: 18px 14px 22px;
   }
-  .lucid-home .launch-center {
+  .amethyst-home .launch-center {
     min-height: 250px;
   }
-  .lucid-home .launch-panel .btn.play {
+  .amethyst-home .launch-panel .btn.play {
     min-width: 210px;
   }
 }

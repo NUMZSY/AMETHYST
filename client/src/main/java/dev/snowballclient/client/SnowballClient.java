@@ -111,7 +111,7 @@ public final class SnowballClient implements ClientModInitializer {
 		return instance;
 	}
 
-	/** Whether to draw the LUCID loading screen. Safe before the client has started: the answer is then yes. */
+	/** Whether to draw the Amethyst loading screen. Safe before the client has started: the answer is then yes. */
 	public static boolean showLoadingScreen() {
 		return ModuleRegistry.INTERFACE == null || ModuleRegistry.INTERFACE.customLoadingScreen.isOn();
 	}
@@ -120,7 +120,7 @@ public final class SnowballClient implements ClientModInitializer {
 	 * How ranks appear in the player list: "badge_tag", "badge", "tag", or "off" for nothing at all.
 	 * The mixin reads this rather than deciding for itself, so the shape stays one setting.
 	 */
-	/** Whether a LUCID badge is drawn on the name above a player's head. */
+	/** Whether a Amethyst badge is drawn on the name above a player's head. */
 	private static final java.util.function.Supplier<SnowballPresence.Account> PRESENCE_ACCOUNT = () -> {
 		var user = Minecraft.getInstance().getUser();
 		return user == null ? null : new SnowballPresence.Account(user.getName(), user.getProfileId(), user.getAccessToken());
@@ -197,7 +197,7 @@ public final class SnowballClient implements ClientModInitializer {
 				loader::isModLoaded, ModScanner.disabledMods(loader.getGameDir().resolve("mods")));
 		config.loadAll(modules, theme, waypoints);
 		ModuleRegistry.INTERFACE.pullFromTheme(config.clientSettings());
-		// Snowball's screens blur the world behind them when the look and the setting ask for it.
+		// Amethyst's screens blur the world behind them when the look and the setting ask for it.
 		dev.snowballclient.client.ui.View.setBackgroundBlur(() -> theme.glass() && theme.blurBehind);
 		for (ExternalModModule external : ModuleRegistry.EXTERNAL_MODS) external.syncFromRequests();
 		ModuleRegistry.FPS_BOOST.arm();
@@ -270,7 +270,7 @@ public final class SnowballClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(this::onEndTick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> saveAll());
-		// Other LUCID players see this player's badge only while this game runs LUCID.
+		// Other Amethyst players see this player's badge only while this game runs Amethyst.
 		if (communityFeaturesEnabled()) SnowballPresence.start(PRESENCE_ACCOUNT, () -> ModuleRegistry.INTERFACE == null || ModuleRegistry.INTERFACE.showMe.isOn());
 		else SnowballPresence.stop();
 		SkinHooks.account = PRESENCE_ACCOUNT;
@@ -278,7 +278,7 @@ public final class SnowballClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> SnowballPresence.stop());
 		// The launcher passes the rank the backend granted this account; the client only reads it.
 		SnowballPlayers.setSelfRank(communityFeaturesEnabled() ? Rank.byId(System.getProperty("lucid.rank", "snowball")) : Rank.SNOWBALL);
-		LOGGER.info("LUCID initialised with {} modules", modules.all().size());
+		LOGGER.info("Amethyst initialised with {} modules", modules.all().size());
 	}
 
 	private static Vec3 closestPoint(AABB box, Vec3 from) {
@@ -373,7 +373,7 @@ public final class SnowballClient implements ClientModInitializer {
 		}
 		// Whether other players can see your badge, said once when it changes.
 		String badgeNews = communityFeaturesEnabled() ? SnowballPresence.takeNews() : null;
-		if (badgeNews != null) NotificationCenter.post("LUCID badge", badgeNews);
+		if (badgeNews != null) NotificationCenter.post("Amethyst badge", badgeNews);
 
 		if (--autosaveCountdown <= 0) {
 			autosaveCountdown = AUTOSAVE_TICKS;
@@ -446,6 +446,6 @@ public final class SnowballClient implements ClientModInitializer {
 	private void saveAll() {
 		if (config == null) return;
 		config.saveAll(modules, theme, waypoints);
-		LOGGER.info("LUCID settings saved");
+		LOGGER.info("Amethyst settings saved");
 	}
 }

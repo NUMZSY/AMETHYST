@@ -1,4 +1,4 @@
-# Snowball Client website. Caddy obtains and renews the HTTPS certificate automatically.
+# Amethyst Client website. Caddy obtains and renews the HTTPS certificate automatically.
 snowball.krakensmp.xyz {
 	root * /var/www/snowball
 	encode zstd gzip

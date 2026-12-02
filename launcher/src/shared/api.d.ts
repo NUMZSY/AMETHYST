@@ -2,7 +2,7 @@
  * Data shapes exchanged between the Electron main process and the renderer. Declared globally
  * (no imports/exports) so the renderer compiles to a plain script with no module loader.
  */
-declare namespace Snowball {
+declare namespace Amethyst {
   type LoaderId = 'vanilla' | 'fabric' | 'quilt' | 'forge' | 'neoforge';
   type PerformanceProfileId = 'none' | 'balanced' | 'fps-boost' | 'maximum-fps' | 'visual-quality';
   type FolderId = 'root' | 'mods' | 'config' | 'resourcepacks' | 'shaderpacks' | 'saves' | 'screenshots' | 'logs' | 'crash-reports';
@@ -22,7 +22,7 @@ declare namespace Snowball {
     jvmArgs: string;
     gameArgs: string;
     window: { width: number; height: number; fullscreen: boolean };
-    /** LUCID build for this instance's version and loader; supported is false when none exists yet. */
+    /** Amethyst build for this instance's version and loader; supported is false when none exists yet. */
     snowball: { supported: boolean; version: string | null };
     performanceProfile: PerformanceProfileId;
     created: string;
@@ -63,7 +63,7 @@ declare namespace Snowball {
     loader: string;
     size: number;
     managed: boolean;
-    /** The Fabric API a LUCID instance needs ("required") can be updated but not removed or turned off. */
+    /** The Fabric API a Amethyst instance needs ("required") can be updated but not removed or turned off. */
     protection: 'required' | null;
     error?: string;
   }
@@ -185,7 +185,7 @@ declare namespace Snowball {
     memory: { totalMb: number; recommendedMaxMb: number; safeUpperLimitMb: number };
     profiles: PerformanceProfile[];
     dataRoot: string;
-    /** LUCID builds shipped with this launcher, newest first. */
+    /** Amethyst builds shipped with this launcher, newest first. */
     snowballBuilds: Array<{ version: string; minecraft: string }>;
     canAddOffline: boolean;
     /** Discord Rich Presence: whether this build has an application, and how the connection is. */
@@ -239,7 +239,7 @@ declare namespace Snowball {
   type ScanVerdict = 'known' | 'clean' | 'watch' | 'suspicious' | 'dangerous';
 
   interface KnownMod {
-    source: 'Modrinth' | 'Snowball';
+    source: 'Modrinth' | 'Amethyst';
     project: string;
     version: string;
   }
@@ -351,7 +351,7 @@ declare namespace Snowball {
     status: 'open' | 'investigating' | 'fixed' | 'duplicate' | 'invalid';
   }
 
-  /** A LUCID+ player's cape design waiting for staff: 10x16 colours as 960 hex digits. */
+  /** A Amethyst+ player's cape design waiting for staff: 10x16 colours as 960 hex digits. */
   interface CapeRequest {
     uuid: string;
     name: string;
@@ -361,7 +361,7 @@ declare namespace Snowball {
     replaces: boolean;
   }
 
-  /** Somebody holding a rank above plain Snowball, for the Ranks overview. */
+  /** Somebody holding a rank above plain Amethyst, for the Ranks overview. */
   interface RankedPerson {
     uuid: string;
     name: string;
@@ -564,5 +564,5 @@ declare namespace Snowball {
 }
 
 interface Window {
-  snowball: Snowball.Api;
+  snowball: Amethyst.Api;
 }

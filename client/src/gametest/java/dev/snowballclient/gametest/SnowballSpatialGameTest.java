@@ -27,7 +27,7 @@ import static dev.snowballclient.gametest.ClientSteps.onClient;
 import static dev.snowballclient.gametest.ClientSteps.skipped;
 
 /**
- * 3D Menus as windows in a real world: the menu key puts the Snowball menu up in front of you with
+ * 3D Menus as windows in a real world: the menu key puts the Amethyst menu up in front of you with
  * no screen over the game, the crosshair points at it, its search box takes typing once clicked, a
  * second window opens beside it, and a click on a window's red dot (a real mouse click, through the
  * game's mouse handling) closes it. The cosmetics page is photographed as a window too.
@@ -67,7 +67,7 @@ public final class SnowballSpatialGameTest implements FabricClientGameTest {
 		endOnTitle(context);
 	}
 
-	/** 3D Menus set to lean leans Snowball's other menus, never the main menu. */
+	/** 3D Menus set to lean leans Amethyst's other menus, never the main menu. */
 	private static void mainMenuStaysFlat(ClientGameTestContext context) {
 		onClient(context, mc -> {
 			ModuleRegistry.MENU_3D.style.set(Menu3D.LEAN);
@@ -98,7 +98,7 @@ public final class SnowballSpatialGameTest implements FabricClientGameTest {
 			check(mc.gui.screen() == null, "no screen covers the game, got " + mc.gui.screen());
 			List<SpatialWindow> windows = SpatialGame.windows().windows();
 			check(windows.size() == 1, "one window, got " + windows.size());
-			check(windows.get(0).view() instanceof RadialMenuView, "the Snowball menu, got " + windows.get(0).view());
+			check(windows.get(0).view() instanceof RadialMenuView, "the Amethyst menu, got " + windows.get(0).view());
 			check(SpatialGame.windows().hover().part() == SpatialWindow.Part.PAGE,
 					"the crosshair is on the menu, got " + SpatialGame.windows().hover().part());
 			check(SpatialGame.windows().canvas(windows.get(0)).size() > 20, "the menu drew its page");

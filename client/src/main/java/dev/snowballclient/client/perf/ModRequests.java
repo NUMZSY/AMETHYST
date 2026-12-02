@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 
 /**
  * Requests the launcher applies before the next launch (mod jars cannot be toggled while the game
- * is running). Stored as config/snowballclient/mod-requests.json inside the instance; the Snowball
+ * is running). Stored as config/snowballclient/mod-requests.json inside the instance; the Amethyst
  * launcher reads it and enables/disables mod jars and installs the requested performance profile.
  */
 public final class ModRequests {

@@ -108,7 +108,7 @@ export function createModrinthPackDownloader(options: { concurrency?: number; re
   return new DownloadManager({
     concurrency: options.concurrency ?? 4,
     retries: options.retries ?? 2,
-    userAgent: options.userAgent ?? 'LUCID Launcher',
+    userAgent: options.userAgent ?? 'Amethyst Launcher',
     fetchImpl: fetchMrpackUrl,
   });
 }
@@ -277,7 +277,7 @@ function readEntryStream(zip: ZipFile, entry: Entry): Promise<NodeJS.ReadableStr
 }
 
 async function writeOverride(zip: ZipFile, entry: Entry, destination: string): Promise<void> {
-  const temp = `${destination}.lucid-part`;
+  const temp = `${destination}.amethyst-part`;
   await mkdir(dirname(destination), { recursive: true });
   await rm(temp, { force: true });
   const input = await readEntryStream(zip, entry);

@@ -5,7 +5,7 @@ import dev.snowballclient.client.gui.snowglass.OffMaterial;
 import dev.snowballclient.client.hud.GuiDraw;
 
 /**
- * Drawing surface for Snowball's own interface, in GUI coordinates. Each Minecraft version implements it
+ * Drawing surface for Amethyst's own interface, in GUI coordinates. Each Minecraft version implements it
  * once, so everything drawn with it looks and behaves the same on every version.
  */
 public interface Canvas extends GuiDraw.Fill {

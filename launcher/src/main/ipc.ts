@@ -33,7 +33,7 @@ function joinArgs(args: string[]): string {
   return args.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ');
 }
 
-function toDto(summary: InstanceSummary, launcher: Launcher): Snowball.Instance {
+function toDto(summary: InstanceSummary, launcher: Launcher): Amethyst.Instance {
   const c = summary.config;
   return {
     id: c.id,
@@ -221,7 +221,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     return toDto(summary, launcher);
   };
 
-  handle('state:get', async (): Promise<Snowball.AppState> => {
+  handle('state:get', async (): Promise<Amethyst.AppState> => {
     const rec = recommendMemory();
     const instances = await launcher.instances.list();
     return {
@@ -249,7 +249,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     return loader ? loader.listVersions(str(mc, 'Minecraft version', 64)) : [];
   });
 
-  handle('instances:create', async (raw: Snowball.CreateInstance) => {
+  handle('instances:create', async (raw: Amethyst.CreateInstance) => {
     const loader = LOADER_IDS.includes(raw?.loader) ? raw.loader : 'vanilla';
     const profile = PROFILE_IDS.includes(raw?.performanceProfile) ? raw.performanceProfile : 'none';
     const config = await launcher.createInstance({
@@ -262,8 +262,8 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     return dto(config.id);
   });
 
-  const pickedModpacks = new Map<string, { filePath: string; preview: Snowball.ModpackPreview }>();
-  handle('modpack:preview', async (): Promise<Snowball.ModpackPreview | null> => {
+  const pickedModpacks = new Map<string, { filePath: string; preview: Amethyst.ModpackPreview }>();
+  handle('modpack:preview', async (): Promise<Amethyst.ModpackPreview | null> => {
     const result = await dialog.showOpenDialog(win, {
       title: 'Import a Modrinth modpack',
       properties: ['openFile'],
@@ -272,7 +272,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     if (result.canceled || !result.filePaths[0]) return null;
     const plan = await inspectModrinthPack(result.filePaths[0]);
     const token = randomUUID();
-    const preview: Snowball.ModpackPreview = { token, ...plan.info, ...plan.preview };
+    const preview: Amethyst.ModpackPreview = { token, ...plan.info, ...plan.preview };
     pickedModpacks.set(token, { filePath: result.filePaths[0], preview });
     while (pickedModpacks.size > 10) pickedModpacks.delete(pickedModpacks.keys().next().value!);
     return preview;
@@ -303,7 +303,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     }
   });
 
-  handle('instances:update', async (id: unknown, patch: Snowball.InstancePatch) => {
+  handle('instances:update', async (id: unknown, patch: Amethyst.InstancePatch) => {
     const iid = await instanceId(id);
     if (launcher.processes.isRunning(iid) || launcher.launchPhase(iid)) throw new Error('Stop the game before editing this instance.');
     await launcher.instances.update(iid, (c) => {
@@ -396,7 +396,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     return { gameDir: launcher.instances.gameDir(iid), minecraftVersion: config.minecraftVersion, loader: config.loader };
   };
 
-  handle('browse:search', async (raw: Snowball.ModSearchOptions) => {
+  handle('browse:search', async (raw: Amethyst.ModSearchOptions) => {
     const offset = Number.isInteger(raw?.offset) ? Math.min(Math.max(raw.offset, 0), 10_000) : 0;
     const resourceType = raw?.resourceType ?? 'mods';
     const projectType = ({
@@ -410,7 +410,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
       query: typeof raw?.query === 'string' ? str(raw.query, 'search text', 200) : '',
       loader: typeof raw?.loader === 'string' && MOD_LOADERS.includes(raw.loader) ? raw.loader : null,
       gameVersion: raw?.gameVersion ? str(raw.gameVersion, 'Minecraft version', 64) : null,
-      sort: (raw?.sort === 'name' ? 'relevance' : raw?.sort ?? 'relevance') as Exclude<Snowball.ModSort, 'name'>,
+      sort: (raw?.sort === 'name' ? 'relevance' : raw?.sort ?? 'relevance') as Exclude<Amethyst.ModSort, 'name'>,
       offset,
       limit: 20,
       projectType,
@@ -465,7 +465,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
   handle('core:status', async (id: unknown) => launcher.inspectCore(await instanceId(id)));
   handle('core:repair', async (id: unknown) => {
     const iid = await instanceId(id);
-    if (launcher.processes.isRunning(iid) || launcher.launchPhase(iid)) throw new Error('Stop the game before repairing LUCID.');
+    if (launcher.processes.isRunning(iid) || launcher.launchPhase(iid)) throw new Error('Stop the game before repairing Amethyst.');
     return launcher.repairCore(iid);
   });
   handle('game:verify-files', async (id: unknown) => {
@@ -477,7 +477,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
   handle('core:supports', async (mc: unknown, loader: unknown) =>
     launcher.snowballSupport(str(mc, 'Minecraft version', 64), LOADER_IDS.includes(loader as never) ? (loader as InstanceConfig['loader']) : 'vanilla'));
 
-  handle('settings:update', async (patch: Partial<Snowball.Settings>) => {
+  handle('settings:update', async (patch: Partial<Amethyst.Settings>) => {
     const updated = await launcher.settings.update((s) => {
       // performance was missing, so the "Install optimisation mods" switch never saved.
       for (const key of ['appearance', 'downloads', 'java', 'game', 'accounts', 'updates', 'performance', 'discord', 'logs'] as const) {
@@ -519,7 +519,7 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     return id;
   };
   // Pictures go to the page as data URLs: its CSP allows data: images, never the filesystem.
-  const skinLibrary = async (): Promise<Snowball.SkinLibrary> => {
+  const skinLibrary = async (): Promise<Amethyst.SkinLibrary> => {
     const account = skinAccount();
     const skins = await Promise.all((await launcher.skins.library.list()).map(async (skin) => {
       const png = await launcher.skins.library.png(skin.id).catch(() => null);
@@ -527,13 +527,13 @@ export function registerIpc(launcher: Launcher, win: BrowserWindow, updates?: Up
     }));
     const worn = account ? launcher.skins.equippedFor(account.id) : null;
     return {
-      skins: skins.filter((s): s is Snowball.Skin => s !== null),
+      skins: skins.filter((s): s is Amethyst.Skin => s !== null),
       equipped: worn?.texture ?? null,
       equippedVariant: worn?.variant ?? null,
       account: account ? { name: account.name, canEquip: account.type === 'msa' } : null,
     };
   };
-  const added = async (result: { skin: { id: string }; existed: boolean }): Promise<Snowball.SkinAdded> =>
+  const added = async (result: { skin: { id: string }; existed: boolean }): Promise<Amethyst.SkinAdded> =>
     ({ library: await skinLibrary(), id: result.skin.id, existed: result.existed });
 
   handle('skins:list', () => skinLibrary());

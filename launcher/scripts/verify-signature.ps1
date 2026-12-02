@@ -6,19 +6,19 @@
   Run after `npm run dist`. Every installer and portable executable is inspected and the result
   printed. The exit code is what matters:
 
-    0  every artefact is Valid, or SNOWBALL_ALLOW_UNSIGNED=1 and every artefact is NotSigned
+    0  every artefact is Valid, or the existing unsigned-build flag and every artefact is NotSigned
     1  something is signed badly, tampered with, or signed by an unexpected publisher
 
   A build that is merely unsigned is not silently treated as fine: it has to be allowed
   explicitly, so an unsigned artefact can never reach a release by accident.
 
-  Snowball has no code-signing certificate yet (SignPath Foundation approval is pending), so
-  local builds are expected to report NotSigned. Set SNOWBALL_ALLOW_UNSIGNED=1 for those.
+  Amethyst has no code-signing certificate yet (SignPath Foundation approval is pending), so
+  local builds are expected to report NotSigned. Set the existing unsigned-build flag for those.
 #>
 
 $ErrorActionPreference = 'Stop'
 $release = Join-Path $PSScriptRoot '..\release'
-$expectedPublisher = 'LUCID'
+$expectedPublisher = 'Amethyst'
 $allowUnsigned = $env:SNOWBALL_ALLOW_UNSIGNED -eq '1'
 
 if (-not (Test-Path $release)) {
@@ -27,7 +27,7 @@ if (-not (Test-Path $release)) {
 }
 
 # Only what actually gets published. Recursing would also pick up win-unpacked/, which holds
-# electron-builder's own helper binaries rather than anything Snowball ships as a download.
+# electron-builder's own helper binaries rather than anything Amethyst ships as a download.
 $artefacts = Get-ChildItem -Path (Join-Path $release '*') -Include *.exe, *.appx -File
 if ($artefacts.Count -eq 0) {
   Write-Host "No .exe or .appx artefacts found in $release." -ForegroundColor Yellow
@@ -74,7 +74,7 @@ if ($bad -gt 0) {
   exit 1
 }
 if ($unsigned -gt 0 -and -not $allowUnsigned) {
-  Write-Host 'Refusing to publish unsigned artefacts. Set SNOWBALL_ALLOW_UNSIGNED=1 if that is intended.' -ForegroundColor Red
+  Write-Host 'Refusing to publish unsigned artefacts. Set the existing unsigned-build flag if that is intended.' -ForegroundColor Red
   exit 1
 }
 Write-Host 'All good.' -ForegroundColor Green

@@ -30,7 +30,7 @@ import java.util.Date;
  * would otherwise close the game. It writes the crash report Minecraft would have written, leaves
  * the world the way the pause menu's Disconnect does (the integrated server saves it as it stops),
  * and opens {@link CrashView}, from which the same world or server can be joined again. Whenever it
- * should not or cannot, it says no and the game crashes as it would without Snowball.
+ * should not or cannot, it says no and the game crashes as it would without Amethyst.
  *
  * <p>1.8.9 also crashes on purpose when its integrated server has crashed; that goes through a
  * different path and is left alone here.
@@ -57,8 +57,8 @@ public final class LegacyCrashRecovery {
 		}
 		CrashGuard.GAME.beginRecovery();
 		try {
-			LOGGER.error("Snowball Anti-Crash caught a crash and is keeping the game open", error);
-			CrashReport report = error instanceof CrashException reported ? reported.getReport() : CrashReport.create(error, "Caught by Snowball Anti-Crash");
+			LOGGER.error("Amethyst Anti-Crash caught a crash and is keeping the game open", error);
+			CrashReport report = error instanceof CrashException reported ? reported.getReport() : CrashReport.create(error, "Caught by Amethyst Anti-Crash");
 			client.addSystemDetailsToCrashReport(report);
 			File file = save(client, report);
 			CrashCulprit.Suspect suspect = suspect(report.getCause());

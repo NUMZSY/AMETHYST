@@ -1,10 +1,10 @@
-// The Snowball+ store: finds the Minecraft account for the name typed, then opens Stripe's checkout
-// for it. Stripe tells Snowball's worker when someone pays (server/chat-worker, /store/stripe), and
-// the worker gives that account Snowball+.
+// The Amethyst+ store: finds the Minecraft account for the name typed, then opens Stripe's checkout
+// for it. Stripe tells Amethyst's worker when someone pays (server/chat-worker, /store/stripe), and
+// the worker gives that account Amethyst+.
 (function () {
   'use strict';
 
-  // The Snowball+ Payment Link from the Stripe dashboard. The price on the page is written in
+  // The Amethyst+ Payment Link from the Stripe dashboard. The price on the page is written in
   // store.html; keep it the same as the link's.
   const CHECKOUT = 'https://buy.stripe.com/cNi7sLbdAcm9fTJfpJbV600';
   // Mojang's own lookup refuses requests from web pages, so names are looked up here.

@@ -42,7 +42,7 @@ import org.lwjgl.input.Keyboard;
 
 import java.nio.file.Path;
 
-/** Snowball Client on Minecraft 1.8.9: the same menus and settings as the newer versions. */
+/** Amethyst Client on Minecraft 1.8.9: the same menus and settings as the newer versions. */
 public final class SnowballClient implements ClientModInitializer {
 	public static final String MOD_ID = "snowballclient";
 	public static final Logger LOGGER = LogManager.getLogger("SnowballClient");
@@ -161,7 +161,7 @@ public final class SnowballClient implements ClientModInitializer {
 		HudRenderCallback.EVENT.register((client, tickDelta) -> hud.render(hudCanvas.frame()));
 		ClientTickEvents.END_CLIENT_TICK.register(this::onEndTick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> saveAll());
-		// Other Snowball players see this player's badge only while this game runs Snowball Client.
+		// Other Amethyst players see this player's badge only while this game runs Amethyst Client.
 		if (communityFeaturesEnabled()) SnowballPresence.start(SnowballClient::presenceAccount, () -> ModuleRegistry.INTERFACE == null || ModuleRegistry.INTERFACE.showMe.isOn());
 		else SnowballPresence.stop();
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> SnowballPresence.stop());
@@ -170,7 +170,7 @@ public final class SnowballClient implements ClientModInitializer {
 		SkinHooks.account = SnowballClient::presenceAccount;
 		// The launcher passes the rank the backend granted this account; the client only reads it.
 		SnowballPlayers.setSelfRank(communityFeaturesEnabled() ? Rank.byId(System.getProperty("lucid.rank", "snowball")) : Rank.SNOWBALL);
-		LOGGER.info("LUCID initialised with {} modules", modules.all().size());
+		LOGGER.info("Amethyst initialised with {} modules", modules.all().size());
 	}
 
 	public static boolean communityFeaturesEnabled() {
@@ -233,7 +233,7 @@ public final class SnowballClient implements ClientModInitializer {
 		else if (checkTicks == checkAt + 20) LegacyScreen.show(new RadialMenuView(this));
 		else if (checkTicks == checkAt + 60) screenshot(client, "check_snowball_menu");
 		// Anti-Crash: a deliberate error, as a broken mod would throw; the crash screen takes over.
-		else if (checkTicks == checkAt + 80) throw new IllegalStateException("Snowball Anti-Crash automated check");
+		else if (checkTicks == checkAt + 80) throw new IllegalStateException("Amethyst Anti-Crash automated check");
 		else if (checkTicks == checkAt + 120) screenshot(client, "check_anti_crash");
 		else if (checkTicks == checkAt + 140 && client.currentScreen instanceof LegacyScreen screen && screen.view() instanceof CrashView crash) crash.press("Title screen");
 		else if (checkTicks == checkAt + 180) screenshot(client, "check_after_crash");
@@ -247,7 +247,7 @@ public final class SnowballClient implements ClientModInitializer {
 	private void showMenuHint(MinecraftClient client) {
 		if (!config.clientSettings().showMenuHint) return;
 		String key = Keyboard.getKeyName(openMenuKey.getCode());
-		client.inGameHud.getChatHud().addMessage(new LiteralText("Press " + key + " to open the Snowball Client menu"));
+		client.inGameHud.getChatHud().addMessage(new LiteralText("Press " + key + " to open the Amethyst Client menu"));
 		config.clientSettings().showMenuHint = false;
 	}
 
@@ -267,6 +267,6 @@ public final class SnowballClient implements ClientModInitializer {
 	private void saveAll() {
 		if (config == null) return;
 		config.saveAll(modules, theme, waypoints);
-		LOGGER.info("Snowball Client settings saved");
+		LOGGER.info("Amethyst Client settings saved");
 	}
 }

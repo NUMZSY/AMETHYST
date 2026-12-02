@@ -160,7 +160,7 @@ class ConfigTest {
 
 	@Test
 	void aSnowglassUpgradeKeepsWhatThePlayerChose() throws IOException {
-		// gui.json as Snowball 1.10.0 wrote it: frosted look, see-through panels, animations off, a big menu.
+		// gui.json as Amethyst 1.10.0 wrote it: frosted look, see-through panels, animations off, a big menu.
 		Files.writeString(dir.resolve("gui.json"), """
 				{"schemaVersion":1,"backgroundOpacity":0.55,"panelOpacity":0.6,"borderOpacity":0.22,
 				 "accentColor":"#FFB794FF","highlightColor":"#FFEDE4FF","textColor":"#FFF2F6FA","mutedTextColor":"#FF8A94A0",
@@ -174,7 +174,7 @@ class ConfigTest {
 		assertEquals(0.6f, theme.panelOpacity, 0.01f, "flat panels look as they did");
 		assertTrue(theme.reduceMotion, "animation speed 0 becomes Reduce Motion");
 		assertEquals(0f, theme.motion());
-		assertEquals(0xFF0B0F14, theme.surfaceColor, "the old default panel colour becomes the brand surface");
+		assertEquals(0xFF160D24, theme.surfaceColor, "the old default panel colour becomes the Amethyst surface");
 		assertEquals(Theme.MAX_SCALE, theme.scale, "menu scale is clamped to 75-125%");
 		assertEquals(0xFFB794FF, theme.accentColor);
 		assertFalse(theme.blurBehind);

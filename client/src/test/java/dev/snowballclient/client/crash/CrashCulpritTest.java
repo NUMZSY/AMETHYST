@@ -15,7 +15,7 @@ class CrashCulpritTest {
 				"net.fabricmc.fabric.", "fabric-lifecycle-events-v1",
 				"dev.snowballclient.", "snowballclient",
 				"net.fabricmc.loader.", "fabricloader");
-		private final Map<String, String> names = Map.of("sodium", "Sodium", "snowballclient", "Snowball Client",
+		private final Map<String, String> names = Map.of("sodium", "Sodium", "snowballclient", "Amethyst Client",
 				"fabric-lifecycle-events-v1", "Fabric Lifecycle Events (v1)", "iris", "Iris",
 				"legacy-fabric-lifecycle-events-v1-common-versioned", "Legacy Fabric Lifecycle Events (V1)");
 
@@ -106,7 +106,7 @@ class CrashCulpritTest {
 		Throwable e = thrownAt(
 				at("dev.snowballclient.client.gui.RadialMenuView", "render"),
 				at("net.minecraft.client.gui.screens.Screen", "render"));
-		assertEquals("Snowball Client (snowballclient)", CrashCulprit.find(e, MODS).toString());
+		assertEquals("Amethyst Client (snowballclient)", CrashCulprit.find(e, MODS).toString());
 	}
 
 	@Test

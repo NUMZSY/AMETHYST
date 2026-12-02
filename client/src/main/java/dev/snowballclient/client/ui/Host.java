@@ -30,7 +30,7 @@ public interface Host {
 		return null;
 	}
 
-	/** True when the key press being handled is the key bound to open the LUCID menu. */
+	/** True when the key press being handled is the key bound to open the Amethyst menu. */
 	boolean isMenuKey(int key);
 
 	boolean isControlDown();

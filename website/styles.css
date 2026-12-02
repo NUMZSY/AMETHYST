@@ -4,16 +4,16 @@
   font-display: swap;
 }
 
-/* The first block is Snowball's shared design tokens (design/tokens.json); launcher/test/design.test.ts
+/* The first block is Amethyst's shared design tokens (design/tokens.json); launcher/test/design.test.ts
    checks them against the launcher's own stylesheet, so change them there first. */
 :root {
   --bg: #05070a;
   --surface: #0b0f14;
   --surface-2: #10151c;
-  --border: rgba(221, 243, 255, 0.08);
-  --border-strong: rgba(221, 243, 255, 0.16);
-  --accent: #7fcbff;
-  --accent-soft: rgba(127, 203, 255, 0.14);
+  --border: rgba(232, 210, 255, 0.08);
+  --border-strong: rgba(232, 210, 255, 0.16);
+  --accent: #b56cff;
+  --accent-soft: rgba(181, 108, 255, 0.14);
   --text: #f2f6fa;
   --muted: #8a94a0;
   --radius: 10px;
@@ -1449,7 +1449,7 @@ details[open] > :not(summary) {
   margin: 0;
 }
 
-/* ---------- Snowball+ store ---------- */
+/* ---------- Amethyst+ store ---------- */
 .store-hero {
   padding: 56px 0 var(--section);
 }

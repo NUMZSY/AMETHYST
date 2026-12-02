@@ -4,7 +4,7 @@ import dev.snowballclient.client.gui.anim.FrameClock;
 import dev.snowballclient.client.gui.anim.Smoothed;
 
 /**
- * 3D Menus: Snowball's screens lean towards the mouse like a card held in front of you, with layers
+ * 3D Menus: Amethyst's screens lean towards the mouse like a card held in front of you, with layers
  * that float above each other and edges that show their thickness.
  *
  * <p>Minecraft's interface is drawn flat, with a 2D transform. Turning a flat page about its two
@@ -15,7 +15,7 @@ import dev.snowballclient.client.gui.anim.Smoothed;
  * so they land on what is under the mouse.
  *
  * <p>One screen is drawn at a time, so the state is kept here rather than in each view; that also
- * lets the lean carry on smoothly from one LUCID screen to the next.
+ * lets the lean carry on smoothly from one Amethyst screen to the next.
  */
 public final class Depth {
 	/** What the 3D Menus module decides; installed by that module, absent on builds without it. */

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs or updates the Snowball Client website on this server.
+# Installs or updates the Amethyst Client website on this server.
 # Run as root from the uploaded folder:  sudo bash deploy/install.sh
 # Safe to run again after changing the site: it re-copies files and reloads Caddy.
 set -euo pipefail
@@ -13,7 +13,7 @@ fail() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
 [ "$(id -u)" -eq 0 ] || fail "Run this with sudo (as root)."
 [ -f "$SITE_DIR/index.html" ] || fail "index.html not found next to deploy/. Upload the whole website folder."
-[ -f "$SITE_DIR/downloads/SnowballClient-1.0.0-setup.exe" ] || echo "WARNING: downloads/*.exe missing; the download buttons will 404."
+[ -f "$SITE_DIR/downloads/Amethyst-1.0.0-setup.exe" ] || echo "WARNING: downloads/*.exe missing; the download buttons will 404."
 
 # ---- 1. Never take over ports another web server already uses ----
 if command -v ss >/dev/null 2>&1; then

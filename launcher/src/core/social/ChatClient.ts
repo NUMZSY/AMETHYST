@@ -11,13 +11,13 @@ export interface ChatMessage {
   uuid: string;
   text: string;
   at: string;
-  /** Set on messages from the LUCID team. */
+  /** Set on messages from the Amethyst team. */
   staff?: boolean;
   /** Set on the launcher's own notes, e.g. "you are muted". */
   system?: boolean;
   /** The sender's rank, for the tag before their name. */
   rank?: string;
-  /** A LUCID+ name colour id (see NAME_COLOURS in the renderer). */
+  /** A Amethyst+ name colour id (see NAME_COLOURS in the renderer). */
   colour?: string;
 }
 
@@ -87,7 +87,7 @@ function describeJoinFailure(status: number, body: string): string {
   if (text.includes('insufficientprivileges') || text.includes('multiplayer')) {
     return 'This Microsoft account is not allowed to play multiplayer, so Minecraft will not vouch for it. Turn multiplayer on in the Xbox privacy settings for the account and try again.';
   }
-  if (text.includes('userbanned')) return 'This account is banned from Minecraft multiplayer, so it cannot join LUCID chat.';
+  if (text.includes('userbanned')) return 'This account is banned from Minecraft multiplayer, so it cannot join Amethyst chat.';
   if (status === 401 || text.includes('invalid token') || text.includes('forbiddenoperation')) {
     return 'Minecraft did not accept the sign-in. Sign out of the account in Settings and sign in again.';
   }
@@ -95,7 +95,7 @@ function describeJoinFailure(status: number, body: string): string {
 }
 
 /**
- * The launcher's side of LUCID's optional global chat. Identity is proven the way a Minecraft server does
+ * The launcher's side of Amethyst's optional global chat. Identity is proven the way a Minecraft server does
  * it: the launcher asks Mojang to vouch for the account, and the chat server checks that with Mojang
  * itself - so the access token never leaves this computer and nobody can claim another player's name.
  */
@@ -184,7 +184,7 @@ export class ChatClient extends EventEmitter {
   }
 
   /**
-   * How many people are using Snowball. Public, so the launcher can show it before anyone signs in;
+   * How many people are using Amethyst. Public, so the launcher can show it before anyone signs in;
    * the numbers come from the server's own record of who connected, never from this computer.
    */
   async stats(): Promise<SnowballStats | null> {
@@ -288,7 +288,7 @@ export class ChatClient extends EventEmitter {
     return this.state.permissions.includes('everything') || this.state.permissions.includes(permission);
   }
 
-  /** Gives an account a rank, or takes it back to plain LUCID. Refused unless the rank allows it. */
+  /** Gives an account a rank, or takes it back to plain Amethyst. Refused unless the rank allows it. */
   setRank(uuid: string, rank: SnowballRank): { ok: boolean; reason?: string } {
     if (!this.socket || this.state.status !== 'online') return { ok: false, reason: 'You are not connected to chat.' };
     if (!this.can('ranks.manage')) return { ok: false, reason: 'Your rank cannot change other people\u2019s ranks.' };
@@ -296,7 +296,7 @@ export class ChatClient extends EventEmitter {
     return { ok: true };
   }
 
-  /** LUCID+ is a rank like any other; this keeps the older wording working. */
+  /** Amethyst+ is a rank like any other; this keeps the older wording working. */
   setPlus(uuid: string, on: boolean): { ok: boolean; reason?: string } {
     return this.setRank(uuid, on ? 'plus' : 'snowball');
   }
@@ -313,7 +313,7 @@ export class ChatClient extends EventEmitter {
    * Proves which account this is, using the key pair Mojang issues for signed chat. Mojang blocks
    * requests coming from Cloudflare, so the chat server cannot ask it anything; instead it checks
    * Mojang's signature over this account's public key, and our signature over its one-time id.
-   * The Minecraft token is only ever sent to Mojang, never to Snowball.
+   * The Minecraft token is only ever sent to Mojang, never to Amethyst.
    *
    * @returns a ticket the socket presents in place of all of this
    */
@@ -360,7 +360,7 @@ export class ChatClient extends EventEmitter {
     });
     if (!ticketed.ok) {
       const body = (await ticketed.json().catch(() => ({}))) as { error?: string };
-      throw new Error(`LUCID could not confirm the account: ${body.error ?? ticketed.status}.`);
+      throw new Error(`Amethyst could not confirm the account: ${body.error ?? ticketed.status}.`);
     }
     const { ticket } = (await ticketed.json()) as { ticket?: string };
     if (!ticket) throw new Error('The chat server did not hand out a ticket.');
@@ -482,7 +482,7 @@ export class ChatClient extends EventEmitter {
         this.set({ announcement: typeof payload.text === 'string' && payload.text ? payload.text : null });
         break;
       case 'error':
-        this.emit('message', { id: '', name: 'LUCID', uuid: '', text: String(payload.message ?? 'Something went wrong.'), at: new Date().toISOString(), system: true });
+        this.emit('message', { id: '', name: 'Amethyst', uuid: '', text: String(payload.message ?? 'Something went wrong.'), at: new Date().toISOString(), system: true });
         break;
       default:
         break;

@@ -107,7 +107,7 @@ final class GlassElement implements GuiElementRenderState {
 
 	@Override
 	public ScreenRectangle scissorArea() {
-		// Snowball's canvas does not clip yet; when it does, the clip goes here.
+		// Amethyst's canvas does not clip yet; when it does, the clip goes here.
 		return null;
 	}
 

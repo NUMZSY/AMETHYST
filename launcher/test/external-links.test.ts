@@ -3,7 +3,7 @@ import { validateExternalHttpsUrl } from '../src/main/externalLinks.js';
 
 describe('validateExternalHttpsUrl', () => {
   it('normalizes valid HTTPS URLs', () => {
-    expect(validateExternalHttpsUrl('https://example.com/campaign?ref=lucid')).toBe('https://example.com/campaign?ref=lucid');
+    expect(validateExternalHttpsUrl('https://example.com/campaign?ref=amethyst')).toBe('https://example.com/campaign?ref=amethyst');
   });
 
   it.each([

@@ -63,15 +63,15 @@ public final class SnowballMenuGameTest implements FabricClientGameTest {
 			context.getInput().resizeWindow(1920, 1080);
 			context.waitTicks(20);
 
-			// The player list marks everyone known to be on Snowball Client, starting with you. Minecraft
+			// The player list marks everyone known to be on Amethyst Client, starting with you. Minecraft
 			// only draws the list itself with more than one player, so the name is checked directly.
 			String listed = onClient(context, mc -> {
 				PlayerInfo info = mc.getConnection().getPlayerInfo(mc.getUser().getProfileId());
 				return info == null ? "" : mc.gui.hud.getTabList().getNameForDisplay(info).getString();
 			});
-			// A Snowball player wears the logo alone, never a written [Snowball].
-			if (!listed.startsWith(String.valueOf((char) 0xE000)) || listed.contains("[Snowball]")) {
-				throw new AssertionError("The player list name is not the Snowball logo alone: " + listed);
+			// A Amethyst player wears the logo alone, never a written [Amethyst].
+			if (!listed.startsWith(String.valueOf((char) 0xE000)) || listed.contains("[Amethyst]")) {
+				throw new AssertionError("The player list name is not the Amethyst logo alone: " + listed);
 			}
 			LOG.info("Player list shows the rank: {}", listed.replace((char) 0xE000, '*'));
 
@@ -128,7 +128,7 @@ public final class SnowballMenuGameTest implements FabricClientGameTest {
 			});
 			LOG.info("All {} ranks draw correctly: each as its badge alone", Rank.values().length);
 
-			// Glass GUI: the same screen with Minecraft's background, then with Snowball's glass.
+			// Glass GUI: the same screen with Minecraft's background, then with Amethyst's glass.
 			for (boolean glass : new boolean[]{false, true}) {
 				onClient(context, mc -> {
 					SnowballClient.get().modules().get("glass_gui").orElseThrow().setEnabled(glass);
@@ -256,7 +256,7 @@ public final class SnowballMenuGameTest implements FabricClientGameTest {
 			context.takeScreenshot("hud_after_toggle");
 		}
 
-		// Turning the Snowball menu off brings Minecraft's own title screen straight back.
+		// Turning the Amethyst menu off brings Minecraft's own title screen straight back.
 		onClient(context, mc -> {
 			ModuleRegistry.INTERFACE.customMainMenu.set(false);
 			return null;
@@ -271,7 +271,7 @@ public final class SnowballMenuGameTest implements FabricClientGameTest {
 	}
 
 	/** The main menu that replaces Minecraft's title screen: shown at two sizes, and Options opens and returns. */
-	/** Reloads the resources so the Snowball loading screen is on screen, and photographs it. */
+	/** Reloads the resources so the Amethyst loading screen is on screen, and photographs it. */
 	private static void loadingScreen(ClientGameTestContext context) {
 		context.waitFor(mc -> title(mc) != null, 400);
 		context.getInput().resizeWindow(1920, 1080);

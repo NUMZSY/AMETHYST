@@ -161,7 +161,7 @@ export function renderEmblem(name, colour, size) {
   for (let py = 0; py < size; py++) {
     for (let px = 0; px < size; px++) {
       if (!kind[py][px]) continue;
-      // Lit from the top-left, the same direction the snowball is lit from.
+      // Lit from the top-left, the same direction the supplied shard is lit from.
       const lit = 1 - (px / size) * 0.35 - (py / size) * 0.35;
       const tone = kind[py][px] === 'accent' ? [255, 255, 255] : lit > 0.72 ? lighten(body, 0.22) : lit > 0.5 ? body : shade;
       grid[py][px] = [Math.round(tone[0]), Math.round(tone[1]), Math.round(tone[2]), 255];

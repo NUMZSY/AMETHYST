@@ -108,10 +108,10 @@ class DiscordTest {
 		DiscordIpc client = DiscordIpc.connect("123456789012345678", i -> i == 0 ? pipe : null);
 		assertNotNull(client);
 		JsonObject activity = new JsonObject();
-		activity.addProperty("details", "Playing with Snowball Client");
+		activity.addProperty("details", "Playing with Amethyst Client");
 		client.setActivity(activity);
 		assertEquals(List.of(0, 1), pipe.opcodes());
-		assertTrue(pipe.sent.toString(StandardCharsets.UTF_8).contains("Playing with Snowball Client"));
+		assertTrue(pipe.sent.toString(StandardCharsets.UTF_8).contains("Playing with Amethyst Client"));
 		assertThrows(IOException.class, () -> client.setActivity(activity), "Discord closing the pipe must not look like success");
 	}
 

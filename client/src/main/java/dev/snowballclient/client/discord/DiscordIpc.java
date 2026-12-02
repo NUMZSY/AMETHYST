@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 /**
  * Talks to the Discord app on this computer over its local pipe, the same way Discord's own library
  * does: a four byte opcode, a four byte length and a JSON body. Nothing here reaches the network,
- * and every call is made from Snowball's own thread so the game never waits for Discord.
+ * and every call is made from Amethyst's own thread so the game never waits for Discord.
  */
 public final class DiscordIpc implements Closeable {
 	private static final int OP_HANDSHAKE = 0;

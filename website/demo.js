@@ -22,7 +22,7 @@
     ['M4 4h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z', 'M5 9v10h14V9M10 13h4'],
   ];
 
-  // Categories and rows as ModuleCategory and ModuleRegistry have them in Snowball Client 1.11.0.
+  // Categories and rows as ModuleCategory and ModuleRegistry have them in Amethyst Client 1.11.0.
   const CATS = [
     { name: 'CLIENT', rows: ['client_hud', 'presets', 'hud_layout', 'interface', 'cosmetics', 'skins', 'menu_3d', 'watermark', 'custom_text', 'fps_counter', 'ping_display', 'coordinates', 'direction_hud', 'memory_usage', 'pack_display', 'anti_crash'] },
     { name: 'FPS BOOST', cards: true, rows: ['fps_boost', 'smart_culling', 'advanced', 'mod_sodium', 'mod_lithium', 'mod_ferritecore', 'mod_entityculling', 'mod_immediatelyfast', 'animation_optimization', 'inactive_fps', 'particle_limiter', 'performance_advisor'] },
@@ -57,15 +57,15 @@
     interface: ['Menu & Accessibility', 'Colours, size, contrast, motion', 'a'],
     presets: ['Presets', 'Ready-made setups you can apply in one click', 'a'],
     hud_layout: ['HUD Layout', 'Move, resize and turn your HUD', 'a'],
-    cosmetics: ['Cosmetics', 'Capes other Snowball players see', 'a'],
+    cosmetics: ['Cosmetics', 'Capes other Amethyst players see', 'a'],
     skins: ['Skins', 'Change your Minecraft skin', 'a'],
     menu_3d: ['3D Menus', 'Menus stand in the world as windows', 't', false, true],
-    watermark: ['Watermark', 'The Snowball mark in the corner', 't', false, true],
+    watermark: ['Watermark', 'The Amethyst mark in the corner', 't', false, true],
     custom_text: ['Custom Text', 'Your own words on screen', 't', false, true],
     target_info: ['Target Info', 'Who you are looking at, and their health', 't', false, true],
     smart_culling: ['Smart Culling', 'Skip drawing what walls hide: more FPS', 't', true, true],
     glass_gui: ['Glass GUI', "See through Minecraft's menus", 't', false, true],
-    discord: ['Discord presence', 'Tell Discord you are on Snowball Client', 't', false, true],
+    discord: ['Discord presence', 'Tell Discord you are on Amethyst Client', 't', false, true],
     spotify: ['Spotify', 'The song Spotify is playing', 't', false, true],
     emotes: ['Emotes', 'Wheel of emotes others can see', 't', true, true],
     ez_pots: ['EZ Pots', 'Hear when a potion is about to run out', 't', false, true],

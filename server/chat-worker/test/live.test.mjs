@@ -1,4 +1,4 @@
-// What players wear and the emotes they play reach the other Snowball players who can see them.
+// What players wear and the emotes they play reach the other Amethyst players who can see them.
 //   node --test test/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

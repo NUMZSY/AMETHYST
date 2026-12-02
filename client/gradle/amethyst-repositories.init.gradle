@@ -1,0 +1,16 @@
+// Amethyst builds need the Mojang LWJGL artifact as well as Loom's normal repositories.
+// The official POM is served with a nonstandard content type, so the verified JAR is
+// mirrored in gradle/maven and resolved locally for reproducible client packaging.
+gradle.afterProject { project, state ->
+    project.repositories.maven {
+        name = 'Amethyst Vendored Libraries'
+        url = uri(new File(project.rootDir, 'gradle/maven'))
+    }
+    project.repositories.maven {
+        name = 'Mojang Libraries'
+        url = uri('https://libraries.minecraft.net/')
+        metadataSources {
+            artifact()
+        }
+    }
+}

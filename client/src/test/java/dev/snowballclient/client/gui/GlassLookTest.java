@@ -100,7 +100,7 @@ class GlassLookTest {
 		Theme theme = new Theme();
 		InterfaceSettings settings = new InterfaceSettings(theme, new ClientSettings());
 		settings.pullFromTheme(new ClientSettings());
-		assertEquals("snowball", settings.palette.get());
+			assertEquals("amethyst", settings.palette.get());
 
 		settings.palette.set("aurora");
 		assertEquals(0xFFB794FF, theme.accentColor);

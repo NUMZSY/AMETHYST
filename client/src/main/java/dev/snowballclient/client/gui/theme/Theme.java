@@ -39,11 +39,12 @@ public final class Theme {
 	 */
 	public float panelOpacity = panelOpacityFor(DEFAULT_GLASS_LEVEL);
 	public float borderOpacity = 0.22f;
-	public int accentColor = 0xFF7FCBFF;
-	public int highlightColor = 0xFFDDF3FF;
+	/** Amethyst's default accent: a rich violet rather than the legacy Snowball ice-blue. */
+	public int accentColor = 0xFFB56CFF;
+	public int highlightColor = 0xFFE8D2FF;
 	public int textColor = 0xFFF2F6FA;
 	public int mutedTextColor = 0xFF8A94A0;
-	public int surfaceColor = 0xFF0B0F14;
+	public int surfaceColor = 0xFF160D24;
 	public int cornerRadius = 4;
 	/** Multiplier on animation speed; 0 disables animations. Read through {@link #motion()}. */
 	public float animationSpeed = 1.0f;
@@ -61,9 +62,9 @@ public final class Theme {
 	public String hudGlass = HUD_GLASS_AUTO;
 	/** Short fades instead of movement. */
 	public boolean reduceMotion = false;
-	/** {@link #FONT_MINECRAFT} (the default) or {@link #FONT_INTER} in Snowball's menus. */
+	/** {@link #FONT_MINECRAFT} (the default) or {@link #FONT_INTER} in Amethyst's menus. */
 	public String font = FONT_MINECRAFT;
-	/** Blur the world behind Snowball's menus, on versions that can. */
+	/** Blur the world behind Amethyst's menus, on versions that can. */
 	public boolean blurBehind = true;
 
 	private int revision;
@@ -87,7 +88,7 @@ public final class Theme {
 		return !highContrast && GLASS_FULL.equals(glassQuality);
 	}
 
-	/** The glass quality Snowball's menus draw with: high contrast always draws solid. */
+	/** The glass quality Amethyst's menus draw with: high contrast always draws solid. */
 	public String menuGlassQuality() {
 		return highContrast ? GLASS_OFF : glassQuality;
 	}
@@ -250,6 +251,13 @@ public final class Theme {
 		reduceMotion = bool(o.get("reduceMotion"), reduceMotion);
 		font = choice(o.get("font"), font, FONTS);
 		blurBehind = bool(o.get("blurBehind"), blurBehind);
+		// Existing installations may still carry the pre-Amethyst Snowball palette. Keep the
+		// settings file and compatibility paths intact, but make the first Amethyst launch purple.
+		if (accentColor == 0xFF7FCBFF && (surfaceColor == 0xFF0B0F14 || surfaceColor == 0xFF0B1020)) {
+			accentColor = 0xFFB56CFF;
+			surfaceColor = 0xFF160D24;
+			highlightColor = lerpColor(accentColor, 0xFFFFFFFF, 0.75f);
+		}
 		changed();
 	}
 

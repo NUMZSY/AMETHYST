@@ -1,5 +1,5 @@
 /// <reference path="../shared/api.d.ts" />
-// Renderer for the LUCID launcher. Plain DOM + the preload bridge; no Node access.
+// Renderer for the Amethyst launcher. Plain DOM + the preload bridge; no Node access.
 
 (() => {
   const api = window.snowball;
@@ -7,23 +7,23 @@
   type View = 'home' | 'instances' | 'mods' | 'browse' | 'skins' | 'chat' | 'admin' | 'java' | 'settings';
 
   const ui = {
-    state: null as Snowball.AppState | null,
+    state: null as Amethyst.AppState | null,
     view: 'home' as View,
     selectedId: null as string | null,
-    progress: new Map<string, Snowball.Progress>(),
-    logs: new Map<string, Snowball.GameLog[]>(),
-    launcherLogs: [] as Snowball.LauncherLog[],
+    progress: new Map<string, Amethyst.Progress>(),
+    logs: new Map<string, Amethyst.GameLog[]>(),
+    launcherLogs: [] as Amethyst.LauncherLog[],
     busy: new Set<string>(),
     /** Mod browser state survives re-renders so results and filters are not lost. */
     browse: {
       instanceId: null as string | null,
-      provider: 'modrinth' as Snowball.ModProvider,
+      provider: 'modrinth' as Amethyst.ModProvider,
       curseForgeConfigured: false,
       query: '',
       sort: 'relevance',
       loader: '',
       version: '',
-      hits: [] as Snowball.ModSearchHit[],
+      hits: [] as Amethyst.ModSearchHit[],
       total: 0,
       loading: false,
       searched: false,
@@ -34,25 +34,25 @@
       seq: 0,
       paint: () => {},
     },
-    updates: new Map<string, Map<string, Snowball.ModUpdate>>(),
-    activity: new Map<string, Snowball.ActivityEvent[]>(),
+    updates: new Map<string, Map<string, Amethyst.ModUpdate>>(),
+    activity: new Map<string, Amethyst.ActivityEvent[]>(),
     logMode: 'activity' as 'activity' | 'technical',
-    update: null as Snowball.UpdateState | null,
+    update: null as Amethyst.UpdateState | null,
     version: '',
-    chat: null as Snowball.ChatState | null,
-    chatMessages: [] as Snowball.ChatMessage[],
-    stats: null as Snowball.SnowballStats | null,
-    people: [] as Snowball.SnowballPerson[],
-    bugs: [] as Snowball.BugReport[],
+    chat: null as Amethyst.ChatState | null,
+    chatMessages: [] as Amethyst.ChatMessage[],
+    stats: null as Amethyst.SnowballStats | null,
+    people: [] as Amethyst.SnowballPerson[],
+    bugs: [] as Amethyst.BugReport[],
     adminTab: 'chat' as 'chat' | 'ranks' | 'people' | 'bugs' | 'capes' | 'flags',
-    capes: [] as Snowball.CapeRequest[],
-    ranked: [] as Snowball.RankedPerson[],
-    lookup: null as Snowball.RankLookup | null,
+    capes: [] as Amethyst.CapeRequest[],
+    ranked: [] as Amethyst.RankedPerson[],
+    lookup: null as Amethyst.RankLookup | null,
     /** The chosen background picture as a data URL, read once at start-up. */
     background: null as string | null,
     /** The Skins page: the library as the launcher last read it, and what the page is doing. */
     skins: {
-      library: null as Snowball.SkinLibrary | null,
+      library: null as Amethyst.SkinLibrary | null,
       error: null as string | null,
       /** The skin picked on the page; when none is, the equipped one is shown. */
       selectedId: null as string | null,
@@ -100,7 +100,7 @@
    * Pushes the appearance settings into CSS custom properties. Everything accented reads from
    * these, so one colour changes the whole launcher without a stylesheet per theme.
    */
-  function applyAppearance(settings: Snowball.Settings): void {
+  function applyAppearance(settings: Amethyst.Settings): void {
     const a = settings.appearance;
     document.body.classList.toggle('reduce-motion', a.reduceMotion);
     document.body.classList.toggle('compact', a.density === 'compact');
@@ -258,7 +258,7 @@
   }
 
   // ---------- formatting ----------
-  const LOADER_NAMES: Record<Snowball.LoaderId, string> = { vanilla: 'Vanilla', fabric: 'Fabric', quilt: 'Quilt', forge: 'Forge', neoforge: 'NeoForge' };
+  const LOADER_NAMES: Record<Amethyst.LoaderId, string> = { vanilla: 'Vanilla', fabric: 'Fabric', quilt: 'Quilt', forge: 'Forge', neoforge: 'NeoForge' };
   /** 26.x comes after 1.21.x, which a plain string or number sort gets wrong. */
   const minecraftOrder = (id: string) => {
     const [a = 0, b = 0, c = 0] = id.split('.').map((n) => Number.parseInt(n, 10) || 0);
@@ -268,12 +268,12 @@
     const [p, q] = [minecraftOrder(x), minecraftOrder(y)];
     return p[0] - q[0] || p[1] - q[1] || p[2] - q[2];
   };
-  /** Why an instance runs without LUCID, naming the versions that do have it. */
-  const clientUnavailable = (loader: Snowball.LoaderId, minecraftVersion: string, works: string) => {
+  /** Why an instance runs without Amethyst, naming the versions that do have it. */
+  const clientUnavailable = (loader: Amethyst.LoaderId, minecraftVersion: string, works: string) => {
     const versions = [...new Set(ui.state!.snowballBuilds.flatMap((b) => b.minecraft.split(/,\s*/)).filter(Boolean))].sort(byMinecraftVersion);
     const list = versions.length > 1 ? `${versions.slice(0, -1).join(', ')} and ${versions[versions.length - 1]}` : versions[0];
     const where = loader === 'fabric' ? `Minecraft ${minecraftVersion}` : `${LOADER_NAMES[loader]} on Minecraft ${minecraftVersion}`;
-    return `LUCID isn't available for ${where} yet${list ? ` - it runs with Fabric on ${list}` : ''}. ${works}`;
+    return `Amethyst isn't available for ${where} yet${list ? ` - it runs with Fabric on ${list}` : ''}. ${works}`;
   };
   const fmtMemory = (mb: number) => (mb >= 1024 ? `${(mb / 1024).toFixed(mb % 1024 ? 1 : 0)} GB` : `${mb} MB`);
   const fmtDuration = (ms: number) => {
@@ -319,7 +319,7 @@
     render();
   }
 
-  function selected(): Snowball.Instance | undefined {
+  function selected(): Amethyst.Instance | undefined {
     return ui.state?.instances.find((i) => i.id === ui.selectedId);
   }
 
@@ -331,25 +331,25 @@
 
   // ---------- layout ----------
   /** The ranks, their short tags and their colours: one table the whole launcher reads from. */
-  // Every rank above LUCID+ wears the flying snowball (an 11x7 picture, not a square one), its
+  // Every rank above Amethyst+ wears the flying snowball (an 11x7 picture, not a square one), its
   // trail in the rank's colour. Staff, Developer and Owner are shown by that icon alone, as in the game.
   const RANKS: { id: string; tag: string; name: string; color: string; flying?: boolean; iconOnly?: boolean }[] = [
-    { id: 'snowball', tag: 'LUCID', name: 'LUCID', color: '#c7d2dd' },
-    { id: 'plus', tag: 'LUCID+', name: 'LUCID Plus', color: '#9fd8ff' },
-    { id: 'tester', tag: 'Tester', name: 'LUCID Tester', color: '#5cd6a8', flying: true },
-    { id: 'bug_hunter', tag: 'Bug Hunter', name: 'LUCID Bug Hunter', color: '#ffd166', flying: true },
-    { id: 'partner', tag: 'Partner', name: 'LUCID Partner', color: '#ffa24d', flying: true },
-    { id: 'staff', tag: 'Staff', name: 'LUCID Staff', color: '#5c8cff', flying: true, iconOnly: true },
-    { id: 'developer', tag: 'Developer', name: 'LUCID Developer', color: '#b57bff', flying: true, iconOnly: true },
-    { id: 'owner', tag: 'Owner', name: 'LUCID Owner', color: '#7fcbff', flying: true, iconOnly: true },
+    { id: 'snowball', tag: 'Amethyst', name: 'Amethyst', color: '#c7d2dd' },
+    { id: 'plus', tag: 'Amethyst+', name: 'Amethyst Plus', color: '#9fd8ff' },
+    { id: 'tester', tag: 'Tester', name: 'Amethyst Tester', color: '#5cd6a8', flying: true },
+    { id: 'bug_hunter', tag: 'Bug Hunter', name: 'Amethyst Bug Hunter', color: '#ffd166', flying: true },
+    { id: 'partner', tag: 'Partner', name: 'Amethyst Partner', color: '#ffa24d', flying: true },
+    { id: 'staff', tag: 'Staff', name: 'Amethyst Staff', color: '#5c8cff', flying: true, iconOnly: true },
+    { id: 'developer', tag: 'Developer', name: 'Amethyst Developer', color: '#b57bff', flying: true, iconOnly: true },
+    { id: 'owner', tag: 'Owner', name: 'Amethyst Owner', color: '#7fcbff', flying: true, iconOnly: true },
   ];
 
   const rankInfo = (id: string | undefined) => RANKS.find((r) => r.id === id) ?? RANKS[0];
 
   /** What each rank adds, in plain words, for the Ranks tab. Mirrors PERMISSIONS in the chat worker. */
   const RANK_ABILITIES: Record<string, string> = {
-    snowball: 'Wears the LUCID badge in game and can report bugs.',
-    plus: 'LUCID+ features, such as painting a custom cape.',
+    snowball: 'Wears the Amethyst badge in game and can report bugs.',
+    plus: 'Amethyst+ features, such as painting a custom cape.',
     tester: 'Gets beta builds before everyone else.',
     bug_hunter: 'Can sort bug reports in the Bugs tab.',
     partner: 'Partner features.',
@@ -424,7 +424,7 @@
     const timer = window.setTimeout(() => {
       if (waitingFor.get(action)?.line !== line) return;
       waitingFor.delete(action);
-      say(line, 'Sent, but the LUCID server did not confirm it. Its worker may need updating.', 'bad');
+      say(line, 'Sent, but the Amethyst server did not confirm it. Its worker may need updating.', 'bad');
     }, 6000);
     waitingFor.set(action, { line, timer });
   }
@@ -501,7 +501,7 @@
   }
 
   /**
-   * The LUCID team's message of the day, when there is one. It comes over the chat socket once
+   * The Amethyst team's message of the day, when there is one. It comes over the chat socket once
    * you have joined, and from the public stats endpoint before that — an announcement is for
    * everyone, so it should not wait until somebody opens Chat.
    */
@@ -510,7 +510,7 @@
     if (!text) return null;
     return h('div', { class: 'update-bar announce' },
       h('div', { class: 'update-dot' }),
-      h('div', { class: 'grow' }, h('div', { class: 'muted', style: 'font-size:11px;letter-spacing:2px' }, 'SNOWBALL'), h('div', {}, text)));
+      h('div', { class: 'grow' }, h('div', { class: 'muted', style: 'font-size:11px;letter-spacing:2px' }, 'Amethyst'), h('div', {}, text)));
   }
 
   const fmtBytes = (n: number) => (n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
@@ -607,9 +607,9 @@
       return {
         title: 'Java could not be found',
         message: automatic
-          ? 'This version of Minecraft needs a Java runtime that LUCID could not find, and downloading it did not work.'
+          ? 'This version of Minecraft needs a Java runtime that Amethyst could not find, and downloading it did not work.'
           : 'This version of Minecraft needs a Java runtime that is not installed, and automatic Java downloads are turned off.',
-        hints: automatic ? ['Check your internet connection, then try again.'] : ['LUCID can download the exact Java Minecraft asks for.'],
+        hints: automatic ? ['Check your internet connection, then try again.'] : ['Amethyst can download the exact Java Minecraft asks for.'],
         fixes: automatic
           ? [retry, go('java', 'Open the Java page')]
           : [{ label: 'Fix automatically', primary: true, run: async () => {
@@ -641,17 +641,17 @@
     if (/download|http|network|econn|etimedout|enotfound|fetch failed|socket/.test(text)) {
       return {
         title: 'Some game files could not be downloaded',
-        message: 'LUCID could not fetch everything Minecraft needs, so it stopped rather than starting a broken game.',
+        message: 'Amethyst could not fetch everything Minecraft needs, so it stopped rather than starting a broken game.',
         hints: ['Check your internet connection. Files that did arrive are kept, so trying again picks up where it stopped.'],
         fixes: [retry, go('home', 'Verify files')],
       };
     }
     if (/eacces|eperm|ebusy|access is denied|permission|in use/.test(text)) {
       return {
-        title: 'A file LUCID needed was blocked',
+        title: 'A file Amethyst needed was blocked',
         message: 'A game file could not be written or read, usually because antivirus, another program or folder permissions got in the way.',
-        hints: ['Check whether your antivirus quarantined something in the LUCID folder, then try again.'],
-        fixes: [retry, { label: 'Open the LUCID folder', run: () => void guard(() => api.openLauncherFolder('root')) }],
+        hints: ['Check whether your antivirus quarantined something in the Amethyst folder, then try again.'],
+        fixes: [retry, { label: 'Open the Amethyst folder', run: () => void guard(() => api.openLauncherFolder('root')) }],
       };
     }
     if (/mod|fabric|quilt|forge|neoforge|mixin|cannot start/.test(text)) {
@@ -671,15 +671,15 @@
   }
 
   /** One line describing whatever the updater is doing, in the order a person experiences it. */
-  function updateLine(state: Snowball.UpdateState): string {
+  function updateLine(state: Amethyst.UpdateState): string {
     switch (state.status) {
       case 'checking': return 'Looking for a new version';
-      case 'downloading': return `Downloading LUCID ${state.newVersion}`;
-      case 'verifying': return `Checking LUCID ${state.newVersion}`;
-      case 'ready': return `LUCID ${state.newVersion} is ready`;
-      case 'installing': return 'Restarting LUCID';
-      case 'up-to-date': return 'LUCID is up to date';
-      case 'manual': return state.newVersion ? `LUCID ${state.newVersion} is available` : 'Updates are handled manually in this build';
+      case 'downloading': return `Downloading Amethyst ${state.newVersion}`;
+      case 'verifying': return `Checking Amethyst ${state.newVersion}`;
+      case 'ready': return `Amethyst ${state.newVersion} is ready`;
+      case 'installing': return 'Restarting Amethyst';
+      case 'up-to-date': return 'Amethyst is up to date';
+      case 'manual': return state.newVersion ? `Amethyst ${state.newVersion} is available` : 'Updates are handled manually in this build';
       case 'error': return state.title ?? 'The update could not be checked';
       default: return 'No update has been checked for yet';
     }
@@ -722,7 +722,7 @@
           ? h('div', { class: 'muted', style: 'font-size:12px' }, `${fmtBytes(state.transferred ?? 0)} of ${fmtBytes(state.total)}${state.bytesPerSecond ? ` · ${fmtBytes(state.bytesPerSecond)}/s` : ''}`)
           : null,
         state.status === 'ready'
-          ? h('p', { class: 'muted', style: 'font-size:13px;margin:0' }, 'LUCID restarts to finish, which takes a few seconds. Your instances, mods and worlds are untouched.')
+          ? h('p', { class: 'muted', style: 'font-size:13px;margin:0' }, 'Amethyst restarts to finish, which takes a few seconds. Your instances, mods and worlds are untouched.')
           : null,
         state.status === 'manual' && state.downloadUrl
           ? h('p', { class: 'muted', style: 'font-size:13px;margin:0' }, state.message ?? '')
@@ -735,7 +735,7 @@
     if (state.status === 'ready') actions.push({ label: 'Restart now', kind: 'primary', onClick: (c) => { c(); void api.installUpdate(); } });
     else if ((state.status === 'manual' || state.status === 'error') && state.downloadUrl) actions.push({ label: 'Open the download page', kind: 'primary', onClick: () => void api.openDownloadPage() });
     else if (state.status === 'up-to-date' || state.status === 'idle') actions.push({ label: 'Check again', kind: 'primary', onClick: () => void retryUpdate() });
-    modal('LUCID update', body, actions);
+    modal('Amethyst update', body, actions);
   }
 
   /** Shown across the top while an update is in flight, or when one needs a decision. */
@@ -747,7 +747,7 @@
       return h('div', { class: 'update-bar ready' },
         h('div', { class: 'update-dot' }),
         h('div', { class: 'grow' },
-          h('div', {}, `Updated to LUCID ${state.version}`),
+          h('div', {}, `Updated to Amethyst ${state.version}`),
           h('div', { class: 'muted', style: 'font-size:12px' }, `You were on ${state.justUpdatedFrom}.`)),
         h('button', { class: 'btn small', onClick: () => whatsNewDialog(state.version) }, "See what's new"),
         h('button', { class: 'btn small ghost', onClick: () => { if (ui.update) ui.update = { ...ui.update, justUpdatedFrom: undefined }; render(); } }, 'Dismiss'));
@@ -789,7 +789,7 @@
     void api.releaseNotes(version).then((result) => {
       const notes = Array.isArray(result) ? result : result ? [result] : [];
       if (!notes.length) {
-        body.replaceChildren(h('p', { class: 'muted' }, 'This build does not carry its release notes. The full list is on the LUCID website.'));
+        body.replaceChildren(h('p', { class: 'muted' }, 'This build does not carry its release notes. The full list is on the Amethyst website.'));
         return;
       }
       body.replaceChildren(...notes.map((note) =>
@@ -810,7 +810,7 @@
       h('img', { src: 'assets/logo.png', alt: '' }),
       h('div', { class: 'boot-name' }, 'UPDATING'),
       h('div', { class: 'boot-bar' }, h('div', {})),
-      h('div', { class: 'boot-sub' }, 'Restarting LUCID'));
+      h('div', { class: 'boot-sub' }, 'Restarting Amethyst'));
     document.body.append(el);
   }
 
@@ -837,9 +837,9 @@
    * second launch while one is under way.
    */
   /** Starting or running: its files are in use, so nothing may change them. */
-  const engaged = (inst: Snowball.Instance) => inst.running || inst.launchPhase !== null;
+  const engaged = (inst: Amethyst.Instance) => inst.running || inst.launchPhase !== null;
 
-  function playButton(inst: Snowball.Instance, big = false): HTMLElement {
+  function playButton(inst: Amethyst.Instance, big = false): HTMLElement {
     const phase = inst.launchPhase ?? (inst.running ? 'running' : ui.busy.has(inst.id) ? 'preparing' : null);
     const size = big ? ' play' : '';
     if (!phase) {
@@ -889,7 +889,7 @@
   const LAUNCH_STEPS = ['Checking game files', 'Checking mods', 'Checking account', 'Starting Minecraft', 'Opening the game window'];
 
   /** Which of the steps a stage the launcher reports belongs to; downloads count as checking files. */
-  function stepIndex(stage: string | undefined, phase: Snowball.Instance['launchPhase']): number {
+  function stepIndex(stage: string | undefined, phase: Amethyst.Instance['launchPhase']): number {
     if (phase === 'launching') return 4;
     const lower = (stage ?? '').toLowerCase();
     if (/^starting minecraft/.test(lower)) return 3;
@@ -921,7 +921,7 @@
    * pointer and asked for the mod list every time. Returns false when the cards have to be drawn
    * again: a new stage, a count appearing, or no card to update.
    */
-  function paintProgress(p: Snowball.Progress): boolean {
+  function paintProgress(p: Amethyst.Progress): boolean {
     const cards = [...document.querySelectorAll<HTMLElement>('.launch-progress')].filter((c) => c.dataset.instance === p.instanceId);
     const pct = p.total ? Math.round((100 * (p.completed ?? 0)) / p.total) : null;
     if (!cards.length || cards.some((c) => c.dataset.stage !== p.stage || c.dataset.counted !== String(pct !== null))) return false;
@@ -970,7 +970,7 @@
           h('div', { class: 'row log-head' }, h('div', { class: 'section-title' }, 'OUTPUT'), h('div', { class: 'spacer' }), logTabs),
           logView)
       : null;
-    return h('div', { class: 'page-home lucid-home' },
+    return h('div', { class: 'page-home amethyst-home' },
       welcomeBar(picker),
       inst.error ? h('div', { class: 'issue' }, `This instance could not be loaded: ${inst.error}`) : null,
       h('div', { class: 'home-grid' },
@@ -982,10 +982,10 @@
   }
 
   function emptyHomeView(): HTMLElement {
-    return h('div', { class: 'page-home lucid-home no-instance-home' },
+    return h('div', { class: 'page-home amethyst-home no-instance-home' },
       h('div', { class: 'welcome home-topbar' },
         h('div', { class: 'welcome-text' },
-          h('div', { class: 'welcome-hello' }, 'Welcome to LUCID'),
+          h('div', { class: 'welcome-hello' }, 'Welcome to Amethyst'),
           h('div', { class: 'welcome-sub' }, 'Set up your game once, then launch it from here.'))),
       h('div', { class: 'home-grid' },
         h('div', { class: 'home-main' },
@@ -994,7 +994,7 @@
               h('div', { class: 'launch-scene-grid' }),
               h('div', { class: 'launch-scene-orbit' }),
               h('img', { class: 'launch-scene-mark', src: 'assets/logo.png', alt: '' }),
-              h('div', { class: 'launch-scene-copy' }, h('span', {}, 'LUCID / LAUNCHPAD'), h('strong', {}, 'READY WHEN YOU ARE'))),
+              h('div', { class: 'launch-scene-copy' }, h('span', {}, 'Amethyst / LAUNCHPAD'), h('strong', {}, 'READY WHEN YOU ARE'))),
             h('div', { class: 'empty-launch-title' }, 'Your next world starts here'),
             h('div', { class: 'empty-launch-copy' }, 'Create a Minecraft instance to add a version, choose a loader, and start playing.'),
             h('button', { class: 'btn primary', onClick: () => { ui.view = 'instances'; render(); } }, 'CREATE AN INSTANCE'),
@@ -1039,7 +1039,7 @@
    * The launch. One large panel, because on this page nothing competes with it: the instance it
    * will start, the button, and while it is working, what it is doing.
    */
-  function launchPanel(inst: Snowball.Instance): HTMLElement {
+  function launchPanel(inst: Amethyst.Instance): HTMLElement {
     return h('div', { class: 'card hero-main launch-panel' },
       h('div', { class: 'launch-center' },
         h('div', { class: 'launch-instance-name' }, inst.name),
@@ -1066,12 +1066,12 @@
     communityStatsTimer = window.setInterval(refreshStats, 20_000);
   }
 
-  function activityRow(e: Snowball.ActivityEvent): HTMLElement {
+  function activityRow(e: Amethyst.ActivityEvent): HTMLElement {
     const time = new Date(e.time).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    return h('div', { class: `act ${e.level}` }, h('span', { class: 'act-time' }, time), h('span', { class: 'act-tag' }, '[LUCID]'), h('span', { class: 'act-msg' }, e.message));
+    return h('div', { class: `act ${e.level}` }, h('span', { class: 'act-time' }, time), h('span', { class: 'act-tag' }, '[Amethyst]'), h('span', { class: 'act-msg' }, e.message));
   }
 
-  function techRow(l: Snowball.GameLog): HTMLElement {
+  function techRow(l: Amethyst.GameLog): HTMLElement {
     const bad = l.level ? l.level === 'ERROR' || l.level === 'FATAL' : l.stream === 'stderr' || /ERROR|Exception/.test(l.line);
     return h('div', { class: bad ? 'err' : l.level === 'WARN' ? 'warn' : '' }, l.line);
   }
@@ -1080,7 +1080,7 @@
   function fillLog(view: HTMLElement, id: string): void {
     if (ui.logMode === 'activity') {
       const events = (ui.activity.get(id) ?? []).slice(-300);
-      view.replaceChildren(...(events.length ? events.map(activityRow) : [h('span', { class: 'muted' }, 'Press Play and LUCID shows each step here.')]));
+      view.replaceChildren(...(events.length ? events.map(activityRow) : [h('span', { class: 'muted' }, 'Press Play and Amethyst shows each step here.')]));
     } else {
       const lines = (ui.logs.get(id) ?? []).slice(-300);
       view.replaceChildren(...(lines.length ? lines.map(techRow) : [h('span', { class: 'muted' }, 'Game output appears here while the instance is running.')]));
@@ -1167,7 +1167,7 @@
     const listEl = h('div', { class: 'list' }, h('div', { class: 'muted' }, 'Loading mods...'));
     const issuesEl = h('div', {});
 
-    const updateButton = (m: Snowball.Mod): HTMLElement | null => {
+    const updateButton = (m: Amethyst.Mod): HTMLElement | null => {
       const u = ui.updates.get(inst.id)?.get(m.fileName);
       if (!u) return null;
       const button = h('button', {
@@ -1194,7 +1194,7 @@
       render();
     };
     // "X needs Y to run": well-known mods install in one click, anything else opens a search for it.
-    const issueRow = (i: Snowball.ModIssue): HTMLElement => {
+    const issueRow = (i: Amethyst.ModIssue): HTMLElement => {
       const dep = i.dependency;
       const action = dep && inst.loader !== 'vanilla'
         ? h('button', {
@@ -1219,7 +1219,7 @@
         : null;
       return h('div', { class: `issue row${i.severity === 'warning' ? ' warning' : ''}` }, h('span', { class: 'issue-text' }, i.message), action);
     };
-    // LUCID status with Verify / Repair; protection itself is enforced by the launcher core.
+    // Amethyst status with Verify / Repair; protection itself is enforced by the launcher core.
     const coreEl = h('div', {});
     const loadCore = async () => {
       if (inst.loader === 'vanilla') return;
@@ -1237,7 +1237,7 @@
           repair.disabled = true;
           repair.textContent = healthy ? 'Checking...' : 'Repairing...';
           const r = await guard(() => api.repairCore(inst.id));
-          if (r) toast(healthy ? 'LUCID verified' : 'LUCID repaired');
+          if (r) toast(healthy ? 'Amethyst verified' : 'Amethyst repaired');
           await load();
           await loadCore();
         },
@@ -1245,7 +1245,7 @@
       coreEl.replaceChildren(h('div', { class: 'card core-card' },
         h('img', { class: 'core-logo', src: 'assets/logo.png', alt: '' }),
         h('div', { class: 'grow-1' },
-          h('div', { class: 'core-title' }, `LUCID CLIENT ${report.build?.version ?? ''}`),
+          h('div', { class: 'core-title' }, `Amethyst CLIENT ${report.build?.version ?? ''}`),
           h('div', { class: 'muted' }, healthy ? `Loaded by the launcher for Minecraft ${report.build?.minecraft}, not a mod file. Checked before every launch.` : `${report.problems.join('. ')}. It is repaired automatically when you press Play.`)),
         h('span', { class: `tag${healthy ? ' accent' : ' warn'}` }, healthy ? 'VERIFIED' : 'NEEDS REPAIR'),
         repair));
@@ -1258,13 +1258,13 @@
         listEl.replaceChildren(h('div', { class: 'muted' }, inst.loader === 'vanilla' ? 'This instance has no mod loader. Choose Fabric, Quilt, Forge or NeoForge in the instance editor.' : 'No mods installed yet.'));
         return;
       }
-      const rank = (m: Snowball.Mod) => (m.protection === 'required' ? 0 : 1);
+      const rank = (m: Amethyst.Mod) => (m.protection === 'required' ? 0 : 1);
       listEl.replaceChildren(...[...result.mods].sort((a, b) => rank(a) - rank(b)).map((m) => {
         const locked = m.protection === 'required';
-        const note = locked ? ' - needed by LUCID' : m.managed ? ' - managed by performance profile' : '';
+        const note = locked ? ' - needed by Amethyst' : m.managed ? ' - managed by performance profile' : '';
         return h('div', { class: 'list-row' },
           locked
-            ? h('span', { class: 'lock', title: 'Required by LUCID' }, icon('lock'))
+            ? h('span', { class: 'lock', title: 'Required by Amethyst' }, icon('lock'))
             : toggle(m.enabled, async (value) => { await guard(() => api.setModEnabled(inst.id, m.fileName, value)); await load(); }, engaged(inst)),
           h('div', { class: 'grow' },
             h('div', { class: 'truncate' }, m.name, m.version ? h('span', { class: 'muted' }, `  ${m.version}`) : null),
@@ -1292,7 +1292,7 @@
       onClick: async () => {
         applyButton.disabled = true;
         applyButton.textContent = 'Applying...';
-        const result = await guard(() => api.applyPerformanceProfile(inst.id, profileSelect.value as Snowball.PerformanceProfileId));
+        const result = await guard(() => api.applyPerformanceProfile(inst.id, profileSelect.value as Amethyst.PerformanceProfileId));
         applyButton.disabled = false;
         applyButton.textContent = 'Apply';
         if (result) {
@@ -1361,7 +1361,7 @@
       return el;
     };
     const providerSelect = dropdown([['modrinth', 'Modrinth'], ['curseforge', 'CurseForge']], b.provider, (v) => {
-      b.provider = v as Snowball.ModProvider;
+      b.provider = v as Amethyst.ModProvider;
       b.hits = [];
       b.searched = false;
       b.error = null;
@@ -1399,7 +1399,7 @@
       }
       b.paint();
       try {
-        const r = await api.searchMods({ provider: b.provider, query: b.query.trim(), sort: (b.sort === 'name' ? 'relevance' : b.sort) as Snowball.ModSort, loader: b.loader || null, gameVersion: b.version || null, offset: append ? b.hits.length : 0 });
+        const r = await api.searchMods({ provider: b.provider, query: b.query.trim(), sort: (b.sort === 'name' ? 'relevance' : b.sort) as Amethyst.ModSort, loader: b.loader || null, gameVersion: b.version || null, offset: append ? b.hits.length : 0 });
         if (seq !== b.seq) return;
         b.hits = append ? [...b.hits, ...r.hits] : r.hits;
         b.total = r.total;
@@ -1420,7 +1420,7 @@
       }
     };
 
-    const installHit = async (hit: Snowball.ModSearchHit) => {
+    const installHit = async (hit: Amethyst.ModSearchHit) => {
       const key = `${inst.id}:${hit.projectId}`;
       b.installing.add(key);
       b.paint();
@@ -1435,7 +1435,7 @@
       b.paint();
     };
 
-    const modRow = (hit: Snowball.ModSearchHit): HTMLElement => {
+    const modRow = (hit: Amethyst.ModSearchHit): HTMLElement => {
       const fits = hit.gameVersions.includes(inst.minecraftVersion) && hit.loaders.some((l) => compatible.includes(l));
       const installed = b.installed.has(hit.projectId);
       const installing = b.installing.has(`${inst.id}:${hit.projectId}`);
@@ -1498,7 +1498,7 @@
 
     const providerNotice = b.provider === 'curseforge' && !b.curseForgeConfigured
       ? h('div', { class: 'issue warning' },
-          'CurseForge search needs an official API key in the launcher build. Set CURSEFORGE_API_KEY, then restart LUCID. Modrinth search is ready now.')
+          'CurseForge search needs an official API key in the launcher build. Set CURSEFORGE_API_KEY, then restart Amethyst. Modrinth search is ready now.')
       : null;
     return h('div', { class: 'stack' },
       header('BROWSE', `Mods from ${b.provider === 'curseforge' ? 'CurseForge' : 'Modrinth'} for ${inst.minecraftVersion} ${inst.loaderName}`, picker,
@@ -1534,12 +1534,12 @@
     if (ui.view === 'skins') ui.skins.paint();
   };
 
-  const isEquipped = (skin: Snowball.Skin, library: Snowball.SkinLibrary) => library.equipped !== null && skin.texture === library.equipped;
-  const armsName = (variant: Snowball.SkinVariant) => (variant === 'slim' ? 'Slim' : 'Classic');
+  const isEquipped = (skin: Amethyst.Skin, library: Amethyst.SkinLibrary) => library.equipped !== null && skin.texture === library.equipped;
+  const armsName = (variant: Amethyst.SkinVariant) => (variant === 'slim' ? 'Slim' : 'Classic');
 
   /** Each skin's pixels, read from its picture once. A skin's picture never changes, so its id is the key. */
   const skinPixels = new Map<string, Promise<ImageData | null>>();
-  function pixelsOf(skin: Snowball.Skin): Promise<ImageData | null> {
+  function pixelsOf(skin: Amethyst.Skin): Promise<ImageData | null> {
     let found = skinPixels.get(skin.id);
     if (!found) {
       found = new Promise((resolve) => {
@@ -1581,7 +1581,7 @@
   }
 
   /** A card's figure: the whole player at the usual three-quarter angle, drawn once. */
-  function cardFigure(skin: Snowball.Skin): HTMLCanvasElement {
+  function cardFigure(skin: Amethyst.Skin): HTMLCanvasElement {
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const [width, height] = CARD_FIGURE.map((n) => Math.round(n * ratio));
     const canvas = h('canvas', { class: 'skin-card-figure', width: String(width), height: String(height), 'aria-hidden': 'true' }) as HTMLCanvasElement;
@@ -1606,7 +1606,7 @@
    * while the window has focus), follows a drag and the arrow keys, and is drawn at screen size
    * while it moves, at most once a frame, then once more at full sharpness when it stops.
    */
-  function turntable(skin: Snowball.Skin | null): HTMLCanvasElement {
+  function turntable(skin: Amethyst.Skin | null): HTMLCanvasElement {
     const s = ui.skins;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const canvas = h('canvas', {
@@ -1776,7 +1776,7 @@
   }
 
   /** A quick change to one skin (its name, star or arms); the answer is the whole library. */
-  async function skinChange(change: () => Promise<Snowball.SkinLibrary>): Promise<void> {
+  async function skinChange(change: () => Promise<Amethyst.SkinLibrary>): Promise<void> {
     const s = ui.skins;
     s.changes++;
     try {
@@ -1790,7 +1790,7 @@
   }
 
   /** Picks a skin that was just added (or found already there) and says which it was. */
-  function showAdded(result: Snowball.SkinAdded): string {
+  function showAdded(result: Amethyst.SkinAdded): string {
     const s = ui.skins;
     s.library = result.library;
     s.selectedId = result.id;
@@ -1803,7 +1803,7 @@
     const s = ui.skins;
     const text = s.draft.trim();
     if (!text || s.busy) return;
-    let send: () => Promise<Snowball.SkinAdded>;
+    let send: () => Promise<Amethyst.SkinAdded>;
     let doing: string;
     if (SKIN_USERNAME.test(text)) {
       send = () => api.addSkinByUsername(text);
@@ -1833,14 +1833,14 @@
     });
   }
 
-  function equipSkin(skin: Snowball.Skin): Promise<void> {
+  function equipSkin(skin: Amethyst.Skin): Promise<void> {
     return skinTask('equip', `Equipping ${skin.name}...`, async () => {
       ui.skins.library = await api.equipSkin(skin.id);
       return 'Equipped. Other players see it after you rejoin a server.';
     });
   }
 
-  function deleteSkin(skin: Snowball.Skin, equipped: boolean): void {
+  function deleteSkin(skin: Amethyst.Skin, equipped: boolean): void {
     confirmDialog('Delete skin',
       `Delete ${skin.name}? It leaves your library here and in game.${equipped ? ' You keep wearing it until you equip another.' : ''}`,
       'Delete', () => skinTask('delete', `Deleting ${skin.name}...`, async () => {
@@ -1853,7 +1853,7 @@
   }
 
   /** The favourite star: in a card's corner, or framed beside the arms switch in the preview. */
-  function starButton(skin: Snowball.Skin, framed: boolean): HTMLButtonElement {
+  function starButton(skin: Amethyst.Skin, framed: boolean): HTMLButtonElement {
     const on = skin.favourite;
     return h('button', {
       class: `skin-star${framed ? ' framed' : ''}${on ? ' on' : ''}`,
@@ -1865,7 +1865,7 @@
     }, icon('star'));
   }
 
-  function skinCard(skin: Snowball.Skin, library: Snowball.SkinLibrary, chosen: boolean): HTMLElement {
+  function skinCard(skin: Amethyst.Skin, library: Amethyst.SkinLibrary, chosen: boolean): HTMLElement {
     const equipped = isEquipped(skin, library);
     return h('div', { class: `skin-card${chosen ? ' selected' : ''}${equipped ? ' equipped' : ''}`, role: 'listitem' },
       h('button', {
@@ -1888,7 +1888,7 @@
   }
 
   /** The chosen skin, large and turning, with its name, arms, Equip and Delete, and which skin is worn. */
-  function skinPreview(skin: Snowball.Skin | null, library: Snowball.SkinLibrary, repainting: () => boolean): HTMLElement {
+  function skinPreview(skin: Amethyst.Skin | null, library: Amethyst.SkinLibrary, repainting: () => boolean): HTMLElement {
     const s = ui.skins;
     const stage = h('div', { class: 'skin-stage' }, turntable(skin));
     if (!skin) return h('div', { class: 'card skin-preview' }, stage, h('p', { class: 'muted skin-meta' }, 'Add a skin to try it on here.'));
@@ -1936,13 +1936,13 @@
       });
     });
 
-    const setArms = (variant: Snowball.SkinVariant) => {
+    const setArms = (variant: Amethyst.SkinVariant) => {
       if (skin.variant === variant || s.busy) return;
       s.focus = `arms:${variant}`;
       void skinChange(() => api.setSkinVariant(skin.id, variant));
     };
     // A radio group: one stop for Tab, the arrow keys move between Classic and Slim.
-    const arms = (variant: Snowball.SkinVariant, hint: string) => h('button', {
+    const arms = (variant: Amethyst.SkinVariant, hint: string) => h('button', {
       class: `skin-arms-option${skin.variant === variant ? ' on' : ''}`,
       role: 'radio',
       'aria-checked': String(skin.variant === variant),
@@ -2117,7 +2117,7 @@
     const state = ui.chat;
     if (!state || !state.configured) {
       return h('div', { class: 'stack' },
-        header('CHAT', 'Talk to other LUCID players'),
+        header('CHAT', 'Talk to other Amethyst players'),
         h('div', { class: 'card empty' },
           h('h2', { class: 'page-title' }, 'CHAT IS NOT SWITCHED ON'),
           h('p', { class: 'muted' }, 'This build has no chat server set, so there is nothing to join yet.')));
@@ -2180,11 +2180,11 @@
       title.value = '';
       detail.value = '';
       steps.value = '';
-      toast('Thank you - the report went straight to the LUCID team.');
+      toast('Thank you - the report went straight to the Amethyst team.');
     };
     return h('div', { class: 'card' },
       h('div', { class: 'section-title' }, 'REPORT A BUG'),
-      h('p', { class: 'muted', style: 'font-size:12px;margin:0 0 10px' }, 'Your Minecraft version, LUCID version and loader are attached automatically.'),
+      h('p', { class: 'muted', style: 'font-size:12px;margin:0 0 10px' }, 'Your Minecraft version, Amethyst version and loader are attached automatically.'),
       h('div', { class: 'stack' }, title, detail, steps),
       h('div', { class: 'row', style: 'margin-top:10px' },
         h('div', { class: 'spacer' }),
@@ -2199,23 +2199,23 @@
     const state = ui.chat;
     if (!state?.configured) {
       return h('div', { class: 'stack' },
-        header('ADMIN', 'LUCID owner tools'),
+        header('ADMIN', 'Amethyst owner tools'),
         h('div', { class: 'card empty' },
-          h('h2', { class: 'page-title' }, 'NO LUCID SERVER'),
-          h('p', { class: 'muted' }, 'This build has no LUCID server set, so there is nothing to administer.')));
+          h('h2', { class: 'page-title' }, 'NO Amethyst SERVER'),
+          h('p', { class: 'muted' }, 'This build has no Amethyst server set, so there is nothing to administer.')));
     }
     if (!canAdminister()) {
       return h('div', { class: 'stack' },
-        header('ADMIN', 'LUCID staff tools'),
+        header('ADMIN', 'Amethyst staff tools'),
         h('div', { class: 'card empty' },
           h('h2', { class: 'page-title' }, state.status === 'online' ? 'Not your rank' : 'Join chat first'),
           h('p', { class: 'muted' }, state.status === 'online'
-            ? 'Your account does not hold a rank that can administer LUCID.'
-            : 'Join chat so the LUCID server can confirm which account you are, then come back.'),
+            ? 'Your account does not hold a rank that can administer Amethyst.'
+            : 'Join chat so the Amethyst server can confirm which account you are, then come back.'),
           state.status === 'online' ? null : h('button', { class: 'btn primary', onClick: () => void guard(() => api.joinChat()) }, 'Join chat')));
     }
     return h('div', { class: 'stack' },
-      header('ADMIN', `LUCID staff tools  \u00b7  ${state.online} online`),
+      header('ADMIN', `Amethyst staff tools  \u00b7  ${state.online} online`),
       adminCard());
   }
 
@@ -2416,7 +2416,7 @@
                     class: 'btn small danger',
                     onClick: () => confirmDialog(
                       `Take ${found.name}'s rank away?`,
-                      `${found.name} goes back to plain LUCID and loses everything that rank allowed. You can give it back at any time.`,
+                      `${found.name} goes back to plain Amethyst and loses everything that rank allowed. You can give it back at any time.`,
                       'Revoke it',
                       async () => { await applyRank(found.uuid!, 'snowball', line); }),
                   }, 'Revoke')
@@ -2450,7 +2450,7 @@
                   onClick: () => { search.value = person.name; void find(); },
                 }, 'Change')
               : null)))
-      : h('p', { class: 'muted', style: 'margin:0' }, 'Nobody holds a rank above LUCID yet, or the list is still coming.');
+      : h('p', { class: 'muted', style: 'margin:0' }, 'Nobody holds a rank above Amethyst yet, or the list is still coming.');
 
     return h('div', { class: 'admin-body' },
       line,
@@ -2475,7 +2475,7 @@
     const result = await guard(() => api.setRank(uuid, rank));
     if (result && !result.ok) toast(result.reason ?? 'That rank was not changed.', 'error');
   }
-  /** Everyone the LUCID server has seen, newest first, with a filter for finding one. */
+  /** Everyone the Amethyst server has seen, newest first, with a filter for finding one. */
   function peopleList(): HTMLElement {
     const line = statusLine();
     const list = h('div', { class: 'list' });
@@ -2496,12 +2496,12 @@
           can('ranks.manage')
             ? h('button', {
                 class: 'btn small',
-                'aria-label': `${person.rank === 'snowball' ? 'Give LUCID+ to' : 'Remove the rank from'} ${person.name}`,
+                'aria-label': `${person.rank === 'snowball' ? 'Give Amethyst+ to' : 'Remove the rank from'} ${person.name}`,
                 onClick: async () => {
                   await applyRank(person.uuid, person.rank === 'snowball' ? 'plus' : 'snowball', line);
                   setTimeout(() => void api.chatAdmin('people'), 400);
                 },
-              }, person.rank === 'snowball' ? 'Give LUCID+' : 'Remove rank')
+              }, person.rank === 'snowball' ? 'Give Amethyst+' : 'Remove rank')
             : null,
           can('chat.moderate')
             ? h('button', {
@@ -2535,7 +2535,7 @@
   function bugList(): HTMLElement {
     const line = statusLine();
     if (!ui.bugs.length) return h('div', { class: 'admin-body' }, h('p', { class: 'muted' }, 'No bug reports yet.'));
-    const states: Snowball.BugReport['status'][] = ['open', 'investigating', 'fixed', 'duplicate', 'invalid'];
+    const states: Amethyst.BugReport['status'][] = ['open', 'investigating', 'fixed', 'duplicate', 'invalid'];
 
     const open = ui.bugs.filter((b) => b.status === 'open').length;
     const summary = h('div', { class: 'muted', style: 'font-size:12px' },
@@ -2546,7 +2546,7 @@
         h('p', { style: 'margin:0 0 8px;white-space:pre-wrap' }, bug.detail),
         bug.steps ? h('div', { class: 'muted', style: 'font-size:12px;white-space:pre-wrap' }, `Steps: ${bug.steps}`) : null,
         h('div', { class: 'muted', style: 'font-size:11px;margin-top:8px' },
-          [bug.minecraft && `Minecraft ${bug.minecraft}`, bug.loader, bug.snowball && `LUCID ${bug.snowball}`].filter(Boolean).join(' \u00b7 ')));
+          [bug.minecraft && `Minecraft ${bug.minecraft}`, bug.loader, bug.snowball && `Amethyst ${bug.snowball}`].filter(Boolean).join(' \u00b7 ')));
       detail.hidden = true;
 
       const toggle = h('button', {
@@ -2585,14 +2585,14 @@
     return h('div', { class: 'admin-body admin-wide' }, summary, line, h('div', { class: 'admin-cards admin-cards-wide' }, ...rows));
   }
   /**
-   * LUCID+ cape designs waiting for a decision. Each shows as the player will wear it, larger
+   * Amethyst+ cape designs waiting for a decision. Each shows as the player will wear it, larger
    * and pixel-sharp, so it can be judged properly; nothing is worn by anyone until it is approved.
    */
   function capeList(): HTMLElement {
     const line = statusLine();
     if (!ui.capes.length) {
       return h('div', { class: 'admin-body' },
-        h('p', { class: 'muted' }, 'No capes waiting. LUCID+ players send designs from the cape studio in the game.'));
+        h('p', { class: 'muted' }, 'No capes waiting. Amethyst+ players send designs from the cape studio in the game.'));
     }
     const summary = h('div', { class: 'muted', style: 'font-size:12px' },
       `${ui.capes.length} design${ui.capes.length === 1 ? '' : 's'} waiting for a decision`);
@@ -2648,7 +2648,7 @@
     const known: [string, string][] = [
       ['chat', 'Global chat'],
       ['bug_reports', 'Bug reporting'],
-      ['snowball_plus', 'LUCID+ features'],
+      ['snowball_plus', 'Amethyst+ features'],
       ['beta', 'Beta builds'],
     ];
     const flags = ui.chat?.flags ?? {};
@@ -2693,12 +2693,12 @@
     view.scrollTop = view.scrollHeight;
   }
 
-  /** LUCID+ name colours; the same ids and colours as the client's Looks.COLOURS and the worker. */
+  /** Amethyst+ name colours; the same ids and colours as the client's Looks.COLOURS and the worker. */
   const NAME_COLOURS: Record<string, string> = {
     ice: '#7fcbff', snow: '#eaf6ff', mint: '#6ff2c8', gold: '#ffd166', ember: '#ff8a4d', rose: '#ff7fb0', violet: '#b794ff',
   };
 
-  function chatRow(message: Snowball.ChatMessage): HTMLElement {
+  function chatRow(message: Amethyst.ChatMessage): HTMLElement {
     const colour = message.colour ? NAME_COLOURS[message.colour] : undefined;
     const time = new Date(message.at);
     return h('div', { class: `chat-line${message.system ? ' system' : ''}` },
@@ -2751,8 +2751,8 @@
    * Colour, density and a picture behind the launcher. Everything here applies the moment it
    * changes: nothing to save, and no restart.
    */
-  function appearanceCard(s: Snowball.Settings, update: (patch: Partial<Snowball.Settings>) => Promise<void>): HTMLElement {
-    const set = (patch: Partial<Snowball.Settings['appearance']>) => {
+  function appearanceCard(s: Amethyst.Settings, update: (patch: Partial<Amethyst.Settings>) => Promise<void>): HTMLElement {
+    const set = (patch: Partial<Amethyst.Settings['appearance']>) => {
       const next = { ...s.appearance, ...patch };
       // Paint first, save second: the change should feel instant even on a slow disk.
       applyAppearance({ ...s, appearance: next });
@@ -2850,7 +2850,7 @@
     render();
   }
 
-  function updatesCard(s: Snowball.Settings, update: (patch: Partial<Snowball.Settings>) => Promise<void>): HTMLElement {
+  function updatesCard(s: Amethyst.Settings, update: (patch: Partial<Amethyst.Settings>) => Promise<void>): HTMLElement {
     const state = ui.update;
     const line = (): string => {
       if (!state) return 'No update has been checked for yet.';
@@ -2883,7 +2883,7 @@
         h('div', { class: 'list-row' },
           h('div', { class: 'grow' },
             h('div', {}, 'Update automatically'),
-            h('div', { class: 'muted', style: 'font-size:13px' }, 'LUCID updates itself when it starts, so you never run the installer again. It waits if a game is running.')),
+            h('div', { class: 'muted', style: 'font-size:13px' }, 'Amethyst updates itself when it starts, so you never run the installer again. It waits if a game is running.')),
           toggle(s.updates.automatic, (v) => void update({ updates: { ...s.updates, automatic: v } }))),
         h('div', { class: 'list-row' },
           h('div', { class: 'grow' }, h('div', {}, 'This launcher'), h('div', { class: 'muted', style: 'font-size:13px' }, ui.version ? `Version ${ui.version}` : 'Reading the version...')),
@@ -2897,8 +2897,8 @@
   /** "Escaping from another launcher": finds instances elsewhere on this computer and copies one over. */
   function importDialog(): void {
     const list = h('div', { class: 'list' }, h('div', { class: 'muted' }, 'Looking for other launchers...'));
-    const picks: Snowball.ImportOptions = { mods: true, config: true, resourcePacks: true, shaderPacks: true, saves: true, options: true };
-    const optionRow = (label: string, key: keyof Snowball.ImportOptions) =>
+    const picks: Amethyst.ImportOptions = { mods: true, config: true, resourcePacks: true, shaderPacks: true, saves: true, options: true };
+    const optionRow = (label: string, key: keyof Amethyst.ImportOptions) =>
       h('div', { class: 'list-row' }, h('div', { class: 'grow' }, label), toggle(picks[key], (v) => { picks[key] = v; }));
     const options = h('div', { class: 'import-options' },
       optionRow('Mods', 'mods'),
@@ -2943,7 +2943,7 @@
     let releases: Promise<string[]> | null = null;
     const releaseList = () => (releases ??= api.listMinecraftVersions(false).then((v) => v.filter((x) => x.type === 'release').map((x) => x.id)).catch(() => []));
 
-    function foundRow(f: Snowball.FoundInstance): HTMLElement {
+    function foundRow(f: Amethyst.FoundInstance): HTMLElement {
       let version = f.minecraftVersion;
       const counts = `${f.mods} mod${f.mods === 1 ? '' : 's'}, ${f.worlds} world${f.worlds === 1 ? '' : 's'}, ${f.resourcePacks} pack${f.resourcePacks === 1 ? '' : 's'}`;
       const importButton = h('button', {
@@ -2998,11 +2998,11 @@
   }
 
   /**
-   * Snowball's own mod check. Known releases are recognised by fingerprint and set aside, so what
+   * Amethyst's own mod check. Known releases are recognised by fingerprint and set aside, so what
    * is left on screen is only what was actually read here - and what, if anything, is worth a look.
    */
   function scanDialog(instanceId: string): void {
-    const VERDICT_LABELS: Record<Snowball.ScanVerdict, string> = { dangerous: 'Check first', suspicious: 'Worth a look', watch: 'Worth knowing', clean: 'Looks fine', known: 'Known' };
+    const VERDICT_LABELS: Record<Amethyst.ScanVerdict, string> = { dangerous: 'Check first', suspicious: 'Worth a look', watch: 'Worth knowing', clean: 'Looks fine', known: 'Known' };
     const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
     const body = h('div', { class: 'scan' });
     const summary = h('p', { class: 'scan-summary' }, 'Checking every mod in this instance...');
@@ -3021,7 +3021,7 @@
       return button;
     };
 
-    const readRow = (r: Snowball.ScanResult) => {
+    const readRow = (r: Amethyst.ScanResult) => {
       const findings = h('div', { class: 'scan-findings' },
         ...r.findings.map((f) =>
           h('div', { class: 'scan-finding' },
@@ -3090,12 +3090,12 @@
   }
 
   /** How Discord Rich Presence stands, in a sentence. */
-  function discordLine(d: Snowball.AppState['discord']): string {
-    if (!d.configured) return 'This build of LUCID has no Discord application yet, so there is nothing Discord can show.';
+  function discordLine(d: Amethyst.AppState['discord']): string {
+    if (!d.configured) return 'This build of Amethyst has no Discord application yet, so there is nothing Discord can show.';
     switch (d.status) {
       case 'connected': return 'Discord shows what you are doing: browsing, starting a game or playing.';
       case 'connecting': return 'Connecting to Discord...';
-      case 'unavailable': return 'Discord is not running. LUCID connects by itself as soon as it opens.';
+      case 'unavailable': return 'Discord is not running. Amethyst connects by itself as soon as it opens.';
       case 'rejected': return 'Discord did not accept this build\'s application, so nothing is shown.';
       default: return 'Switched off.';
     }
@@ -3104,7 +3104,7 @@
   function settingsView(): Node {
     const state = ui.state!;
     const s = state.settings;
-    const update = async (patch: Partial<Snowball.Settings>) => {
+    const update = async (patch: Partial<Amethyst.Settings>) => {
       if (await guard(() => api.updateSettings(patch))) await refresh();
     };
     const settingRow = (label: string, description: string, ...controls: Child[]) =>
@@ -3134,7 +3134,7 @@
         h('div', { class: 'section-title' }, 'LAUNCHER'),
         h('div', { class: 'list' },
           settingRow('Reduce motion', 'Turn off interface animations.', toggle(s.appearance.reduceMotion, (v) => void update({ appearance: { ...s.appearance, reduceMotion: v } }))),
-          settingRow('Keeps going in the background', 'Launching, downloads and updates carry on when you switch to another app or minimise LUCID. Nothing waits for this window.', h('span', { class: 'tag' }, 'ALWAYS')),
+          settingRow('Keeps going in the background', 'Launching, downloads and updates carry on when you switch to another app or minimise Amethyst. Nothing waits for this window.', h('span', { class: 'tag' }, 'ALWAYS')),
           settingRow('Minimise when Minecraft starts', 'Once the game window is up, the launcher steps out of the way.', toggle(s.game.minimizeOnLaunch, (v) => void update({ game: { ...s.game, minimizeOnLaunch: v } }))),
           settingRow('Show on Discord', discordLine(state.discord), toggle(s.discord.enabled && state.discord.configured, (v) => void update({ discord: { enabled: v } }), !state.discord.configured)),
           settingRow('Close when Minecraft starts', 'The launcher closes its window and finishes when Minecraft does. If the game crashes, it comes back to tell you why.', toggle(s.game.closeLauncherOnLaunch, (v) => void update({ game: { ...s.game, closeLauncherOnLaunch: v } }))),
@@ -3146,7 +3146,7 @@
         h('div', { class: 'section-title' }, 'DATA'),
         h('div', { class: 'list' },
           settingRow('Launcher folder', state.dataRoot, h('button', { class: 'btn', onClick: () => void guard(() => api.openLauncherFolder('root')) }, 'Open')),
-          settingRow('Logs', 'Everything LUCID did, with account tokens always redacted.',
+          settingRow('Logs', 'Everything Amethyst did, with account tokens always redacted.',
             h('button', {
               class: 'btn',
               onClick: async (e: MouseEvent) => {
@@ -3163,16 +3163,16 @@
               },
             }, 'Copy'),
             h('button', { class: 'btn', onClick: () => void guard(() => api.openLauncherFolder('logs')) }, 'Open folder')),
-          settingRow('LUCID', state.snowballBuilds.length ? state.snowballBuilds.map((b) => `${b.version} for Fabric ${b.minecraft}`).join(', ') : 'Not bundled in this build', h('span', { class: `tag${state.snowballBuilds.length ? ' accent' : ''}` }, state.snowballBuilds.length ? 'BUILT IN' : 'MISSING')))));
+          settingRow('Amethyst', state.snowballBuilds.length ? state.snowballBuilds.map((b) => `${b.version} for Fabric ${b.minecraft}`).join(', ') : 'Not bundled in this build', h('span', { class: `tag${state.snowballBuilds.length ? ' accent' : ''}` }, state.snowballBuilds.length ? 'BUILT IN' : 'MISSING')))));
   }
 
   // ---------- dialogs ----------
   function createInstanceDialog(): void {
     const state = ui.state!;
-    const name = h('input', { class: 'input', value: 'LUCID', maxlength: '64' }) as HTMLInputElement;
+    const name = h('input', { class: 'input', value: 'Amethyst', maxlength: '64' }) as HTMLInputElement;
     const version = h('select', { class: 'input' }, h('option', {}, 'Loading...')) as HTMLSelectElement;
     const snapshots = h('input', { type: 'checkbox' }) as HTMLInputElement;
-    const loader = h('select', { class: 'input' }, ...(['fabric', 'vanilla', 'quilt', 'forge', 'neoforge'] as Snowball.LoaderId[]).map((l) => h('option', { value: l }, LOADER_NAMES[l]))) as HTMLSelectElement;
+    const loader = h('select', { class: 'input' }, ...(['fabric', 'vanilla', 'quilt', 'forge', 'neoforge'] as Amethyst.LoaderId[]).map((l) => h('option', { value: l }, LOADER_NAMES[l]))) as HTMLSelectElement;
     const loaderVersion = h('select', { class: 'input' }) as HTMLSelectElement;
     const clientNote = h('div', { class: 'muted core-note' });
     const defaultVersion = state.snowballBuilds[0]?.minecraft.split(', ')[0] ?? '';
@@ -3193,18 +3193,18 @@
       }
       loaderVersion.disabled = false;
       loaderVersion.replaceChildren(h('option', { value: '' }, 'Loading...'));
-      const list = await guard(() => api.listLoaderVersions(loader.value as Snowball.LoaderId, version.value));
+      const list = await guard(() => api.listLoaderVersions(loader.value as Amethyst.LoaderId, version.value));
       loaderVersion.replaceChildren(h('option', { value: '' }, 'Latest stable'), ...(list ?? []).slice(0, 60).map((v) => h('option', { value: v.version }, v.stable ? v.version : `${v.version} (beta)`)));
-      if (list && list.length === 0) loaderVersion.replaceChildren(h('option', { value: '' }, `No ${LOADER_NAMES[loader.value as Snowball.LoaderId]} build for ${version.value}`));
+      if (list && list.length === 0) loaderVersion.replaceChildren(h('option', { value: '' }, `No ${LOADER_NAMES[loader.value as Amethyst.LoaderId]} build for ${version.value}`));
     };
     let supportCheck = 0;
     const updateClient = () => {
       const check = ++supportCheck;
-      void api.snowballSupport(version.value, loader.value as Snowball.LoaderId).then((s) => {
+      void api.snowballSupport(version.value, loader.value as Amethyst.LoaderId).then((s) => {
         if (check !== supportCheck) return;
         clientNote.textContent = s.supported
-          ? `LUCID ${s.version} and ${s.fabricApi} are set up automatically.`
-          : clientUnavailable(loader.value as Snowball.LoaderId, version.value, 'The instance works without it.');
+          ? `Amethyst ${s.version} and ${s.fabricApi} are set up automatically.`
+          : clientUnavailable(loader.value as Amethyst.LoaderId, version.value, 'The instance works without it.');
         if (!s.performanceProfiles) {
           profile.disabled = true;
           profile.value = 'none';
@@ -3236,29 +3236,29 @@
           const created = await guard(() => api.createInstance({
             name: name.value.trim(),
             minecraftVersion: version.value,
-            loader: loader.value as Snowball.LoaderId,
+            loader: loader.value as Amethyst.LoaderId,
             loaderVersion: loaderVersion.value || null,
-            performanceProfile: profile.value as Snowball.PerformanceProfileId,
+            performanceProfile: profile.value as Amethyst.PerformanceProfileId,
           }));
           if (!created) return;
           close();
           ui.selectedId = created.id;
           ui.view = 'home';
           await refresh();
-          toast(created.snowball.supported ? `Created ${created.name} with LUCID ${created.snowball.version}. Press Play to start.` : `Created ${created.name}. Press Play to install and launch.`);
+          toast(created.snowball.supported ? `Created ${created.name} with Amethyst ${created.snowball.version}. Press Play to start.` : `Created ${created.name}. Press Play to install and launch.`);
         },
       },
     ]);
   }
 
-  function editInstanceDialog(inst: Snowball.Instance): void {
+  function editInstanceDialog(inst: Amethyst.Instance): void {
     const state = ui.state!;
     const tabs = ['General', 'Java & Memory', 'Window', 'Folders'] as const;
     let active: (typeof tabs)[number] = 'General';
 
     const name = h('input', { class: 'input', value: inst.name, maxlength: '64' }) as HTMLInputElement;
     const version = h('input', { class: 'input', value: inst.minecraftVersion }) as HTMLInputElement;
-    const loader = h('select', { class: 'input' }, ...(Object.keys(LOADER_NAMES) as Snowball.LoaderId[]).map((l) => h('option', { value: l, selected: l === inst.loader }, LOADER_NAMES[l]))) as HTMLSelectElement;
+    const loader = h('select', { class: 'input' }, ...(Object.keys(LOADER_NAMES) as Amethyst.LoaderId[]).map((l) => h('option', { value: l, selected: l === inst.loader }, LOADER_NAMES[l]))) as HTMLSelectElement;
     const loaderVersion = h('input', { class: 'input', value: inst.loaderVersion ?? '', placeholder: 'Latest stable' }) as HTMLInputElement;
     const javaPath = h('input', { class: 'input', value: inst.javaExecutable ?? '', placeholder: 'Automatic (recommended)' }) as HTMLInputElement;
     const maxMem = h('input', { type: 'range', min: '1024', max: String(state.memory.safeUpperLimitMb), step: '256', value: String(inst.memory.maxMb) }) as HTMLInputElement;
@@ -3283,7 +3283,7 @@
         h('label', { class: 'field' }, 'Minecraft version', version),
         h('label', { class: 'field' }, 'Mod loader', loader),
         h('label', { class: 'field' }, 'Loader version', loaderVersion),
-        h('div', { class: 'muted core-note' }, inst.snowball.supported ? `LUCID ${inst.snowball.version} is built in and checked before every launch.` : "LUCID isn't available for this Minecraft version and loader yet.")),
+        h('div', { class: 'muted core-note' }, inst.snowball.supported ? `Amethyst ${inst.snowball.version} is built in and checked before every launch.` : "Amethyst isn't available for this Minecraft version and loader yet.")),
       'Java & Memory': h('div', { class: 'form-grid' },
         h('label', { class: 'field full' }, 'Java executable', h('div', { class: 'row' }, javaPath, h('button', { class: 'btn', onClick: async () => { const p = await guard(() => api.browseJava()); if (p) javaPath.value = p; } }, 'Browse'), h('button', { class: 'btn ghost', onClick: () => (javaPath.value = '') }, 'Auto'))),
         h('label', { class: 'field full' }, 'Maximum memory', maxMem),
@@ -3295,7 +3295,7 @@
         h('label', { class: 'field' }, 'Height', height),
         h('label', { class: 'field full' }, h('span', { class: 'row' }, fullscreen, 'Start in fullscreen'))),
       Folders: h('div', { class: 'row', style: 'flex-wrap:wrap' },
-        ...(['mods', 'resourcepacks', 'shaderpacks', 'saves', 'screenshots', 'config', 'logs', 'crash-reports'] as Snowball.FolderId[]).map((f) => h('button', { class: 'btn', onClick: () => void guard(() => api.openInstanceFolder(inst.id, f)) }, f))),
+        ...(['mods', 'resourcepacks', 'shaderpacks', 'saves', 'screenshots', 'config', 'logs', 'crash-reports'] as Amethyst.FolderId[]).map((f) => h('button', { class: 'btn', onClick: () => void guard(() => api.openInstanceFolder(inst.id, f)) }, f))),
     };
 
     const tabBar = h('div', { class: 'tabs' });
@@ -3317,7 +3317,7 @@
           const saved = await guard(() => api.updateInstance(inst.id, {
             name: name.value.trim(),
             minecraftVersion: version.value.trim(),
-            loader: loader.value as Snowball.LoaderId,
+            loader: loader.value as Amethyst.LoaderId,
             loaderVersion: loaderVersion.value.trim() || null,
             javaExecutable: javaPath.value.trim() || null,
             memory: { minMb: Number(minMem.value), maxMb: Number(maxMem.value) },
@@ -3350,7 +3350,7 @@
     }
     const close = modal('SIGN IN WITH MICROSOFT', h('div', {},
       h('p', {}, 'A Microsoft sign-in window has opened.'),
-      h('p', { class: 'muted' }, 'Enter your email and password there. They go straight to Microsoft; LUCID never sees your password.'),
+      h('p', { class: 'muted' }, 'Enter your email and password there. They go straight to Microsoft; Amethyst never sees your password.'),
       h('div', { class: 'progress indeterminate' }, h('div', {}))), []);
     void api.signInMicrosoft()
       .then(async (account) => {
@@ -3362,13 +3362,13 @@
   }
 
   function microsoftSetupDialog(): void {
-    modal('MICROSOFT SIGN-IN NOT CONFIGURED', h('p', { class: 'muted' }, 'LUCID does not bundle another project’s Microsoft app. Add your own registered and approved application client ID in Settings > Accounts, then try again.'), [
+    modal('MICROSOFT SIGN-IN NOT CONFIGURED', h('p', { class: 'muted' }, 'Amethyst does not bundle another project’s Microsoft app. Add your own registered and approved application client ID in Settings > Accounts, then try again.'), [
       { label: 'OK', kind: 'primary', onClick: (close) => close() },
     ]);
   }
 
   // ---------- events ----------
-  api.on('progress', (p: Snowball.Progress) => {
+  api.on('progress', (p: Amethyst.Progress) => {
     ui.progress.set(p.instanceId, p);
     if (p.stage === 'Running') ui.busy.delete(p.instanceId);
     else ui.busy.add(p.instanceId);
@@ -3383,21 +3383,21 @@
     while (view.childElementCount > 300) view.firstElementChild?.remove();
     if (atBottom) view.scrollTop = view.scrollHeight;
   };
-  api.on('game-log', (l: Snowball.GameLog) => {
+  api.on('game-log', (l: Amethyst.GameLog) => {
     const lines = ui.logs.get(l.instanceId) ?? [];
     lines.push(l);
     if (lines.length > 2000) lines.splice(0, lines.length - 2000);
     ui.logs.set(l.instanceId, lines);
     appendToOutput(l.instanceId, 'technical', techRow(l));
   });
-  api.on('activity', (e: Snowball.ActivityEvent) => {
+  api.on('activity', (e: Amethyst.ActivityEvent) => {
     const events = ui.activity.get(e.instanceId) ?? [];
     events.push(e);
     if (events.length > 400) events.splice(0, events.length - 400);
     ui.activity.set(e.instanceId, events);
     appendToOutput(e.instanceId, 'activity', activityRow(e));
   });
-  api.on('game-exit', (e: Snowball.GameExit) => {
+  api.on('game-exit', (e: Amethyst.GameExit) => {
     ui.busy.delete(e.instanceId);
     ui.progress.delete(e.instanceId);
     if (e.crashed) {
@@ -3431,7 +3431,7 @@
   window.addEventListener('unhandledrejection', (e) => {
     toast(`Something in the launcher went wrong: ${errorMessage(e.reason)}\nThe details are in Settings → Logs.`, 'error');
   });
-  api.on('launcher-log', (r: Snowball.LauncherLog) => {
+  api.on('launcher-log', (r: Amethyst.LauncherLog) => {
     ui.launcherLogs.push(r);
     if (ui.launcherLogs.length > 500) ui.launcherLogs.shift();
   });
@@ -3440,8 +3440,8 @@
   window.addEventListener('focus', () => wakePreview?.());
   // Admin moved from the chat page to its own; these used to redraw only 'chat', so the people
   // list, bug reports and lookups arrived and were never shown.
-  const whatAdminShows = (s: Snowball.ChatState | null) => JSON.stringify([s?.status, s?.rank, s?.permissions, s?.flags]);
-  api.on('chat-state', (state: Snowball.ChatState) => {
+  const whatAdminShows = (s: Amethyst.ChatState | null) => JSON.stringify([s?.status, s?.rank, s?.permissions, s?.flags]);
+  api.on('chat-state', (state: Amethyst.ChatState) => {
     const was = ui.chat;
     ui.chat = state;
     startCommunityStats();
@@ -3450,28 +3450,28 @@
     const adminChanged = ui.view === 'admin' && whatAdminShows(was) !== whatAdminShows(state);
     if (ui.view === 'chat' || adminChanged || (was?.announcement ?? null) !== state.announcement) render();
   });
-  api.on('chat-lookup', (result: Snowball.RankLookup) => {
+  api.on('chat-lookup', (result: Amethyst.RankLookup) => {
     ui.lookup = result;
     if (ui.view === 'admin' && ui.adminTab === 'ranks') render();
   });
-  api.on('chat-rank-set', (result: { uuid: string; rank: string; history: Snowball.RankLookup['history'] }) => {
+  api.on('chat-rank-set', (result: { uuid: string; rank: string; history: Amethyst.RankLookup['history'] }) => {
     if (ui.lookup?.uuid === result.uuid) {
       ui.lookup = { ...ui.lookup, rank: result.rank, history: result.history };
       if (ui.view === 'admin' && ui.adminTab === 'ranks') render();
     }
   });
-  api.on('chat-people', (people: Snowball.SnowballPerson[]) => {
+  api.on('chat-people', (people: Amethyst.SnowballPerson[]) => {
     ui.people = people;
     if (ui.view !== 'admin' || ui.adminTab !== 'people') return;
     // Repainted in place, so a name typed into the filter survives a refresh.
     if (repaintPeople) repaintPeople();
     else render();
   });
-  api.on('chat-bugs', (bugs: Snowball.BugReport[]) => {
+  api.on('chat-bugs', (bugs: Amethyst.BugReport[]) => {
     ui.bugs = bugs;
     if (ui.view === 'admin' && ui.adminTab === 'bugs') render();
   });
-  api.on('chat-admin-result', (result: Snowball.AdminResult) => {
+  api.on('chat-admin-result', (result: Amethyst.AdminResult) => {
     const waiting = waitingFor.get(result.action);
     if (waiting) {
       clearTimeout(waiting.timer);
@@ -3482,20 +3482,20 @@
     else if (result.message) toast(result.message, result.ok ? undefined : 'error');
     if (result.ok && result.action === 'rank-set') void api.chatAdmin('ranked');
   });
-  api.on('chat-ranked', (people: Snowball.RankedPerson[]) => {
+  api.on('chat-ranked', (people: Amethyst.RankedPerson[]) => {
     ui.ranked = people;
     if (ui.view === 'admin' && ui.adminTab === 'ranks') render();
   });
-  api.on('chat-capes', (capes: Snowball.CapeRequest[]) => {
+  api.on('chat-capes', (capes: Amethyst.CapeRequest[]) => {
     ui.capes = capes;
     if (ui.view === 'admin' && ui.adminTab === 'capes') render();
   });
-  api.on('chat-history', (messages: Snowball.ChatMessage[]) => {
+  api.on('chat-history', (messages: Amethyst.ChatMessage[]) => {
     ui.chatMessages = messages.slice(-200);
     const view = document.getElementById('chat-log');
     if (view) paintChat(view);
   });
-  api.on('chat-message', (message: Snowball.ChatMessage) => {
+  api.on('chat-message', (message: Amethyst.ChatMessage) => {
     ui.chatMessages.push(message);
     if (ui.chatMessages.length > 200) ui.chatMessages.shift();
     const view = document.getElementById('chat-log');
@@ -3505,7 +3505,7 @@
       if (atBottom) view.scrollTop = view.scrollHeight;
     }
   });
-  api.on('update', (state: Snowball.UpdateState) => {
+  api.on('update', (state: Amethyst.UpdateState) => {
     ui.update = state;
     // Once the handover starts the window is about to go away; block the UI so nothing is
     // half-clicked on the way out.

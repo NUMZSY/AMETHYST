@@ -1,4 +1,4 @@
-; LUCID installer look: dark title bar, pages and button bar to match the launcher.
+; Amethyst installer look: dark title bar, pages and button bar to match the launcher.
 ; This file is included before electron-builder's template, so functions are added through macros
 ; that the template inserts after MUI2 and LogicLib are loaded.
 !define MUI_BGCOLOR "05070A"
@@ -7,24 +7,24 @@
 !include "${__FILEDIR__}\dark.nsh"
 
 !ifdef BUILD_UNINSTALLER
-  !define MUI_CUSTOMFUNCTION_UNGUIINIT un.SnowballDarkOuter
+  !define MUI_CUSTOMFUNCTION_UNGUIINIT un.AmethystDarkOuter
 !else
-  !define MUI_CUSTOMFUNCTION_GUIINIT SnowballDarkOuter
+  !define MUI_CUSTOMFUNCTION_GUIINIT AmethystDarkOuter
 !endif
 
 !macro customHeader
   !ifdef BUILD_UNINSTALLER
-    !insertmacro SNOWBALL_DARK_FUNCTIONS "un."
+    !insertmacro AMETHYST_DARK_FUNCTIONS "un."
   !else
-    !insertmacro SNOWBALL_DARK_FUNCTIONS ""
+    !insertmacro AMETHYST_DARK_FUNCTIONS ""
 
     ; The folder page is added in customPageAfterChangeDir (so it can be styled). Defining this keeps
     ; the template's shortcut handling for installs into a changed folder.
     !define allowToChangeInstallationDirectory
     !include StrContains.nsh
 
-    ; Same as the template: always install into a "LUCID Launcher" sub-folder.
-    Function SnowballInstFilesPre
+    ; Same as the template: always install into a "Amethyst Launcher" sub-folder.
+    Function AmethystInstFilesPre
       ${StrContains} $0 "${APP_FILENAME}" $INSTDIR
       ${If} $0 == ""
         StrCpy $INSTDIR "$INSTDIR\${APP_FILENAME}"
@@ -34,21 +34,21 @@
 !macroend
 
 !macro customWelcomePage
-  !define MUI_WELCOMEPAGE_TITLE "Welcome to LUCID"
-  !define MUI_WELCOMEPAGE_TEXT "Setup will install LUCID, a free launcher and client for Minecraft: Java Edition.$\r$\n$\r$\n-  Separate instances for every version and modpack$\r$\n-  Browse and install mods from Modrinth in one click$\r$\n-  FPS Boost, PvP HUD and a radial in-game menu$\r$\n$\r$\nNo cheats, no ads. Click Next to continue."
+  !define MUI_WELCOMEPAGE_TITLE "Welcome to Amethyst"
+  !define MUI_WELCOMEPAGE_TEXT "Setup will install Amethyst, a free launcher and client for Minecraft: Java Edition.$\r$\n$\r$\n-  Separate instances for every version and modpack$\r$\n-  Browse and install mods from Modrinth in one click$\r$\n-  FPS Boost, PvP HUD and a radial in-game menu$\r$\n$\r$\nNo cheats, no ads. Click Next to continue."
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW SnowballHideLines
   !insertmacro MUI_PAGE_WELCOME
   ; Applies to the next page: "Choose Installation Options".
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW SnowballDarkPage
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW AmethystDarkPage
 !macroend
 
 !macro customPageAfterChangeDir
   !insertmacro skipPageIfUpdated
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW SnowballDarkPage
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW AmethystDarkPage
   !insertmacro MUI_PAGE_DIRECTORY
   ; Applies to the template's install progress page, which follows.
-  !define MUI_PAGE_CUSTOMFUNCTION_PRE SnowballInstFilesPre
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW SnowballDarkPage
+  !define MUI_PAGE_CUSTOMFUNCTION_PRE AmethystInstFilesPre
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW AmethystDarkPage
 !macroend
 
 !macro customFinishPage
@@ -61,17 +61,17 @@
     ${StdUtils.ExecShellAsUser} $0 "$launchLink" "open" "$1"
   FunctionEnd
 
-  !define MUI_FINISHPAGE_TITLE "LUCID is ready"
-  !define MUI_FINISHPAGE_TEXT "Sign in with your Microsoft account, create an instance and press Play. The launcher downloads Minecraft, Java and your mods for you.$\r$\n$\r$\nPress Right Shift in game to open the Snowball menu."
+  !define MUI_FINISHPAGE_TITLE "Amethyst is ready"
+  !define MUI_FINISHPAGE_TEXT "Sign in with your Microsoft account, create an instance and press Play. The launcher downloads Minecraft, Java and your mods for you.$\r$\n$\r$\nPress Right Shift in game to open the Amethyst menu."
   !define MUI_FINISHPAGE_RUN
-  !define MUI_FINISHPAGE_RUN_TEXT "Open LUCID now"
+  !define MUI_FINISHPAGE_RUN_TEXT "Open Amethyst now"
   !define MUI_FINISHPAGE_RUN_FUNCTION "StartApp"
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW SnowballFinishShow
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW AmethystFinishShow
   !insertmacro MUI_PAGE_FINISH
 
   ; Defined after MUI_PAGE_FINISH, which declares $mui.FinishPage.Run.
   ; Themed checkboxes ignore custom text colours, which would leave black text on the dark page.
-  Function SnowballFinishShow
+  Function AmethystFinishShow
     StrCpy $0 $mui.FinishPage.Run
     System::Call 'uxtheme::SetWindowTheme(p r0, w " ", w " ")'
     SetCtlColors $mui.FinishPage.Run "F2F6FA" "05070A"
@@ -80,18 +80,18 @@
 !macroend
 
 !macro customUnWelcomePage
-  !define MUI_WELCOMEPAGE_TITLE "Uninstall LUCID"
-  !define MUI_WELCOMEPAGE_TEXT "This removes the LUCID launcher from this PC.$\r$\n$\r$\nYour instances, worlds, screenshots and settings in %APPDATA%\SnowballClientLauncher are kept, so everything is still there if you install it again.$\r$\n$\r$\nClick Next to continue."
-  !define MUI_FINISHPAGE_TITLE "LUCID was removed"
+  !define MUI_WELCOMEPAGE_TITLE "Uninstall Amethyst"
+  !define MUI_WELCOMEPAGE_TEXT "This removes the Amethyst launcher from this PC.$\r$\n$\r$\nYour instances, worlds, screenshots and settings in %APPDATA%\SnowballClientLauncher are kept, so everything is still there if you install it again.$\r$\n$\r$\nClick Next to continue."
+  !define MUI_FINISHPAGE_TITLE "Amethyst was removed"
   !define MUI_FINISHPAGE_TEXT "Thanks for playing. Your game data was kept."
   !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.SnowballHideLines
   !insertmacro MUI_UNPAGE_WELCOME
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.SnowballDarkPage
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.AmethystDarkPage
 !macroend
 
 ; The uninstall progress page has no show hook in the template, so it is styled when removal starts.
 !macro customUnInstall
   ${IfNot} ${Silent}
-    Call un.SnowballDarkPage
+    Call un.AmethystDarkPage
   ${EndIf}
 !macroend

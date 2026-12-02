@@ -3,10 +3,10 @@
 Read this first in any new session, then `PLAN.md`. Branch: `ui/snowglass` (not pushed).
 The plan was approved on 2026-11-01 with the recommended answers to Q1–Q8 (PLAN.md §15).
 
-## Released: Snowball Client 2.0.0 (2026-11-02)
+## Released: Amethyst Client 2.0.0 (2026-11-02)
 
 **Released with the user's go-ahead:** they chose to retry the 1.21.11 mod check first, version 2.0.0, and everyone through auto-update.
-- **Merge:** pull request met4a/snowball-client#3 is merged into `main` (`731784f`) and tagged `2.0.0`.
+- **Merge:** pull request met4a/amethyst-client#3 is merged into `main` (`731784f`) and tagged `2.0.0`.
 - **Windows:**
   - Built locally with `npm run dist`, which ran every game test on both versions. The first try hit the known 1.21.11 network-synchronizer flake; the retry passed.
   - Published as the latest release on met4a/snowball-website with `latest.yml`, so installed launchers update themselves.
@@ -20,12 +20,12 @@ The plan was approved on 2026-11-01 with the recommended answers to Q1–Q8 (PLA
 **Asked 2026-11-01 (user):** do M4, M5 and M6, then either pick the best-looking look for people or send screenshots of all of them so they can choose the default.
 
 **Asked 2026-11-02 (user, before going to sleep):**
-- Update to the new Snowball, push, and do everything without them.
+- Update to the new Amethyst, push, and do everything without them.
 - The HUD text pills "look wierd": make sure everything is perfect, and use other agents to decide whether it is good.
 
 ### Merge with 1.12.0
 
-`main` (1.11.0, Snowball+ store, 1.12.0) merged into `ui/snowglass` (`d3bf19e`). There were two conflicts:
+`main` (1.11.0, Amethyst+ store, 1.12.0) merged into `ui/snowglass` (`d3bf19e`). There were two conflicts:
 - The game-test list keeps upstream's Anti-Crash and Map Art tests and the Snowglass test.
 - The wheel's search keeps the Snowglass capsule and lights while it has the keyboard (upstream's new click-to-focus).
 
@@ -35,7 +35,7 @@ The plan was approved on 2026-11-01 with the recommended answers to Q1–Q8 (PLA
 
 ### Review round (three independent reviewer agents)
 
-1. **Default look:** keep the Snowball palette and Full glass, and raise **Transparency from 50 to 75 (Thick)**.
+1. **Default look:** keep the Amethyst palette and Full glass, and raise **Transparency from 50 to 75 (Thick)**.
    - It is the closest to the reference's dark see-through cards.
    - Grey descriptions read at about 3.8–4.3:1, against 3.0–3.7:1 at 50.
    - At 50, rows turned into grey slabs on snow and muddy olive at night.
@@ -73,7 +73,7 @@ The plan was approved on 2026-11-01 with the recommended answers to Q1–Q8 (PLA
 - **The main list scrolls since 1.12.0 added modules.** While it scrolls the rows are 5 units narrower, so the scrollbar has its own lane and the focus ring no longer covers it.
 - **Neutral status pills** ("16 HIDDEN") are drawn in the main text colour at 80%. Descriptions on glass are 40% of the way to the main text colour.
 - **Mod Profiles** gets a scrollbar lane and a smaller bottom reserve (34).
-- **Main menu:** the Singleplayer, Multiplayer, Snowball Menu and Quit buttons are capsules like every other button. The square icon buttons and the account chip keep small corners.
+- **Main menu:** the Singleplayer, Multiplayer, Amethyst Menu and Quit buttons are capsules like every other button. The square icon buttons and the account chip keep small corners.
 - **Cosmetics:** the cape grid is centred, and the capes are glass cards.
 - **Keystrokes:** the pressed flash has the glass key's corner.
 - **Notifications** keep the HUD's 2-unit right margin, lining up with the clock.
@@ -88,7 +88,7 @@ The plan was approved on 2026-11-01 with the recommended answers to Q1–Q8 (PLA
   - The resize dot is back on the box's corner, pulled in only at the screen's edge.
   - Effects are listed in Minecraft's own order, so two with the same time cannot swap.
   - In Mod Profiles, SAVE lines up with the rows until there are saved profiles to show beside it.
-  - Three descriptions cut short by the scrollbar lane are shorter: Presets "Ready-made setups in one click", 3D Menus "Menus in 3D, as windows", Watermark "Snowball's mark on screen".
+  - Three descriptions cut short by the scrollbar lane are shorter: Presets "Ready-made setups in one click", 3D Menus "Menus in 3D, as windows", Watermark "Amethyst's mark on screen".
 - **Still visible, from the glass shader rather than these screens:** a light 1-unit rim on HUD tiles at night, and the HUD blur is light (shapes show through keys).
 
 **Verified on the final code (2026-11-02):**
@@ -133,7 +133,7 @@ Following the user's "glass on the modules, not the list": panels keep their pre
 - **Notifications:** a card of HUD glass (same quality rules as the HUD), sliding and fading as before. They stay top-right: top-centre would collide with boss bars and titles.
 - **Main menu:**
   - Singleplayer, Multiplayer, the square icon buttons and the account chip are each a pane of glass over the world behind. Hover lights them a little and focus outlines them in the accent.
-  - The Snowball Menu (accent) and Quit buttons keep their looks.
+  - The Amethyst Menu (accent) and Quit buttons keep their looks.
   - Its tooltip is small thick glass.
 - **Left as they were, on purpose:**
   - **Emote wheel:** already themed. Glass ring segments were a stretch goal in the plan.
@@ -142,7 +142,7 @@ Following the user's "glass on the modules, not the list": panels keep their pre
   - **Windows in the world:** they get the Off material automatically, since that canvas cannot draw glass.
 - `SnowglassGameTest` also photographs:
   - a notification and every secondary page (presets, config profiles, mod profiles, Nether travel, screenshots, cosmetics, cape studio, waypoints, colour picker, emote wheel), over the village
-  - Snowball's main menu
+  - Amethyst's main menu
   - **the candidate default looks:** the menu in all six palettes, in each glass quality, and at each Transparency stop (`look_*.png`)
 
 ### M6: verified
@@ -187,7 +187,7 @@ Following the user's "glass on the modules, not the list": panels keep their pre
   - the held A key flooding with the accent
   - the armour bars (39% and 20% in warning, 100% in the accent) and the potion card
   - the editor with the armour HUD picked up and the toolbar
-  - F1 hiding every Snowball element
+  - F1 hiding every Amethyst element
 
 ### M5: not verified
 
@@ -278,9 +278,9 @@ All in `RadialMenuView`; the wheel, its layout, the palettes and 3D Menus are as
 - **Reduce Motion with the new controls.** Springs snap in code; no screenshot of that path.
 - **GUI scales.** Only GUI 2 was photographed.
 
-## Earlier: M2 (real glass) done, and it is in the real Snowball menu
+## Earlier: M2 (real glass) done, and it is in the real Amethyst menu
 
-**Direction from the user (2026-11-01, after seeing the Glass Lab):** they want *the normal Snowball
+**Direction from the user (2026-11-01, after seeing the Glass Lab):** they want *the normal Amethyst
 menu*, one menu that works with colour switching, 3D Menus and everything else, not a separate
 design. So real glass now goes into the existing menus through `Glass.panel` (the radial menu's side
 panel, module settings, Menu & Accessibility, every `PanelView` page, the colour picker, waypoints,
@@ -361,7 +361,7 @@ redesign is dropped, and M4 restyles the wheel menu and its pages in place (PLAN
   - `panelOpacity` is now derived from `glassLevel`, for the surfaces still drawn flat.
 - **Menu & Accessibility** settings:
   - Look, Panel opacity and Smooth text are replaced by Glass quality, Transparency (0–100), HUD glass (auto/full/lite/off), Font (inter/minecraft) and Reduce motion.
-  - The Snowball palette's panel colour is now the brand surface.
+  - The Amethyst palette's panel colour is now the brand surface.
   - `Theme.motion()` returns 0 while Reduce Motion is on. Every view that read `animationSpeed` now reads `motion()`, including both `Keystrokes` versions and `Depth`.
 - **Glass Lab.**
   - Opened with **F7, in development runs only** (`isDevelopmentEnvironment()`); players never get the key.
@@ -414,7 +414,7 @@ redesign is dropped, and M4 restyles the wheel menu and its pages in place (PLAN
 
 ## Next
 
-1. **The default look:** chosen with a reviewer agent: Snowball palette, Full glass, Transparency 75. The user can still pick another from the `look_*.png` comparison. Changing it means the palette or Theme default, plus `GlassLookTest`.
+1. **The default look:** chosen with a reviewer agent: Amethyst palette, Full glass, Transparency 75. The user can still pick another from the `look_*.png` comparison. Changing it means the palette or Theme default, plus `GlassLookTest`.
 2. **M7:**
    - measure GPU cost
    - try Vulkan outside the game-test harness

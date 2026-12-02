@@ -30,7 +30,7 @@ jobs:
       - name: Test launcher
         working-directory: launcher
         run: npm test
-      - name: Build LUCID client and Linux packages
+      - name: Build AMETHYST client and Linux packages
         working-directory: launcher
         env:
           SNOWBALL_SKIP_GAMETEST: '1'
@@ -38,8 +38,8 @@ jobs:
       - name: Upload Linux packages
         uses: actions/upload-artifact@v4
         with:
-          name: lucid-linux-preview
+          name: amethyst-linux-preview
           path: |
-            launcher/release/LUCID-*-linux-*.AppImage
-            launcher/release/LUCID-*-linux-*.deb
+            launcher/release/AMETHYST-*-linux-*.AppImage
+            launcher/release/AMETHYST-*-linux-*.deb
           if-no-files-found: error

@@ -1,5 +1,5 @@
 /**
- * Paints Snowball's capes: each one is a function from a point on the cape to a colour, rendered at
+ * Paints Amethyst's capes: each one is a function from a point on the cape to a colour, rendered at
  * four times Minecraft's cape resolution (a 256x128 texture, which the cape model maps exactly as it
  * does the usual 64x32) so gradients and stars stay smooth in game.
  *
@@ -213,7 +213,7 @@ const CAPES = {
     return c;
   },
 
-  // ---- Snowball+ capes: shipped with every client so everyone sees them, worn only with Snowball+.
+  // ---- Amethyst+ capes: shipped with every client so everyone sees them, worn only with Amethyst+.
 
   glacier(u, v) {
     // Deep ice, with pale cracks running down it and frost gathering at the hem.
@@ -229,7 +229,7 @@ const CAPES = {
     return c;
   },
   comet(u, v) {
-    // Night sky with a snowball flying up and to the left, its trail in Snowball+'s ice blue.
+    // Night sky with a supplied shard flying up and to the left, its trail in Amethyst+'s ice blue.
     let c = mix(hex('#0B1630'), hex('#03060E'), v);
     c = add(c, [255, 255, 255], stars(u, v, 0.2, 71, 0.009) * 0.8);
     const hx = 0.36, hy = 0.3;

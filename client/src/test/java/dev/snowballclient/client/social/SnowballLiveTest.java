@@ -61,7 +61,7 @@ class SnowballLiveTest {
 		SnowballLive.receive("{\"type\":\"looks\",\"uuid\":\"" + ID + "\",\"looks\":{\"cape\":\"aurora\"}}", now);
 		assertEquals("aurora", Looks.cape(PLAYER));
 		SnowballLive.receive("{\"type\":\"gone\",\"uuid\":\"" + ID + "\"}", now);
-		assertNull(Looks.cape(PLAYER), "a Snowball cape would otherwise keep covering their real one");
+		assertNull(Looks.cape(PLAYER), "a Amethyst cape would otherwise keep covering their real one");
 	}
 
 	@Test

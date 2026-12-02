@@ -1,12 +1,12 @@
 /**
- * Builds Snowball's rank badges.
+ * Builds Amethyst's rank badges.
  *
  * Every badge is a Snowglass chip: a small rounded tile of glass with a mark in it, the way an app
  * shows a role. The tile says the tier and the mark says the rank:
- *   - Snowball, worn by every Snowball player: the snowball from the logo, in the logo's own
- *     colours, on dark glass like the HUD tiles. Quiet, so a server full of Snowball players is not
+ *   - Amethyst, worn by every Amethyst player: the supplied shard from the logo, in the logo's own
+ *     colours, on dark glass like the HUD tiles. Quiet, so a server full of Amethyst players is not
  *     a wall of colour.
- *   - Snowball+: the same snowball and a plus on polished ice, the accent blue, in a wider chip.
+ *   - Amethyst+: the same snowball and a plus on polished ice, the accent blue, in a wider chip.
  *     The jump from dark glass to colour is what makes Plus read as the richer badge.
  *   - Every rank above: polished glass in the rank's own colour, with its own mark - a check for
  *     Tester, a target for Bug Hunter, a star for Partner, a shield for Staff, a prompt for
@@ -47,7 +47,7 @@ const SIZE = 7;
  */
 const MARKS = {
   snowball: ['.pwp.', 'pwwwg', 'pwwgb', 'gggbc', '.bcc.'],
-  // Snowball+'s plus, beside the snowball in its wider chip.
+  // Amethyst+'s plus, beside the supplied shard in its wider chip.
   plus: ['.....', '.x...', 'xxx..', '.x...', '.....'],
   check: ['.....', '....x', '...x.', 'x.x..', '.x...'],
   target: ['.xxx.', 'x...x', 'x.x.x', 'x...x', '.xxx.'],
@@ -60,12 +60,12 @@ const MARKS = {
 
 /**
  * In the font's order, which Rank.java follows. `color` is the chip's; it matches Rank.java except
- * for Snowball+, whose chip uses the deeper Snowglass accent (#3A9BFF) because white on its pale
- * rank colour would not read. Snowball has no colour: it is dark glass.
+ * for Amethyst+, whose chip uses the deeper Snowglass accent (#3A9BFF) because white on its pale
+ * rank colour would not read. Amethyst has no colour: it is dark glass.
  */
 const RANKS = [
-  { id: 'snowball', name: 'Snowball', file: 'tab_snowball.png', mark: 'snowball', color: null },
-  { id: 'plus', name: 'Snowball+', file: 'tab_snowball_plus.png', mark: 'snowball', plus: true, color: '#3A9BFF' },
+  { id: 'snowball', name: 'Amethyst', file: 'tab_snowball.png', mark: 'snowball', color: null },
+  { id: 'plus', name: 'Amethyst+', file: 'tab_snowball_plus.png', mark: 'snowball', plus: true, color: '#3A9BFF' },
   { id: 'tester', name: 'Tester', file: 'rank/tester.png', mark: 'check', color: '#5CD6A8' },
   { id: 'bug_hunter', name: 'Bug Hunter', file: 'rank/bug_hunter.png', mark: 'target', color: '#FFD166' },
   { id: 'partner', name: 'Partner', file: 'rank/partner.png', mark: 'star', color: '#FFA24D' },
@@ -116,7 +116,7 @@ const WHITE = [255, 255, 255];
 const BLACK = [0, 0, 0];
 const hexColour = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-/** The logo's snowball: a white core, pale ice, a grey-cyan body and a cyan rim. */
+/** The logo's supplied shard: a white core, pale ice, a grey-cyan body and a cyan rim. */
 const BALL = { w: WHITE, p: hexColour('#E2FFFF'), g: hexColour('#CFE3E3'), b: hexColour('#A9D3D6'), c: hexColour('#7FC6CF') };
 
 /** Source-over, for the shadow under a mark. */
@@ -154,7 +154,7 @@ function setMark(grid, rows, tones, shadow, ox = 0) {
 }
 
 function badge(rank) {
-  // Snowball+ is four pixels wider, for the plus beside its snowball.
+  // Amethyst+ is four pixels wider, for the plus beside its snowball.
   const width = rank.plus ? SIZE + 4 : SIZE;
   let grid, tones, shadow;
   if (!rank.color) {
@@ -208,7 +208,7 @@ if (process.argv.includes('--preview')) {
       <td class="tab"><span class="s16">${img}</span><span class="pl">Met4a</span></td>
     </tr>`;
   };
-  writeFileSync(join(here, 'rank-badges-preview.html'), `<!doctype html><meta charset=utf-8><title>Snowball rank badges</title>
+  writeFileSync(join(here, 'rank-badges-preview.html'), `<!doctype html><meta charset=utf-8><title>Amethyst rank badges</title>
 <style>
  body{background:#0d1014;color:#e8edf4;font:14px 'Segoe UI',system-ui,sans-serif;margin:0;padding:28px 32px}
  h1{font-size:17px;margin:0 0 4px}
@@ -223,8 +223,8 @@ if (process.argv.includes('--preview')) {
  .tab{font:15px Consolas,monospace;white-space:nowrap}
  .pl{color:#fff}
 </style>
-<h1>Snowball rank badges</h1>
-<p class=sub>Snowglass chips: the logo's snowball on dark glass for every Snowball player, the snowball and a plus on polished ice for Snowball+, and the rank's own colour and mark above that. Each is pixel art seven pixels tall, drawn one texel per font pixel.</p>
+<h1>Amethyst rank badges</h1>
+<p class=sub>Snowglass chips: the logo's supplied shard on dark glass for every Amethyst player, the supplied shard and a plus on polished ice for Amethyst+, and the rank's own colour and mark above that. Each is pixel art seven pixels tall, drawn one texel per font pixel.</p>
 <table><tr><th>GUI scale 1-4</th><th>Badge</th><th>As it reads in TAB</th></tr>${built.map(({ rank }) => row(rank)).join('')}</table>`);
   console.log('preview: client/tools/rank-badges-preview.html');
 }

@@ -16,7 +16,7 @@ import java.util.Deque;
 import java.util.List;
 
 /**
- * The cape studio (LUCID+): draw the outside of your cape a pixel at a time, then send it to
+ * The cape studio (Amethyst+): draw the outside of your cape a pixel at a time, then send it to
  * staff. It is what other players see on your back; the inside, the edges and the elytra are made
  * from it. Nothing shows on anybody until staff approve it in the launcher.
  *
@@ -47,7 +47,7 @@ public final class CapeStudioView extends PanelView {
 	private boolean playing;
 	private final int[] palette = CustomCapes.palette();
 	private final Deque<Snapshot> undo = new ArrayDeque<>();
-	private final ColorSetting brush = new ColorSetting("brush", "Brush colour", "The colour you paint with", 0xFF7FCBFF).presets(withAlpha(CustomCapes.palette()));
+	private final ColorSetting brush = new ColorSetting("brush", "Brush colour", "The colour you paint with", 0xFFB56CFF).presets(withAlpha(CustomCapes.palette()));
 	private Tool tool = Tool.PENCIL;
 	private int cell = 10;
 	private boolean painting;
@@ -109,8 +109,8 @@ public final class CapeStudioView extends PanelView {
 	@Override
 	protected void renderContent(Canvas c, int mouseX, int mouseY) {
 		if (!SnowballPlayers.can(Permission.PLUS_FEATURES)) {
-			UiText.draw(c, "The cape studio comes with LUCID+.", UiText.UI, panelX + 14, panelY + HEADER_H + 14, theme.text());
-			UiText.draw(c, "Ask your LUCID server admin about access.", UiText.DETAIL, panelX + 14, panelY + HEADER_H + 28, theme.mutedText());
+			UiText.draw(c, "The cape studio comes with Amethyst+.", UiText.UI, panelX + 14, panelY + HEADER_H + 14, theme.text());
+			UiText.draw(c, "Ask your Amethyst server admin about access.", UiText.DETAIL, panelX + 14, panelY + HEADER_H + 28, theme.mutedText());
 			return;
 		}
 		drawGrid(c, mouseX, mouseY);

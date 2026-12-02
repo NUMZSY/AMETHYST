@@ -50,7 +50,7 @@ import java.util.List;
  * Real Snowglass on the modern versions. Once a frame, just before the interface is drawn, the world
  * in the main colour target is shrunk into a small blur pyramid (dual-filter Kawase: a half, a
  * quarter and an eighth of the screen, and for Full a quarter blown back up from the eighth). Every
- * glass panel that frame is one quad of the snowball glass pipeline sampling that pyramid, so all of
+ * glass panel that frame is one quad of the crystal glass pipeline sampling that pyramid, so all of
  * them batch into one draw and nothing is ever blurred per panel. Frames with no glass on screen skip
  * all of it.
  *

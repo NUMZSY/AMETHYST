@@ -1,7 +1,7 @@
 package dev.snowballclient.client.ui;
 
 /**
- * A full-screen piece of LUCID interface (menu, settings, gallery) written once for every Minecraft
+ * A full-screen piece of Amethyst interface (menu, settings, gallery) written once for every Minecraft
  * version. Each version shows it inside its own screen class, which forwards drawing and input here.
  */
 public abstract class View {
@@ -86,7 +86,7 @@ public abstract class View {
 		return blursBackground() && host != null && host.inWorld() ? alpha * 0.6f : alpha;
 	}
 
-	/** Set once by the client: whether Snowball's screens blur what is behind them. */
+	/** Set once by the client: whether Amethyst's screens blur what is behind them. */
 	public static void setBackgroundBlur(java.util.function.BooleanSupplier blur) {
 		backgroundBlur = blur == null ? () -> false : blur;
 	}

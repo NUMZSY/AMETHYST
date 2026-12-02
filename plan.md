@@ -1,12 +1,12 @@
-# LUCID launcher fixes
+# Amethyst launcher fixes
 
 ## Implementation
 
-Fix the launchpad composition by making the main home column explicitly stretch to its grid track, adding overflow-safe width constraints, and reducing the side rail/aside pressure at desktop widths. Preserve the current LUCID visual language but give the selected instance a full-width play surface.
+Fix the launchpad composition by making the main home column explicitly stretch to its grid track, adding overflow-safe width constraints, and reducing the side rail/aside pressure at desktop widths. Preserve the current Amethyst visual language but give the selected instance a full-width play surface.
 
 Keep Modrinth `.mrpack` imports isolated: the existing core flow already creates a new instance before installing files and deletes it on failure. Clarify this in the UI copy and success toast so an import cannot be mistaken for installing into the selected instance.
 
-Add a provider-aware Browse search. Modrinth remains the default and retains one-click install. CurseForge search uses its official REST API only when `LUCID_CURSEFORGE_API_KEY` or `CURSEFORGE_API_KEY` is configured in the main process environment; results normalize into the existing browse model and open the CurseForge project page rather than downloading files without an approved API integration. Without a key, the client explains the configuration requirement and offers the public CurseForge search page.
+Add a provider-aware Browse search. Modrinth remains the default and retains one-click install. CurseForge search uses its official REST API only when `AMETHYST_CURSEFORGE_API_KEY` or `CURSEFORGE_API_KEY` is configured in the main process environment; results normalize into the existing browse model and open the CurseForge project page rather than downloading files without an approved API integration. Without a key, the client explains the configuration requirement and offers the public CurseForge search page.
 
 ## Project structure
 
@@ -32,5 +32,5 @@ Three candidate directions: restrained launchpad — 0.06; information-dense mod
 - **Typography System:** Monocraft for labels and instance identity, existing system fallback for dense metadata.
 - **Brand Essence:** a calm, safety-first Minecraft launcher for separate worlds and trusted mod sources; focused, transparent, protective.
 - **Brand Voice:** “Import as a new instance.” “Search both catalogs; install only where the source is supported.”
-- **Wordmark & Logo:** keep the existing pixel snowball mark and LUCID rail treatment.
+- **Wordmark & Logo:** keep the existing pixel amethyst mark and Amethyst rail treatment.
 - **Signature Brand Color:** `#7fcbff` ice blue.

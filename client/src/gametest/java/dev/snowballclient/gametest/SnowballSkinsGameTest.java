@@ -31,7 +31,7 @@ import static dev.snowballclient.gametest.ClientSteps.onClient;
 import static dev.snowballclient.gametest.ClientSteps.skipped;
 
 /**
- * Capes and skins in a real game: a Snowball cape is worn over a cape the player already has,
+ * Capes and skins in a real game: a Amethyst cape is worn over a cape the player already has,
  * a skin just equipped shows on you at once, and the Skins panel draws a library from disk.
  */
 public final class SnowballSkinsGameTest implements FabricClientGameTest {
@@ -62,8 +62,8 @@ public final class SnowballSkinsGameTest implements FabricClientGameTest {
 			UUID self = mc.getUser().getProfileId();
 			PlayerSkin skin = mc.getConnection().getPlayerInfo(self).getSkin();
 			check(skin.cape() != null && skin.cape().texturePath().getPath().endsWith("cape/aurora.png"),
-					"your Snowball cape is on your skin, got " + skin.cape());
-			check(skin.elytra() == null, "the wings take the Snowball cape, got elytra " + skin.elytra());
+					"your Amethyst cape is on your skin, got " + skin.cape());
+			check(skin.elytra() == null, "the wings take the Amethyst cape, got elytra " + skin.elytra());
 
 			// Someone who already wears another cape, as a Minecon cape or another mod's would be.
 			Identifier other = Identifier.fromNamespaceAndPath("gametest", "textures/other_cape.png");
@@ -71,9 +71,9 @@ public final class SnowballSkinsGameTest implements FabricClientGameTest {
 			PlayerSkin caped = new PlayerSkin(skin.body(), otherCape, otherCape, skin.model(), true);
 			PlayerSkin shown = SkinOverrides.apply(self, caped);
 			check(shown.cape() != null && shown.cape().texturePath().getPath().endsWith("cape/aurora.png"),
-					"the Snowball cape is worn over the other cape, got " + shown.cape());
+					"the Amethyst cape is worn over the other cape, got " + shown.cape());
 			check(shown.elytra() == null, "the other cape's elytra is not left under it");
-			check(SkinOverrides.apply(UUID.randomUUID(), caped) == caped, "someone without a Snowball cape keeps theirs");
+			check(SkinOverrides.apply(UUID.randomUUID(), caped) == caped, "someone without a Amethyst cape keeps theirs");
 			return null;
 		});
 		onClient(context, mc -> {
@@ -86,7 +86,7 @@ public final class SnowballSkinsGameTest implements FabricClientGameTest {
 			ModuleRegistry.COSMETICS.cape.set("none");
 			return null;
 		});
-		LOG.info("Capes: a Snowball cape is worn over another cape, and leaves others theirs");
+		LOG.info("Capes: a Amethyst cape is worn over another cape, and leaves others theirs");
 	}
 
 	private static void equippedSkin(ClientGameTestContext context) {

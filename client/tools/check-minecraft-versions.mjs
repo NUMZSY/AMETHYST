@@ -1,7 +1,7 @@
 /**
- * Checks whether Snowball is behind Minecraft.
+ * Checks whether Amethyst is behind Minecraft.
  *
- * Minecraft ships a release every few months and Snowball has to be told about each one by hand,
+ * Minecraft ships a release every few months and Amethyst has to be told about each one by hand,
  * so the only way this stays current is if something looks. This reads Mojang's own manifest,
  * compares it with the versions this repository builds for, and says what is missing and whether
  * Fabric is ready for it yet - because a release Fabric has not caught up with cannot be supported
@@ -63,7 +63,7 @@ const releases = manifest.versions.filter((v) => v.type === 'release');
 const latest = manifest.latest.release;
 
 console.log(`Minecraft's latest release is ${latest} (${releases[0].releaseTime.slice(0, 10)}).`);
-console.log(`Snowball builds for: ${have.all.join(', ')}.\n`);
+console.log(`Amethyst builds for: ${have.all.join(', ')}.\n`);
 
 const newest = have.modern.reduce((a, b) => (newer(b, a) ? b : a));
 const missing = releases
@@ -72,7 +72,7 @@ const missing = releases
   .reverse();
 
 if (!missing.length) {
-  console.log('Up to date: nothing has been released that Snowball does not build for.');
+  console.log('Up to date: nothing has been released that Amethyst does not build for.');
   process.exit(0);
 }
 
@@ -82,7 +82,7 @@ for (const id of missing) {
   const api = await fabricReady(id);
   if (api) {
     blocking++;
-    console.log(`  ${id.padEnd(10)} Fabric API ${api} is out - Snowball can support this.`);
+    console.log(`  ${id.padEnd(10)} Fabric API ${api} is out - Amethyst can support this.`);
   } else {
     console.log(`  ${id.padEnd(10)} no Fabric API yet - nothing to do until there is.`);
   }

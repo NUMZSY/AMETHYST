@@ -1,5 +1,5 @@
 /**
- * Draws the staff icons: a snowball flying right, with an ice trail and a few flakes behind it.
+ * Draws the staff icons: a supplied shard flying right, with an ice trail and a few flakes behind it.
  * Owner, Developer and Staff wear it instead of a written rank - the icon is the rank - and the
  * trail's tint tells the three apart.
  *

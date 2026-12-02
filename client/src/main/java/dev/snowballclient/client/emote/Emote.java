@@ -3,7 +3,7 @@ package dev.snowballclient.client.emote;
 import java.util.Locale;
 
 /**
- * Snowball's emotes. Each is a short function of time rather than a file of keyframes: small,
+ * Amethyst's emotes. Each is a short function of time rather than a file of keyframes: small,
  * exact, and the same on every version. The ids are what the backend passes between players.
  *
  * <p>Model terms: a negative xRot lifts an arm forward, a positive zRot lifts the right arm out to
@@ -173,9 +173,9 @@ public enum Emote {
 		}
 	},
 
-	// ---- LUCID+ emotes: everyone with LUCID sees them, only LUCID+ can do them.
+	// ---- Amethyst+ emotes: everyone with Amethyst sees them, only Amethyst+ can do them.
 
-	THROW("throw", "Snowball Throw", 1.8f, true) {
+	THROW("throw", "Amethyst Throw", 1.8f, true) {
 		@Override
 		void pose(float t, Pose p) {
 			// Wind up behind the head, then throw forward and follow through.
@@ -246,7 +246,7 @@ public enum Emote {
 		this.plus = plus;
 	}
 
-	/** Whether only LUCID+ players can do it. Everyone sees it done. */
+	/** Whether only Amethyst+ players can do it. Everyone sees it done. */
 	public boolean plus() {
 		return plus;
 	}

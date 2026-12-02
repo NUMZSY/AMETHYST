@@ -5,7 +5,7 @@ import java.util.List;
 import static dev.snowballclient.client.gui.icons.IconShape.*;
 
 /**
- * Snowball's line icons, drawn on a 24 by 24 grid with round 2-unit strokes and rendered at the
+ * Amethyst's line icons, drawn on a 24 by 24 grid with round 2-unit strokes and rendered at the
  * exact pixel size they appear on screen, so they stay clean at every GUI scale.
  */
 public enum LineIcon {

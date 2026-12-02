@@ -79,7 +79,7 @@ const css = (w, h) => `
 @font-face { font-family: M; src: url("${fontUrl}"); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: ${w}px; height: ${h}px; overflow: hidden; background: #05070a; color: #f2f6fa; font-family: M, monospace; }
-i { position: absolute; background: #dff3ff; }
+i { position: absolute; background: #eadcff; }
 .abs { position: absolute; }
 .center { left: 0; right: 0; text-align: center; }
 .logo { image-rendering: pixelated; }
@@ -87,14 +87,14 @@ i { position: absolute; background: #dff3ff; }
 
 function sidebar(tagline, footer) {
   return `
-<div class="abs" style="inset:0;background:radial-gradient(150px 170px at 50% 92px, rgba(127,203,255,.26), transparent 72%), linear-gradient(180deg,#0d1620 0%,#070a0e 55%,#05070a 100%)"></div>
+<div class="abs" style="inset:0;background:radial-gradient(150px 170px at 50% 92px, rgba(181,108,255,.26), transparent 72%), linear-gradient(180deg,#0d1620 0%,#070a0e 55%,#05070a 100%)"></div>
 ${snow(164, 314, 46, 7)}
-<div class="abs" style="left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#7fcbff,transparent)"></div>
+<div class="abs" style="left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#b56cff,transparent)"></div>
 <div class="abs" style="left:32px;top:42px;width:100px;height:100px;border-radius:50%;border:1px solid rgba(221,243,255,.10);box-shadow:0 0 0 10px rgba(221,243,255,.03),0 0 0 20px rgba(221,243,255,.02)"></div>
-<img class="abs logo" src="${logoUrl}" style="left:46px;top:56px;width:72px;height:72px;filter:drop-shadow(0 0 12px rgba(127,203,255,.6))">
-<div class="abs center" style="top:164px;font-size:16px;letter-spacing:2px">SNOWBALL</div>
-<div class="abs center" style="top:186px;font-size:10px;letter-spacing:6px;padding-left:6px;color:#7fcbff">CLIENT</div>
-<div class="abs" style="top:214px;left:40px;right:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(127,203,255,.45),transparent)"></div>
+<img class="abs logo" src="${logoUrl}" style="left:46px;top:56px;width:72px;height:72px;filter:drop-shadow(0 0 12px rgba(181,108,255,.6))">
+<div class="abs center" style="top:164px;font-size:16px;letter-spacing:2px">AMETHYST</div>
+<div class="abs center" style="top:186px;font-size:10px;letter-spacing:6px;padding-left:6px;color:#b56cff">CLIENT</div>
+<div class="abs" style="top:214px;left:40px;right:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(181,108,255,.45),transparent)"></div>
 <div class="abs center" style="top:226px;font-size:10px;line-height:16px;color:#9aa6b2">${tagline}</div>
 <div class="abs center" style="bottom:12px;font-size:10px;letter-spacing:1px;color:#4f5a66">${footer}</div>`;
 }
@@ -102,10 +102,10 @@ ${snow(164, 314, 46, 7)}
 const header = `
 <div class="abs" style="inset:0;background:linear-gradient(90deg,#05070a 0%,#0b121a 100%)"></div>
 ${snow(150, 57, 14, 3)}
-<img class="abs logo" src="${logoUrl}" style="left:12px;top:11px;width:34px;height:34px;filter:drop-shadow(0 0 7px rgba(127,203,255,.55))">
-<div class="abs" style="left:54px;top:15px;font-size:13px;letter-spacing:1px">SNOWBALL</div>
-<div class="abs" style="left:55px;top:33px;font-size:9px;letter-spacing:4px;color:#7fcbff">CLIENT</div>
-<div class="abs" style="left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(127,203,255,.6))"></div>`;
+<img class="abs logo" src="${logoUrl}" style="left:12px;top:11px;width:34px;height:34px;filter:drop-shadow(0 0 7px rgba(181,108,255,.55))">
+<div class="abs" style="left:54px;top:15px;font-size:13px;letter-spacing:1px">AMETHYST</div>
+<div class="abs" style="left:55px;top:33px;font-size:9px;letter-spacing:4px;color:#b56cff">CLIENT</div>
+<div class="abs" style="left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(181,108,255,.6))"></div>`;
 
 let win = null;
 

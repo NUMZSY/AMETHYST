@@ -2,10 +2,10 @@
 	"schemaVersion": 1,
 	"id": "snowballclient",
 	"version": "${version}",
-	"name": "LUCID",
+	"name": "Amethyst",
 	"description": "Client-side quality-of-life, HUD and performance layer with a radial control menu.",
 	"authors": [
-		"Snowball Client contributors"
+		"Amethyst Client contributors"
 	],
 	"license": "MIT",
 	"icon": "assets/snowballclient/icon.png",

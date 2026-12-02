@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
  * at most 64 KiB. The header is checked without decoding, so nothing else is ever read as a skin.
  */
 public final class SkinPng {
-	/** Mojang refuses anything bigger, and so does Snowball. */
+	/** Mojang refuses anything bigger, and so does Amethyst. */
 	public static final int MAX_BYTES = 64 * 1024;
 	/** The only host skins are copied from by username or kept as Mojang's own. */
 	public static final String TEXTURE_HOST = "textures.minecraft.net";

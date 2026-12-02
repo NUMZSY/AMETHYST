@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 
 /**
- * Shows Snowball's main menu wherever Minecraft would show its title screen. The swap happens in
+ * Shows Amethyst's main menu wherever Minecraft would show its title screen. The swap happens in
  * setScreen (see SetScreenMixin), so returning to the title from any other screen lands here too.
  */
 public final class SnowballTitle {

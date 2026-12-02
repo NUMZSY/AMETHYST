@@ -73,12 +73,12 @@ export class LaunchBlockedError extends Error {
 export interface LauncherOptions {
   root: string;
   cipher: SecretCipher;
-  /** Folders holding the LUCID jars shipped with the launcher (missing folders are ignored). */
+  /** Folders holding the Amethyst jars shipped with the launcher (missing folders are ignored). */
   clientBuildDirs: string[];
   launcherVersion: string;
   /** Discord application id from the build config; empty when the presence module is not set up. */
   discordAppId?: string;
-  /** Optional self-hosted LUCID backend, passed to the game for presence, ranks and capes. */
+  /** Optional self-hosted Amethyst backend, passed to the game for presence, ranks and capes. */
   lucidApiUrl?: string;
   consoleLogs?: boolean;
   /** Azure application (client) ID shipped with this build (app-config.json); Settings can override it. */
@@ -140,13 +140,13 @@ export class Launcher extends EventEmitter {
     // re-checksum thousands of assets every time.
     const verified = new VerifiedFiles(join(paths.cache, 'verified-files.json'));
     await verified.load();
-    const downloads = new DownloadManager({ concurrency: s.downloads.concurrency, retries: s.downloads.retries, userAgent: `LUCIDLauncher/${options.launcherVersion}`, verified });
+    const downloads = new DownloadManager({ concurrency: s.downloads.concurrency, retries: s.downloads.retries, userAgent: `AMETHYSTLauncher/${options.launcherVersion}`, verified });
     const versions = new VersionManager(paths, downloads);
     const java = new JavaManager(paths.runtimes, downloads, undefined, join(paths.cache, 'java-probes.json'));
     const instances = new InstanceManager(paths.instances);
     const mods = new ModManager();
     const modrinth = new ModrinthService(downloads, mods);
-    const curseforge = new CurseForgeService(process.env.LUCID_CURSEFORGE_API_KEY ?? process.env.CURSEFORGE_API_KEY);
+    const curseforge = new CurseForgeService(process.env.AMETHYST_CURSEFORGE_API_KEY ?? process.env.CURSEFORGE_API_KEY);
     const core = new SnowballCore(
       await ClientBuildRegistry.discover(options.clientBuildDirs),
       { ensure: (gameDir, minecraftVersion, signal) => modrinth.ensureFabricApi(gameDir, minecraftVersion, signal) },
@@ -229,7 +229,7 @@ export class Launcher extends EventEmitter {
   }
 
   /**
-   * Whether this launcher has a LUCID build for a Minecraft version and loader, the API set up with
+   * Whether this launcher has a Amethyst build for a Minecraft version and loader, the API set up with
    * it, and whether performance profiles apply (their optimisation mods exist for Fabric and Quilt on 1.14+).
    */
   snowballSupport(minecraftVersion: string, loader: LoaderId): { supported: boolean; version: string | null; fabricApi: string; performanceProfiles: boolean } {
@@ -264,7 +264,7 @@ export class Launcher extends EventEmitter {
   }
 
   /**
-   * Creates an instance ready to play: the loader version is chosen, Fabric API and LUCID are
+   * Creates an instance ready to play: the loader version is chosen, Fabric API and Amethyst are
    * installed and verified. Steps that need the internet and fail (e.g. offline) finish on the next Play.
    */
   async createInstance(options: CreateInstanceOptions): Promise<InstanceConfig> {
@@ -288,7 +288,7 @@ export class Launcher extends EventEmitter {
         await this.core.ensure(this.coreTarget(id, config), say);
         say('success', `${config.name} is ready to play`);
       } catch (err) {
-        say('warn', `LUCID setup will finish when you press Play (${(err as Error).message})`);
+        say('warn', `Amethyst setup will finish when you press Play (${(err as Error).message})`);
       }
     }
     return this.instances.load(id);
@@ -317,14 +317,14 @@ export class Launcher extends EventEmitter {
       const packDownloads = createModrinthPackDownloader({
         concurrency: downloadSettings.concurrency,
         retries: downloadSettings.retries,
-        userAgent: `LUCIDLauncher/${this.options.launcherVersion}`,
+        userAgent: `AMETHYSTLauncher/${this.options.launcherVersion}`,
       });
       const result = await installModrinthPackFiles(filePath, plan.indexSha256, this.instances.gameDir(config.id), packDownloads);
       if (this.core.registry.find(config.minecraftVersion, config.loader)) {
         try {
           await this.core.ensure(this.coreTarget(config.id, config), say);
         } catch (err) {
-          say('warn', `LUCID setup will finish when you press Play (${(err as Error).message})`);
+          say('warn', `Amethyst setup will finish when you press Play (${(err as Error).message})`);
         }
       }
       const notes = [
@@ -433,7 +433,7 @@ export class Launcher extends EventEmitter {
     return { config: await this.instances.load(instanceId), version, javaPath, clientJar: core.clientJar };
   }
 
-  /** Fabric API, the client's mod requests, a performance profile, then LUCID itself. */
+  /** Fabric API, the client's mod requests, a performance profile, then Amethyst itself. */
   private async prepareMods(instanceId: string, config: InstanceConfig, gameDir: string, signal: AbortSignal | undefined, stage: (name: string) => void) {
     const mc = config.minecraftVersion;
     if (config.loader !== 'vanilla') stage('Checking mods');
@@ -455,7 +455,7 @@ export class Launcher extends EventEmitter {
       }
     }
 
-    // LUCID is verified and repaired before every launch; on versions without a build, a
+    // Amethyst is verified and repaired before every launch; on versions without a build, a
     // stray copy is set aside so it cannot stop the game from starting.
     if (this.core.registry.find(mc, config.loader)) stage('Checking core files');
     return this.core.ensure(this.coreTarget(instanceId, config), this.activity.reporter(instanceId), signal);
@@ -464,7 +464,7 @@ export class Launcher extends EventEmitter {
   /** The Java this launch runs on: the instance's own choice, one already installed, or Mojang's. */
   private async javaFor(config: InstanceConfig, version: VersionJson, signal: AbortSignal | undefined, stage: (name: string) => void, downloadStage: (name: string, p?: DownloadProgress) => void): Promise<string> {
     const mc = config.minecraftVersion;
-    // LUCID builds can need a newer Java than the game itself: Minecraft 1.8.9 asks for Java 8,
+    // Amethyst builds can need a newer Java than the game itself: Minecraft 1.8.9 asks for Java 8,
     // and the client for that version is built for Java 21, which 1.8.9 runs on happily.
     const gameJava = version.javaVersion?.majorVersion ?? 8;
     const clientJava = this.core.registry.find(mc, config.loader)?.javaMajor ?? 0;
@@ -476,7 +476,7 @@ export class Launcher extends EventEmitter {
     if (config.java.executable) {
       const check = await this.java.validateFor(config.java.executable, required);
       if (!check.ok || !check.java) throw new Error(check.message ?? 'The selected Java is not usable.');
-      if (cpu && javaCpu(check.java.arch) !== cpu) throw new Error(`Minecraft ${mc} needs an Intel (x64) Java on Apple Silicon Macs; the selected Java is ${check.java.arch}. Clear the Java setting to let LUCID download one.`);
+      if (cpu && javaCpu(check.java.arch) !== cpu) throw new Error(`Minecraft ${mc} needs an Intel (x64) Java on Apple Silicon Macs; the selected Java is ${check.java.arch}. Clear the Java setting to let Amethyst download one.`);
       javaPath = check.java.path;
     } else {
       javaPath = (await this.java.pickFor(required, cpu))?.path ?? null;
@@ -510,13 +510,13 @@ export class Launcher extends EventEmitter {
     return detectInstances();
   }
 
-  /** A folder the player chose by hand: an instance of a launcher LUCID does not list, or a game folder. */
+  /** A folder the player chose by hand: an instance of a launcher Amethyst does not list, or a game folder. */
   async inspectImportFolder(dir: string): Promise<FoundInstance | null> {
     return inspectFolder(dir);
   }
 
   /**
-   * Copies an instance out of another launcher: a new LUCID instance with the same Minecraft
+   * Copies an instance out of another launcher: a new Amethyst instance with the same Minecraft
    * version and loader, and the files the player asked to bring across. Nothing is moved or deleted,
    * so the other launcher keeps working exactly as before.
    */
@@ -645,12 +645,16 @@ export class Launcher extends EventEmitter {
       // Stop can arrive before preparation has begun; it must not be missed.
       cancel.signal.throwIfAborted();
       const prep = await this.prepare(instanceId, cancel.signal);
-      this.progress(instanceId, 'Checking account');
-      const session = await this.auth.session(accountId);
-      cancel.signal.throwIfAborted();
-      say('info', `Signed in as ${session.name}`);
-      const nativesDir = join(this.instances.instanceDir(instanceId), 'natives');
-      await this.versions.prepareNatives(prep.version, nativesDir);
+		  this.progress(instanceId, 'Checking account and preparing libraries');
+		  const nativesDir = join(this.instances.instanceDir(instanceId), 'natives');
+		  // These operations are independent network/disk work. Running them together removes one
+		  // full wait from every launch while preserving cancellation and validation behavior.
+		  const [session] = await Promise.all([
+			  this.auth.session(accountId),
+			  this.versions.prepareNatives(prep.version, nativesDir),
+		  ]);
+		  cancel.signal.throwIfAborted();
+		  say('info', `Signed in as ${session.name}`);
 
       const plan = buildLaunchPlan({
         instance: prep.config,
@@ -659,16 +663,16 @@ export class Launcher extends EventEmitter {
         paths: this.paths,
         account: session,
         nativesDir,
-        launcherName: 'lucid-launcher',
+        launcherName: 'amethyst-launcher',
         launcherVersion: this.options.launcherVersion,
-        // LUCID is loaded straight from the launcher's folder, so it is never a file in the instance.
+        // Amethyst is loaded straight from the launcher's folder, so it is never a file in the instance.
         extraJvmArgs: [
           ...(prep.clientJar ? [`-Dfabric.addMods=${prep.clientJar}`] : []),
           // The client's Discord presence needs an application id; without one the module stays off.
           ...(this.discordAppId ? [`-Dlucid.discordAppId=${this.discordAppId}`] : []),
           // Only pass the backend-granted rank when a community server is configured.
           ...(this.options.lucidApiUrl ? [`-Dlucid.rank=${this.settings.get().accounts.rank}`] : []),
-          // No server is contacted unless the build maintainer supplies a self-hosted LUCID API URL.
+          // No server is contacted unless the build maintainer supplies a self-hosted Amethyst API URL.
           ...(this.options.lucidApiUrl ? [`-Dlucid.apiUrl=${this.options.lucidApiUrl}`] : []),
           // The skin library the Skins page keeps, so the game's Skins panel shows the same skins.
           `-Dlucid.skinsDir=${this.paths.skins}`,

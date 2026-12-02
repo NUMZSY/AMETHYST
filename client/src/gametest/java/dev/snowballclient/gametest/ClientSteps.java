@@ -12,7 +12,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import java.util.List;
 import java.util.function.Function;
 
-/** The steps every client test takes: open and close the Snowball menu, click, run on the game thread. */
+/** The steps every client test takes: open and close the Amethyst menu, click, run on the game thread. */
 final class ClientSteps {
 	static final int KEY_RIGHT_SHIFT = 344;
 	static final int KEY_E = 69;
@@ -24,7 +24,7 @@ final class ClientSteps {
 	private ClientSteps() {
 	}
 
-	/** Every client test has to end on Minecraft's own title screen, which Snowball normally replaces. */
+	/** Every client test has to end on Minecraft's own title screen, which Amethyst normally replaces. */
 	static void endOnTitle(ClientGameTestContext context) {
 		onClient(context, mc -> {
 			ModuleRegistry.INTERFACE.customMainMenu.set(false);

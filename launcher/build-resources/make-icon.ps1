@@ -1,15 +1,15 @@
 <#
 .SYNOPSIS
-  Draws the Snowball application icon.
+  Draws the Amethyst application icon.
 
 .DESCRIPTION
-  The old icon was the bare snowball on transparency. That is the right mark for inside the app,
+  The old icon was the bare supplied shard on transparency. That is the right mark for inside the app,
   but a poor Windows icon: pale art with no silhouette disappears against a light taskbar, has no
   edge to recognise at 16px, and looks like a loose image rather than an installed program.
 
-  This draws the snowball on a rounded tile with a deep blue face, which gives it a shape that
-  reads at any size and separates it from every other icon on the taskbar. The snowball keeps the
-  centre, so it is still obviously Snowball.
+  This draws the supplied shard on a rounded tile with a deep blue face, which gives it a shape that
+  reads at any size and separates it from every other icon on the taskbar. The supplied shard keeps the
+  centre, so it is still obviously Amethyst.
 
   Writes build-resources/icon.png (512, for electron-builder) and the multi-size
   build-resources/installer/icon.ico used by the installer and the .exe itself.
@@ -22,11 +22,11 @@ $ErrorActionPreference = 'Stop'
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repo = Resolve-Path (Join-Path $here '..\..')
-$ball = Join-Path $repo 'Snowball.png'
+$ball = Join-Path $repo 'Amethyst.png'
 if (-not (Test-Path $ball)) { throw "Source artwork not found: $ball" }
 
 $source = [System.Drawing.Bitmap]::FromFile($ball)
-# The snowball's own content box inside the 865px master, so the tile centres the art and not the
+# The supplied shard's own content box inside the 865px master, so the tile centres the art and not the
 # empty margin around it.
 $cropX = 86; $cropY = 86; $cropSide = 690
 
@@ -66,7 +66,7 @@ function New-Icon([int]$size) {
   $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(90, 190, 226, 255)), $penWidth
   $g.DrawPath($pen, $tile)
 
-  # The snowball, centred and sized so the tile frames it rather than crops it.
+  # The supplied shard, centred and sized so the tile frames it rather than crops it.
   $art = [math]::Round($side * 0.66)
   $ox  = [math]::Round(($size - $art) / 2)
   $oy  = [math]::Round(($size - $art) / 2)
@@ -89,7 +89,7 @@ Write-Output "wrote $png"
 # The .ico carries every size Explorer asks for, each drawn at its own size rather than scaled
 # down from one bitmap - small sizes need the tile's radius and rim redrawn to stay crisp.
 $sizes = 16, 24, 32, 48, 64, 128, 256
-$tmp = Join-Path $env:TEMP 'snowball-icon'
+$tmp = Join-Path $env:TEMP 'amethyst-icon'
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 foreach ($s in $sizes) {
   $b = New-Icon $s

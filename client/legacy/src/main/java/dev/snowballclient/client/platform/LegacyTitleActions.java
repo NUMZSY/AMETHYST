@@ -13,13 +13,13 @@ import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 
 import java.util.function.Function;
 
-/** The Snowball main menu's buttons on Minecraft 1.8.9. */
+/** The Amethyst main menu's buttons on Minecraft 1.8.9. */
 public final class LegacyTitleActions implements TitleActions {
 	private static MinecraftClient mc() {
 		return MinecraftClient.getInstance();
 	}
 
-	/** Opens a Minecraft screen that returns to the Snowball menu when it is closed. */
+	/** Opens a Minecraft screen that returns to the Amethyst menu when it is closed. */
 	private static void open(Function<Screen, Screen> factory) {
 		Screen current = mc().currentScreen;
 		Screen next = factory.apply(current);

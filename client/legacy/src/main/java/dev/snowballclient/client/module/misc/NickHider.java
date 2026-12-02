@@ -20,7 +20,7 @@ import java.util.List;
  * name over you, even in third person, so there is nothing there to swap.
  */
 public final class NickHider extends Module {
-	public final ChoiceSetting nickname = setting(new ChoiceSetting("nickname", "Show as", "The name shown instead of yours", "You", List.of("You", "Player", "Snowball")));
+	public final ChoiceSetting nickname = setting(new ChoiceSetting("nickname", "Show as", "The name shown instead of yours", "You", List.of("You", "Player", "Amethyst")));
 	public final BooleanSetting tabList = setting(new BooleanSetting("tab_list", "Player list", "Your line in the Tab list", true));
 	public final BooleanSetting scoreboard = setting(new BooleanSetting("scoreboard", "Scoreboard", "Your name on the sidebar", true));
 

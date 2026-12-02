@@ -5,15 +5,15 @@ plugins {
 }
 
 val minecraftVersion = property("minecraft_version").toString()
-// One version number for every Snowball Client build: read it from the main build's properties.
+// One version number for every Amethyst Client build: read it from the main build's properties.
 val modVersion = Regex("""mod\.version\s*=\s*"([^"]+)"""")
     .find(rootDir.resolve("../stonecutter.properties.toml").readText())!!.groupValues[1]
 // Minecraft 1.8.9 itself asks for Java 8, but it runs fine on modern Java and the shared client code
-// is written for it, so the launcher starts Snowball instances of this version with Java 21.
+// is written for it, so the launcher starts Amethyst instances of this version with Java 21.
 val javaVersion = 21
 
 version = "$modVersion+$minecraftVersion"
-base.archivesName = "snowball-client"
+base.archivesName = "amethyst-client"
 
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")

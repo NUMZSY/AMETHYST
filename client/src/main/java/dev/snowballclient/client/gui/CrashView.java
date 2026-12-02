@@ -15,7 +15,7 @@ import java.util.List;
  * the crash happened in, the title screen, or out of the game.
  *
  * <p>Drawn with nothing but rectangles and Minecraft's own font, never the menu's smooth text or
- * glass, so it still works when the error came from Snowball's own drawing.
+ * glass, so it still works when the error came from Amethyst's own drawing.
  */
 public final class CrashView extends View {
 	/** What the buttons do; each Minecraft version supplies its own. */
@@ -39,7 +39,7 @@ public final class CrashView extends View {
 	private static final int BACKDROP = 0xFF05070A;
 	private static final int PANEL = 0xFF0B1016;
 	private static final int BORDER = 0xFF1C2733;
-	private static final int ACCENT = 0xFF7FCBFF;
+	private static final int ACCENT = 0xFFB56CFF;
 	private static final int TEXT = 0xFFF2F5F8;
 	private static final int MUTED = 0xFF93A1AE;
 	private static final int ON_ACCENT = 0xFF05070A;
@@ -180,7 +180,7 @@ public final class CrashView extends View {
 		c.push();
 		c.translate(x + PAD, y + PAD);
 		c.scale(1.5f, 1.5f);
-		c.drawText("LUCID caught a crash", 0, 0, TEXT, false);
+		c.drawText("Amethyst caught a crash", 0, 0, TEXT, false);
 		c.pop();
 		c.fill(x + PAD, y + PAD + 17, x + PAD + 28, y + PAD + 18, ACCENT);
 

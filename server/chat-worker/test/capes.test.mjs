@@ -1,4 +1,4 @@
-// LUCID+ custom capes: sent from the game, approved by staff in the launcher, then worn.
+// Amethyst+ custom capes: sent from the game, approved by staff in the launcher, then worn.
 //   node --test test/*.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -20,7 +20,7 @@ function panel(r, uuid, rank) {
   return socket;
 }
 
-test('only LUCID+ can send a design, and only a real one', async () => {
+test('only Amethyst+ can send a design, and only a real one', async () => {
   const r = await room();
   r.ranks.set(PLUS, { rank: 'plus' });
   const free = await ticketFor(r, FREE, 'Free');

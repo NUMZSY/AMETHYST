@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/** Replaces the title screen with Snowball's main menu as it is opened. */
+/** Replaces the title screen with Amethyst's main menu as it is opened. */
 //? if >=26.1 {
 @Mixin(Gui.class)
 //?} else {

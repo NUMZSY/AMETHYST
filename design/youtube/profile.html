@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- YouTube profile picture, 800x800. YouTube shows it as a circle down to 98px (and 24px in
-     comments), so the snowball sits well inside the circle and nothing else competes with it.
+     comments), so the supplied shard sits well inside the circle and nothing else competes with it.
      Same blue as the app icon (launcher/build-resources/icon.png). Rendered by render.cjs. -->
 <html>
 <head>
@@ -11,7 +11,7 @@
     position: relative; width: 800px; height: 800px;
     background: linear-gradient(180deg, #2468c6 0%, #174a93 55%, #0b2a57 100%);
   }
-  /* A soft light behind the snowball so it reads at thumbnail size. */
+  /* A soft light behind the supplied shard so it reads at thumbnail size. */
   .glow {
     position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; transform: translate(-50%, -50%);
     background: radial-gradient(circle, rgba(170, 225, 255, 0.34) 0%, rgba(127, 203, 255, 0.12) 42%, rgba(127, 203, 255, 0) 70%);

@@ -1,4 +1,4 @@
-// Who gets a LUCID badge: only players whose game is running LUCID right now.
+// Who gets a Amethyst badge: only players whose game is running Amethyst right now.
 //   node --test test/
 // The room runs in plain Node. A stand-in "Mojang" key is added through MOJANG_KEYS, so the proof a
 // game sends is checked for real - both signatures - rather than mocked away.
@@ -8,7 +8,7 @@ import { OWNER, call, proof, room } from './helpers.mjs';
 
 const ranks = async (r, uuids) => (await (await call(r, '/ranks', { uuids })).json()).ranks;
 
-test('nobody has a badge until their game says it runs LUCID - not even the owner', async () => {
+test('nobody has a badge until their game says it runs Amethyst - not even the owner', async () => {
   const r = await room();
   r.people.set('11111111111111111111111111111111', { first: Date.now() });
   assert.deepEqual(await ranks(r, [OWNER, '11111111111111111111111111111111']), {});

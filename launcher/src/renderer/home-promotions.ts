@@ -37,7 +37,7 @@ window.lucidPromotions = [
   },
   {
     id: 'slot-3',
-    label: 'LUCID FEATURE',
+    label: 'Amethyst FEATURE',
     title: 'What’s new',
     description: 'Reserve this tile for product news, updates, or another promotion.',
     action: 'CONFIGURE',

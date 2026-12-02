@@ -1,9 +1,9 @@
-# What's new in LUCID
+# What's new in Amethyst
 
 Written for the people who play it. Each release says what changed, what got
 fixed, and nothing else. Technical notes live in the commit history.
 
-LUCID updates itself: when it starts it checks for a new version, installs
+Amethyst updates itself: when it starts it checks for a new version, installs
 it and restarts into it, waiting if a game is running. You only download an
 installer once.
 
@@ -20,7 +20,7 @@ installer once.
 ## 2.1.3
 
 ### What's new
-- **Community features are off for now.** Chat, player lookup, ranks, online counts, presence and community capes are hidden or disabled when no LUCID server is configured.
+- **Community features are off for now.** Chat, player lookup, ranks, online counts, presence and community capes are hidden or disabled when no Amethyst server is configured.
 - **Normal play stays available.** You can still launch Minecraft, manage mods, and use local skins and bundled capes.
 
 ---
@@ -28,17 +28,17 @@ installer once.
 ## 2.1.2
 
 ### What's new
-- **No Snowball service defaults.** Chat and community features are disabled until you point LUCID at a backend you host yourself; no upstream admin account or app registrations ship with the launcher.
+- **No Amethyst service defaults.** Chat and community features are disabled until you point Amethyst at a backend you host yourself; no upstream admin account or app registrations ship with the launcher.
 - **Bring your own Microsoft app ID.** Set your own approved client ID in Settings > Accounts to enable Microsoft sign-in.
-- **A self-hostable LUCID backend.** The Cloudflare Worker is named for LUCID and reads its owner UUID from a Worker secret.
-- **LUCID release links.** Manual update help now points to the LUCID GitHub Releases page.
+- **A self-hostable Amethyst backend.** The Cloudflare Worker is named for Amethyst and reads its owner UUID from a Worker secret.
+- **Amethyst release links.** Manual update help now points to the Amethyst GitHub Releases page.
 
 ---
 
 ## 2.1.1
 
 ### What's new
-- **A new LUCID launchpad.** A spacious, grid-lit play stage keeps the selected instance and Play action front and centre, with a responsive featured rail on the right.
+- **A new Amethyst launchpad.** A spacious, grid-lit play stage keeps the selected instance and Play action front and centre, with a responsive featured rail on the right.
 - **Promotion slots you control.** Configure the featured cards locally with optional bundled artwork and HTTPS links. No ad network or third-party ad scripts are included.
 
 ---
@@ -61,7 +61,7 @@ installer once.
 - **Crystal Glow patterns.** Crystals can shimmer, pulse or cycle through the
   rainbow, with a halo of turning rings and sparkles around them. Still never
   shown through walls.
-- **New rank badges.** Every rank has a new glass badge: the Snowball logo on
+- **New rank badges.** Every rank has a new glass badge: the Amethyst logo on
   dark glass, Plus on ice blue. Names no longer carry a [Tag].
 - **A new look for the website**, matching Snowglass.
 
@@ -75,7 +75,7 @@ installer once.
 ## 2.0.0
 
 ### What's new
-- **Snowglass: a new look for Snowball's menus and HUD.** Real glass you can
+- **Snowglass: a new look for Amethyst's menus and HUD.** Real glass you can
   see the world through, blurred and gently bent at the edges, that darkens
   itself just enough to keep text readable over snow, sky, caves or the Nether.
   - **The Right Shift menu** keeps its wheel and list. Each module is now its
@@ -117,26 +117,26 @@ installer once.
 ## 1.12.0
 
 ### What's new
-- **Snowball+ is in the store.** Snowball Client stays free; Snowball+ is an
-  optional monthly extra at snowball.krakensmp.xyz/store.html. It adds:
+- **Amethyst+ is in the store.** Amethyst Client stays free; Amethyst+ is an
+  optional monthly extra at amethyst.krakensmp.xyz/store.html. It adds:
   - **Animated capes.** The Cape Studio now draws up to four frames (1-4, +
     copies the frame you are on, - removes it, Play shows the loop). Other
-    Snowball players see them change a quarter of a second each. Staff still
+    Amethyst players see them change a quarter of a second each. Staff still
     approve each design first.
-  - **Three Snowball+ capes:** Glacier, Comet and Prism. Everyone sees them;
-    without Snowball+ they show dimmed with a + in Cosmetics.
+  - **Three Amethyst+ capes:** Glacier, Comet and Prism. Everyone sees them;
+    without Amethyst+ they show dimmed with a + in Cosmetics.
   - **Name colour.** Pick one of seven colours under Cosmetics. It colours your
-    name on your Snowball nametag and in the launcher's chat.
-  - **Four more emotes:** Snowball Throw, Flex, Victory and Float, on the third
+    name on your Amethyst nametag and in the launcher's chat.
+  - **Four more emotes:** Amethyst Throw, Flex, Victory and Float, on the third
     page of the emote wheel (B).
-  When Snowball+ ends, all of these come off; an approved cape design is kept
+  When Amethyst+ ends, all of these come off; an approved cape design is kept
   for if you come back.
 
 ### Fixed
 - **The player count on Home was wrong.** "Playing right now" counted open
   launcher chats, so it said 0 while people were in game, and "All time" only
   counted people who had opened the chat. Both now count everyone playing with
-  Snowball, each account once, and the numbers refresh every 20 seconds instead
+  Amethyst, each account once, and the numbers refresh every 20 seconds instead
   of every minute. All time starts counting from this release.
 - **Rank tags in the launcher's chat** only showed after reopening the chat;
   new messages now show them straight away.
@@ -147,11 +147,11 @@ installer once.
 
 ### What's new
 - **Anti-Crash.** When a mod (or the game) hits an error while you play,
-  Snowball saves and closes your world, writes the usual crash report, and shows
+  Amethyst saves and closes your world, writes the usual crash report, and shows
   a screen saying what went wrong, which mod it most likely came from and where
   the report is. Press Rejoin to go straight back into the same world or server
   and keep playing, no restart needed. Before, the whole game just closed.
-  It's on by default, under Client in the Snowball menu. It can't stop every
+  It's on by default, under Client in the Amethyst menu. It can't stop every
   crash: running out of memory, crashes of Java itself or of your graphics
   driver, and errors while the game is still starting still close the game.
   If errors keep coming (three in two minutes), it steps aside and the game
@@ -160,12 +160,12 @@ installer once.
   still closes the game.
 - **Nick Hider changes your real nametag.** It used to swap your name in chat
   only. Now it also swaps it above your head in third person (F5), in the Tab
-  player list and on the scoreboard sidebar, with your Snowball badge kept.
+  player list and on the scoreboard sidebar, with your Amethyst badge kept.
   Each place can be switched off in its settings. It only changes your own
   screen: everyone else still sees your real name, and nothing is sent to the
   server. Other players are left alone too: someone called "Steve_2" stays
   "Steve_2" when you are "Steve".
-- **Discord presence works.** Discord now shows that you're on Snowball:
+- **Discord presence works.** Discord now shows that you're on Amethyst:
   browsing in the launcher, starting a game, or playing (the Minecraft version
   and your instance's name). It never shows your account, file paths, IP
   addresses or server addresses. Don't want it? Turn off "Show on Discord" in
@@ -182,7 +182,7 @@ installer once.
   nametag, so there is nothing to swap there).
 
 ### Fixed
-- 3D Menus no longer tilts or moves the Snowball main menu. The "Main menu too"
+- 3D Menus no longer tilts or moves the Amethyst main menu. The "Main menu too"
   option is gone; the main menu always stays still.
 - Long cape names on the cosmetics page ("Northern lights") no longer run into
   each other; they wrap onto two lines. The cape studio note gets two lines too.
@@ -194,12 +194,12 @@ installer once.
 
 ### What's new
 - **Skin changer.** A new Skins page in the launcher and a Skins panel in game
-  (in the Snowball menu, or click your face on the main menu). Add skins by
+  (in the Amethyst menu, or click your face on the main menu). Add skins by
   player name, link or file, star your favourites, pick Classic or Slim arms,
   and equip one with a click: it changes your real Minecraft skin, so everyone
   sees it. Other players see it after you rejoin a server; you see it on
   yourself at once. Both share one list, so a skin added in one is in the other.
-- **3D Menus as windows.** Turn on 3D Menus and, in a world, Snowball's menus
+- **3D Menus as windows.** Turn on 3D Menus and, in a world, Amethyst's menus
   open as glass windows standing in front of you instead of covering the game.
   They stay where you put them while you look and walk around. Point with the
   crosshair and click, drag or scroll as usual; grab the bar under a window to
@@ -210,20 +210,20 @@ installer once.
   style to Lean in 3D Menus.
 - **A smoother, rounder main menu.** New layout with your account and quick
   buttons in the top corner, a clean column of big rounded buttons with smooth,
-  anti-aliased edges, and a smooth, rounded font. Snowball's other menus keep
+  anti-aliased edges, and a smooth, rounded font. Amethyst's other menus keep
   Minecraft's own font; to have the smooth font in them too, turn on Smooth
   text under Menu & Accessibility.
 
 ### Fixed
-- **Your Snowball cape always shows.** It used to hide whenever you also had a
+- **Your Amethyst cape always shows.** It used to hide whenever you also had a
   Minecraft cape (Minecon, Migrator...) or one from another mod such as an
-  OptiFine cape. Now the Snowball cape is worn over them, on your back and your
-  elytra. Other Snowball players see it; players without Snowball cannot see
-  Snowball capes. Turn off "See others' cosmetics" to see everyone's own capes
+  OptiFine cape. Now the Amethyst cape is worn over them, on your back and your
+  elytra. Other Amethyst players see it; players without Amethyst cannot see
+  Amethyst capes. Turn off "See others' cosmetics" to see everyone's own capes
   instead.
 - **Custom capes show straight after a restart**, not only once you have opened
   the cosmetics screen.
-- A player who stops using Snowball gets their own cape back at once.
+- A player who stops using Amethyst gets their own cape back at once.
 
 ## 1.9.0
 
@@ -231,7 +231,7 @@ installer once.
 - **Liquid glass.** Menus, panels and the HUD can be liquid glass (light runs
   along the edges), frosted glass, or the classic flat look, under Menu &
   Accessibility.
-- **3D Menus.** Snowball's menus lean towards the mouse, with layers that float
+- **3D Menus.** Amethyst's menus lean towards the mouse, with layers that float
   apart and glass edges you can see the thickness of. Tilt, depth, motion and
   shadows are all adjustable, and it can be turned off.
 - **Cleaner menus.** Every icon is now a clean line icon, sharp at any GUI
@@ -244,21 +244,21 @@ installer once.
   no longer drawn, which raises FPS in busy places. On by default, on every
   version including 1.8.9. Boost can also uncap your frame rate.
 - **Emotes.** Press B for the emote wheel: sixteen emotes, eight a page, each
-  shown as a little you striking the pose, in your own skin. Other Snowball
+  shown as a little you striking the pose, in your own skin. Other Amethyst
   players see your emotes.
-- **Cosmetics.** Eight capes to wear, which other Snowball players see.
-  Snowball+ players can paint their own cape pixel by pixel in the Cape Studio;
+- **Cosmetics.** Eight capes to wear, which other Amethyst players see.
+  Amethyst+ players can paint their own cape pixel by pixel in the Cape Studio;
   it shows once staff approve it.
 - **Crystal Glow.** End crystals in a colour of your choice, glowing in the
   dark.
-- **New rank badges.** Tester, Bug Hunter and Partner wear the flying snowball
+- **New rank badges.** Tester, Bug Hunter and Partner wear the flying amethyst
   like Staff, in their own colour; Bug Hunter's old logo is gone.
 
 Emotes, capes, Crystal Glow and badges above other players need Minecraft
 1.21.11 or newer; the rest works on 1.8.9 too.
 
 ### Fixed
-- **Other players' badges show up.** Badges arrive the moment a Snowball player
+- **Other players' badges show up.** Badges arrive the moment a Amethyst player
   comes into view or joins, and a rank change shows straight away. If others
   cannot see your badge, a notification says why.
 - **The admin panel tells the truth.** Every action shows the server's answer
@@ -271,16 +271,16 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 ## 1.8.2
 
 ### Fixed
-- **Snowball updates itself again.** Since 1.7.0 the launcher would only
-  install an update signed with Snowball's code-signing certificate, which
-  Snowball does not have yet, so every update was downloaded and then refused
+- **Amethyst updates itself again.** Since 1.7.0 the launcher would only
+  install an update signed with Amethyst's code-signing certificate, which
+  Amethyst does not have yet, so every update was downloaded and then refused
   with "not signed by the application owner". It now asks for a signature only
   once your copy is signed itself. Until then, an update is checked against
   the checksum published with the release, as before. **On 1.7.0, 1.8.0 or
   1.8.1, download 1.8.2 from the website and install it once**; your
-  instances, mods and worlds stay where they are, and from then on Snowball
+  instances, mods and worlds stay where they are, and from then on Amethyst
   updates itself.
-- When an update cannot be installed, Snowball says why and offers the
+- When an update cannot be installed, Amethyst says why and offers the
   download page, instead of "Something unexpected went wrong".
 
 ## 1.8.1
@@ -318,19 +318,19 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 - **Bring your setup from other launchers.** Import now finds Lunar Client
   (your Fabric mods for each version, options, keybinds and servers, with worlds
   and packs from its game folder), Feather Client, and the Modrinth App again:
-  newer Modrinth versions keep their profiles in a database, and Snowball could
+  newer Modrinth versions keep their profiles in a database, and Amethyst could
   not see any of them. Your .minecraft folder is offered for Badlion and
   LabyMod players, and you pick the version. For anything else, choose a folder.
   With a long list you can search it, and what to bring across is picked first.
-- **A Snowball badge now means someone is playing with Snowball Client.**
-  Badges used to follow anyone who had ever used Snowball, even while they
-  played on another client. Now your game tells Snowball's server every couple
-  of minutes that it is running Snowball Client, proved with the key Mojang
+- **A Amethyst badge now means someone is playing with Amethyst Client.**
+  Badges used to follow anyone who had ever used Amethyst, even while they
+  played on another client. Now your game tells Amethyst's server every couple
+  of minutes that it is running Amethyst Client, proved with the key Mojang
   issued to your account (your access token only ever goes to Mojang), and a
   badge only shows while that is true. It goes a few minutes after the game
-  closes. Hide yours under Menu & Accessibility, "Show others I use Snowball".
+  closes. Hide yours under Menu & Accessibility, "Show others I use Amethyst".
   Players still on 1.7.0 show no badge until their launcher updates them.
-- **Snowball's staff get a pixel-art snowball comet** instead of an [Owner],
+- **Amethyst's staff get a pixel-art amethyst comet** instead of an [Owner],
   [Admin] or [Staff] tag, drawn to fit Minecraft's own pixels in the player
   list and above heads at every GUI scale.
 - **Play tells you what it is doing.** The button shows Preparing, Launching
@@ -351,20 +351,20 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 - **A first Mac build (beta)** for Apple Silicon and Intel. It is not signed
   with an Apple certificate yet, so macOS asks before opening it the first
   time, and it tells you about new versions instead of updating itself. On
-  GitHub's Mac machines it starts Minecraft 1.21.11 with Snowball Client on
+  GitHub's Mac machines it starts Minecraft 1.21.11 with Amethyst Client on
   both chips and 26.2 on Apple Silicon; 1.8.9 is untested on a real Mac.
 - Discord Rich Presence was rebuilt in the launcher and in game: it
   reconnects when Discord restarts, sends one presence at a time within
   Discord's limits, and never shows IP addresses, home or dynamic-DNS server
   names, your account or your files. Showing a server's name is off unless you
-  turn it on, and then only public domains are shown. It needs Snowball's own
+  turn it on, and then only public domains are shown. It needs Amethyst's own
   Discord application, which this build does not have yet, so for now it says
   "not set up" instead of pretending to work.
 
 ### Fixed
 - The game cut to black for a frame when a resource pack or the language
   reloaded while playing. It now fades exactly like Minecraft does.
-- The Mojang logo and progress bar showed through Snowball's loading screen as
+- The Mojang logo and progress bar showed through Amethyst's loading screen as
   it faded, and the loading screen asked for text before Minecraft could draw
   any, which logged shader errors on every start.
 - Module names in the wheel could run into the next segment.
@@ -381,7 +381,7 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 ## 1.7.0
 
 ### What's new
-- **Pick your own menu colours in game.** Open the Snowball menu, then Client,
+- **Pick your own menu colours in game.** Open the Amethyst menu, then Client,
   then Menu & Accessibility: Menu colour and Panel colour open a colour picker
   with swatches, hue, saturation and brightness, and a box for a hex code. The
   menus change as you drag. The same picker now opens for every colour setting,
@@ -394,8 +394,8 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
   fingerprint is sent to Modrinth, never the file.
 - The mod check is friendlier to read: no more red and yellow warnings, plain
   words for what it found, and details that open when you ask for them.
-- Your Snowball badge shows above your head in game, not only in the player
-  list. Press F5 to see yours, and you will see other Snowball players' badges
+- Your Amethyst badge shows above your head in game, not only in the player
+  list. Press F5 to see yours, and you will see other Amethyst players' badges
   above theirs.
 - The admin panel is rebuilt. Proper tabs, each field sits next to its buttons,
   and on a wide screen the sections sit side by side instead of stretching
@@ -425,7 +425,7 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
   appeared.
 - Buttons at the top of the Mods and Browse pages ran off the side of a small
   window.
-- The message about which Minecraft versions Snowball Client supports named
+- The message about which Minecraft versions Amethyst Client supports named
   Fabric where it meant Minecraft.
 
 ---
@@ -433,7 +433,7 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 ## 1.6.3
 
 ### Fixed
-- Snowball could not check for updates at all. Every installed copy failed the
+- Amethyst could not check for updates at all. Every installed copy failed the
   moment it looked, with an error about `autoDownload`, which means automatic
   updating has never actually run for anyone - it only ever worked while the
   launcher was being developed. This is the last version you have to install by
@@ -444,17 +444,17 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 ## 1.6.2
 
 ### What's new
-- Snowball updates itself when it starts. There is nothing to click and no
-  installer to run: if a new version is out, it is installed and Snowball
+- Amethyst updates itself when it starts. There is nothing to click and no
+  installer to run: if a new version is out, it is installed and Amethyst
   restarts into it before you get going. It waits if a game is running.
-- A new application icon, so Snowball is easier to pick out on the taskbar.
+- A new application icon, so Amethyst is easier to pick out on the taskbar.
 
 ---
 
 ## 1.6.1
 
 ### Fixed
-- Minecraft crashed on startup with 1.6.0 on Minecraft 1.21.11: the Snowball
+- Minecraft crashed on startup with 1.6.0 on Minecraft 1.21.11: the Amethyst
   client mod failed to load, so the game stopped about twelve seconds in. The
   glass-menu code was looking for a method under its 26.2 name on a version that
   calls it something else.
@@ -478,14 +478,14 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
   quieter — no glow, no oversized cards, the same look on every page.
 - Home now tells you what you need at a glance: your instance and Play on the
   left, and on the right the version you are on, whether an update is waiting,
-  how many people are on Snowball, and the four things you usually click.
+  how many people are on Amethyst, and the four things you usually click.
 - Updates show their progress properly: downloading, checking, then ready, with
   a real percentage and the size.
-- When something goes wrong, Snowball says what happened in plain words and what
+- When something goes wrong, Amethyst says what happened in plain words and what
   to try, with **Copy details** and **Open logs** for when you need the rest.
 - Settings has log controls: open the folder, copy the recent log, and choose
   how long logs are kept.
-- Rank badges are redrawn. Every Snowball player now wears the snowball in the
+- Rank badges are redrawn. Every Amethyst player now wears the amethyst in the
   player list, with their rank's emblem set into it — a flask for Tester, a
   beetle for Bug Hunter, a star for Partner, a shield for Staff, brackets for
   Developer, a crown for Owner. The same badge appears in chat and in the
@@ -500,7 +500,7 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
   the output panel header, rank badges, and rows in the mod checker.
 - Rank badges looked blurry in the player list. They were drawn at a size that
   did not divide evenly into the size they were stored at.
-- An update that failed to apply used to leave no trace. Snowball now notices on
+- An update that failed to apply used to leave no trace. Amethyst now notices on
   the next start and offers to try again.
 - A download that arrives damaged or is not actually a newer version is refused
   instead of installed.
@@ -513,7 +513,7 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 - The launcher shows its own version, under the logo and in Settings.
 
 ### Fixed
-- Global chat would not connect. Snowball now proves which account you are
+- Global chat would not connect. Amethyst now proves which account you are
   without needing to reach Mojang's servers from the chat backend, which is what
   was failing.
 
@@ -522,13 +522,13 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 ## 1.5.0
 
 ### What's new
-- Eight ranks, from Snowball through to Owner, shown in chat and in the TAB list.
+- Eight ranks, from Amethyst through to Owner, shown in chat and in the TAB list.
 - A HUD editor: drag, resize, rotate and align every module, with snapping,
   undo and saved layouts.
 - Ten module categories in the in-game menu, with a radial menu that fits them.
 - Performance presets, from Potato to Competitive.
 - Glass menus: see the world through the in-game interface.
-- A player counter, so you can see how many people are on Snowball.
+- A player counter, so you can see how many people are on Amethyst.
 - Owner tools: ranks, people, bug reports and feature switches.
 
 ---
@@ -547,4 +547,4 @@ Emotes, capes, Crystal Glow and badges above other players need Minecraft
 
 Instance management, Fabric / Quilt / Forge / NeoForge support, automatic Java
 downloads, the Modrinth mod browser, Microsoft sign-in, and the first releases
-of the Snowball client itself.
+of the Amethyst client itself.

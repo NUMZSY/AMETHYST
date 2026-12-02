@@ -1,7 +1,7 @@
 package dev.snowballclient.client.platform;
 
 /**
- * Minecraft 1.8.9 uses LWJGL 2 key codes while newer versions (and Snowball's saved keybinds) use
+ * Minecraft 1.8.9 uses LWJGL 2 key codes while newer versions (and Amethyst's saved keybinds) use
  * GLFW ones, so the two are translated here and a keybind set on any version means the same key.
  */
 public final class LegacyKeys {

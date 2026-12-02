@@ -13,9 +13,9 @@ const modJar = (id: string) => makeZip({ 'fabric.mod.json': JSON.stringify({ id,
 
 async function setup(fabricApi?: (gameDir: string) => void) {
   const builds = tempDir();
-  writeFileSync(join(builds, 'snowball-client-1.1.0.jar'), clientJar());
-  writeFileSync(join(builds, 'snowball-client-1.0.0.jar'), clientJar('1.0.0'));
-  writeFileSync(join(builds, 'snowball-client-1.1.0-sources.jar'), makeZip({ 'fabric.mod.json': JSON.stringify({ id: 'snowballclient', version: '${version}', depends: { minecraft: '~26.2' } }) }));
+  writeFileSync(join(builds, 'amethyst-client-1.1.0.jar'), clientJar());
+  writeFileSync(join(builds, 'amethyst-client-1.0.0.jar'), clientJar('1.0.0'));
+  writeFileSync(join(builds, 'amethyst-client-1.1.0-sources.jar'), makeZip({ 'fabric.mod.json': JSON.stringify({ id: 'snowballclient', version: '${version}', depends: { minecraft: '~26.2' } }) }));
   const registry = await ClientBuildRegistry.discover([builds, join(builds, 'not-there')]);
   const installs: string[] = [];
   const store = tempDir();
@@ -36,7 +36,7 @@ async function setup(fabricApi?: (gameDir: string) => void) {
   return { registry, core, installs, messages, report, newInstance, ...newInstance() };
 }
 
-describe('LUCID builds', () => {
+describe('Amethyst builds', () => {
   it('discovers real builds only and matches them to Minecraft versions and loaders', async () => {
     const { registry } = await setup();
     expect(registry.builds.map((b) => b.version)).toEqual(['1.1.0', '1.0.0']);
@@ -47,10 +47,10 @@ describe('LUCID builds', () => {
   });
 });
 
-describe('LUCID on Legacy Fabric', () => {
+describe('Amethyst on Legacy Fabric', () => {
   it('sets up and protects Legacy Fabric API for a Minecraft 1.8.9 build', async () => {
     const builds = tempDir();
-    writeFileSync(join(builds, 'snowball-client-1.3.0+1.8.9.jar'), clientJar('1.3.0', '1.8.9', '>=21'));
+    writeFileSync(join(builds, 'amethyst-client-1.3.0+1.8.9.jar'), clientJar('1.3.0', '1.8.9', '>=21'));
     const registry = await ClientBuildRegistry.discover([builds]);
     expect(registry.find('1.8.9', 'fabric')?.version).toBe('1.3.0');
     expect(registry.find('1.8.9', 'fabric')?.javaMajor).toBe(21);
@@ -69,16 +69,16 @@ describe('LUCID on Legacy Fabric', () => {
     expect(messages).toContain('Installing Legacy Fabric API...');
     expect(report.problems).toEqual([]);
     expect(report.fabricApi).toBe('ok');
-    await expect(assertModChangeAllowed(mods, 'legacy-fabric-api-1.13.5.jar', 'remove')).rejects.toThrow("Legacy Fabric API is required by LUCID, so it can't be removed in this instance.");
+    await expect(assertModChangeAllowed(mods, 'legacy-fabric-api-1.13.5.jar', 'remove')).rejects.toThrow("Legacy Fabric API is required by Amethyst, so it can't be removed in this instance.");
     await expect(assertModChangeAllowed(mods, 'legacy-fabric-api-1.13.5.jar', 'replace')).resolves.toBeUndefined();
   });
 });
 
-describe('LUCID core', () => {
+describe('Amethyst core', () => {
   it('keeps the client in the launcher folder, not the mods folder, and only verifies once set up', async () => {
     const { core, registry, gameDir, mods, installs, messages, report, target, newInstance } = await setup();
     const first = await core.ensure(target, report);
-    expect(messages).toEqual(['Checking core files...', 'LUCID is missing', 'Repairing LUCID...', 'LUCID restored', 'Installing Fabric API...', 'Fabric API installed', 'Core files verified']);
+    expect(messages).toEqual(['Checking core files...', 'Amethyst is missing', 'Repairing Amethyst...', 'Amethyst restored', 'Installing Fabric API...', 'Fabric API installed', 'Core files verified']);
     expect(readdirSync(mods)).toEqual(['fabric-api-0.160.0.jar']);
     expect(first.clientJar).toBe(core.storePath(registry.builds[0]));
     expect(readFileSync(first.clientJar!)).toEqual(readFileSync(registry.builds[0].path));
@@ -86,12 +86,12 @@ describe('LUCID core', () => {
 
     messages.length = 0;
     expect(await core.ensure(target, report)).toMatchObject({ client: 'ok', fabricApi: 'ok', problems: [] });
-    expect(messages).toEqual(['Checking core files...', 'LUCID 1.1.0 detected', 'Core files verified']);
+    expect(messages).toEqual(['Checking core files...', 'Amethyst 1.1.0 detected', 'Core files verified']);
 
     // The launcher's copy is shared, so another instance only needs its Fabric API.
     messages.length = 0;
     await core.ensure(newInstance().target, report);
-    expect(messages).toEqual(['Checking core files...', 'LUCID 1.1.0 detected', 'Installing Fabric API...', 'Fabric API installed', 'Core files verified']);
+    expect(messages).toEqual(['Checking core files...', 'Amethyst 1.1.0 detected', 'Installing Fabric API...', 'Fabric API installed', 'Core files verified']);
     expect(installs).toHaveLength(2);
   });
 
@@ -101,22 +101,22 @@ describe('LUCID core', () => {
     const jar = (await core.ensure(target)).clientJar!;
 
     writeFileSync(jar, 'corrupted');
-    expect(await core.inspect(target)).toMatchObject({ client: 'damaged', clientJar: null, problems: ['LUCID is damaged'] });
+    expect(await core.inspect(target)).toMatchObject({ client: 'damaged', clientJar: null, problems: ['Amethyst is damaged'] });
     await core.ensure(target, report);
     expect(readFileSync(jar)).toEqual(readFileSync(registry.builds[0].path));
-    expect(messages).toEqual(['Checking core files...', 'LUCID is damaged', 'Repairing LUCID...', 'LUCID restored', 'Core files verified']);
+    expect(messages).toEqual(['Checking core files...', 'Amethyst is damaged', 'Repairing Amethyst...', 'Amethyst restored', 'Core files verified']);
   });
 
   it('moves old copies out of the mods folder so the client never loads twice', async () => {
     const { core, mods, messages, report, target } = await setup();
     writeFileSync(join(mods, 'fabric-api.jar'), modJar('fabric-api'));
-    writeFileSync(join(mods, 'snowball-client.jar'), clientJar());
+    writeFileSync(join(mods, 'amethyst-client.jar'), clientJar());
     writeFileSync(join(mods, 'my-copy.jar.disabled'), clientJar('1.0.0'));
-    expect((await core.inspect(target)).problems).toEqual(['LUCID is missing', '2 old copies of LUCID are in the mods folder']);
+    expect((await core.inspect(target)).problems).toEqual(['Amethyst is missing', '2 old copies of Amethyst are in the mods folder']);
 
     await core.ensure(target, report);
-    expect(readdirSync(mods).sort()).toEqual(['fabric-api.jar', 'my-copy.jar.duplicate', 'snowball-client.jar.duplicate']);
-    expect(messages[1]).toBe('Moved 2 old copies of LUCID out of the mods folder; it now loads from the launcher');
+    expect(readdirSync(mods).sort()).toEqual(['amethyst-client.jar.duplicate', 'fabric-api.jar', 'my-copy.jar.duplicate']);
+    expect(messages[1]).toBe('Moved 2 old copies of Amethyst out of the mods folder; it now loads from the launcher');
     expect((await core.inspect(target)).problems).toEqual([]);
   });
 
@@ -131,25 +131,25 @@ describe('LUCID core', () => {
       throw new Error('fetch failed');
     });
     await expect(offline.core.ensure(offline.target, offline.report)).rejects.toThrow(CoreRepairError);
-    expect(offline.messages.at(-1)).toBe('LUCID needs Fabric API, which could not be installed: fetch failed');
+    expect(offline.messages.at(-1)).toBe('Amethyst needs Fabric API, which could not be installed: fetch failed');
   });
 
-  it('sets aside a client copy and drops the LUCID marker when the version has no build', async () => {
+  it('sets aside a client copy and drops the Amethyst marker when the version has no build', async () => {
     const { core, gameDir, mods, messages, report, target } = await setup();
     writeFileSync(join(mods, 'fabric-api.jar'), modJar('fabric-api'));
     await core.ensure(target);
-    writeFileSync(join(mods, 'snowball-client.jar'), clientJar());
+    writeFileSync(join(mods, 'amethyst-client.jar'), clientJar());
 
     const result = await core.ensure({ ...target, minecraftVersion: '1.21.11' }, report);
     expect(result).toMatchObject({ supported: false, clientJar: null, problems: [] });
-    expect(readdirSync(mods).sort()).toEqual(['fabric-api.jar', 'snowball-client.jar.unsupported']);
+    expect(readdirSync(mods).sort()).toEqual(['amethyst-client.jar.unsupported', 'fabric-api.jar']);
     expect(existsSync(join(gameDir, '.snowball', 'core.json'))).toBe(false);
-    expect(messages).toEqual(["LUCID isn't available for Minecraft 1.21.11 yet, so the copy in the mods folder was set aside"]);
+    expect(messages).toEqual(["Amethyst isn't available for Minecraft 1.21.11 yet, so the copy in the mods folder was set aside"]);
   });
 });
 
-describe('protected LUCID components', () => {
-  it('keeps the Fabric API of a LUCID instance from being removed or turned off, but allows updates', async () => {
+describe('protected Amethyst components', () => {
+  it('keeps the Fabric API of a Amethyst instance from being removed or turned off, but allows updates', async () => {
     const { core, gameDir, mods, target } = await setup();
     writeFileSync(join(mods, 'fabric-api-0.160.0.jar'), modJar('fabric-api'));
     writeFileSync(join(mods, 'sodium.jar'), modJar('sodium'));
@@ -159,7 +159,7 @@ describe('protected LUCID components', () => {
     await core.ensure(target);
     const list = await manager.list(gameDir);
     expect(Object.fromEntries(list.map((m) => [m.fileName, m.protection ?? null]))).toEqual({ 'fabric-api-0.160.0.jar': 'required', 'sodium.jar': null });
-    await expect(manager.remove(gameDir, 'fabric-api-0.160.0.jar')).rejects.toThrow(/required by LUCID/);
+    await expect(manager.remove(gameDir, 'fabric-api-0.160.0.jar')).rejects.toThrow(/required by Amethyst/);
     await expect(manager.setEnabled(gameDir, 'fabric-api-0.160.0.jar', false)).rejects.toBeInstanceOf(ProtectedModError);
     await expect(assertModChangeAllowed(mods, 'fabric-api-0.160.0.jar', 'replace')).resolves.toBeUndefined();
 
@@ -172,7 +172,7 @@ describe('protected LUCID components', () => {
     await expect(manager.install(gameDir, join(source, 'snowball-copy.jar'))).rejects.toThrow(/built into the launcher/);
   });
 
-  it('keeps Fabric API removable in instances without LUCID', async () => {
+  it('keeps Fabric API removable in instances without Amethyst', async () => {
     const game = tempDir();
     mkdirSync(join(game, 'mods'), { recursive: true });
     writeFileSync(join(game, 'mods', 'fabric-api.jar'), modJar('fabric-api'));
@@ -181,7 +181,7 @@ describe('protected LUCID components', () => {
     expect(readdirSync(join(game, 'mods'))).toEqual([]);
   });
 
-  it('never lets a performance profile change delete the Fabric API LUCID needs', async () => {
+  it('never lets a performance profile change delete the Fabric API Amethyst needs', async () => {
     const { core, mods, target } = await setup();
     writeFileSync(join(mods, 'fabric-api.jar'), modJar('fabric-api'));
     writeFileSync(join(mods, 'sodium.jar'), modJar('sodium'));

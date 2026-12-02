@@ -1,4 +1,4 @@
-// Builds LUCID for every supported Minecraft version so the launcher can bundle the jars
+// Builds Amethyst for every supported Minecraft version so the launcher can bundle the jars
 // (see package.json "build.extraResources"). The launcher picks the right build per instance.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, rmSync } from 'node:fs';
@@ -15,6 +15,7 @@ if (!existsSync(gradlew)) {
 // Start from an empty output folder so jars from earlier versions are never bundled into the installer.
 const outDir = join(clientDir, 'build', 'libs', 'launcher');
 rmSync(outDir, { recursive: true, force: true });
+const repositoryInit = join(clientDir, 'gradle', 'amethyst-repositories.init.gradle');
 // .bat files need cmd.exe on Windows. Call it directly with a relative ".\gradlew.bat" and cwd set:
 // a full path with spaces would be split by cmd, and npm's shell does not search the current folder.
 const gradle = (args) =>
@@ -23,11 +24,11 @@ const gradle = (args) =>
     : spawnSync('./gradlew', args, { cwd: clientDir, stdio: 'inherit' });
 
 // The modern versions come from the Stonecutter build; Minecraft 1.8.9 is its own build next to it.
-let result = gradle(['build', 'buildAndCollect']);
-if (result.status === 0) result = gradle(['-p', 'legacy', 'build', 'buildAndCollect']);
+let result = gradle(['--init-script', repositoryInit, 'build', 'buildAndCollect']);
+if (result.status === 0) result = gradle(['--init-script', repositoryInit, '-p', 'legacy', 'build', 'buildAndCollect']);
 const jars = existsSync(outDir) ? readdirSync(outDir).filter((f) => f.endsWith('.jar')) : [];
 if (result.status !== 0 || jars.length === 0) {
-  console.error('Client build failed; the launcher cannot be packaged without the LUCID jars.');
+  console.error('Client build failed; the launcher cannot be packaged without the Amethyst jars.');
   process.exit(result.status || 1);
 }
 
@@ -43,17 +44,17 @@ if (check.status !== 0) {
 // step above passed, because none of them ran the game: the jars existed and were well-formed, and
 // the mod was dead on startup. The gametest loads the client, opens the menus and the HUD editor
 // and takes screenshots, and it catches that in about a minute per version.
-// SNOWBALL_SKIP_GAMETEST=1 skips it while iterating locally; a release should never skip it.
+// The existing local skip flag bypasses gameplay startup; a release should never skip it.
 if (process.env.SNOWBALL_SKIP_GAMETEST === '1') {
-  console.warn('SNOWBALL_SKIP_GAMETEST=1: the client was NOT started. Do not publish this build.');
+  console.warn('Local gameplay-test skip flag detected: the client was NOT started. Do not publish this build.');
 } else {
   for (const version of ['1.21.11', '26.2']) {
     console.log(`Starting Minecraft ${version} to check the client actually loads...`);
-    const test = gradle([`:${version}:runClientGameTest`]);
+    const test = gradle(['--init-script', repositoryInit, `:${version}:runClientGameTest`]);
     if (test.status !== 0) {
-      console.error(`Refusing to package: the Snowball client failed its gametest on Minecraft ${version}.`);
+      console.error(`Refusing to package: the Amethyst client failed its gametest on Minecraft ${version}.`);
       process.exit(test.status || 1);
     }
   }
 }
-console.log(`LUCID builds ready in ${outDir}:\n${jars.map((j) => `  ${j}`).join('\n')}`);
+console.log(`Amethyst builds ready in ${outDir}:\n${jars.map((j) => `  ${j}`).join('\n')}`);

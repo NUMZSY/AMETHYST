@@ -15,7 +15,7 @@ public final class FabricMods implements CrashCulprit.Mods {
 		if (className.startsWith("java.") || className.startsWith("javax.") || className.startsWith("jdk.") || className.startsWith("sun.")) return "java";
 		// Code mods mix into Minecraft runs under Minecraft's class names and is found by its method name instead.
 		if (className.startsWith("net.minecraft.") || className.startsWith("com.mojang.")) return "minecraft";
-		// Snowball's own classes are known without looking; in a development run they are not inside a mod's files.
+		// Amethyst's own classes are known without looking; in a development run they are not inside a mod's files.
 		if (className.startsWith("dev.snowballclient.client.")) return "snowballclient";
 		if (owners.containsKey(className)) return owners.get(className);
 		String file = className.replace('.', '/') + ".class";

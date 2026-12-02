@@ -1,10 +1,10 @@
-# Microsoft Store listing: Snowball Client
+# Microsoft Store listing: Amethyst Client
 
 Paste these into Partner Center (Store listings > English). Keep the disclaimer.
 
 ## Product name
 
-Snowball Client
+Amethyst Client
 
 ## Short description (max 1000 characters shown in search)
 
@@ -12,7 +12,7 @@ A fast, clean launcher and client for Minecraft: Java Edition. Separate instance
 
 ## Description
 
-Snowball Client is a free launcher and client for Minecraft: Java Edition.
+Amethyst Client is a free launcher and client for Minecraft: Java Edition.
 
 LAUNCHER
 - Separate instances, each with its own version, mods, worlds and settings
@@ -33,7 +33,7 @@ IN GAME (press Right Shift)
 - Camera: zoom, freelook, snaplook and a smooth third-person camera
 - Type to search every module; every setting explains itself
 
-Snowball Client only adds visual, interface and quality-of-life features. It has no hacks such as X-ray, ESP, reach, aim assist or auto clickers. Some servers do not allow client mods, so follow each server's rules.
+Amethyst Client only adds visual, interface and quality-of-life features. It has no hacks such as X-ray, ESP, reach, aim assist or auto clickers. Some servers do not allow client mods, so follow each server's rules.
 
 You need a Microsoft account that owns Minecraft: Java Edition.
 
@@ -41,7 +41,7 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 
 ## What's new in this version
 
-- Snowball Client now works on Minecraft 1.8.9 as well as 1.21.11 and 26.2
+- Amethyst Client now works on Minecraft 1.8.9 as well as 1.21.11 and 26.2
 - Its own main menu in place of the title screen, with every vanilla button still there
 - Launching is much faster: game files are checked once and trusted afterwards instead of being re-checked every time
 - Verify files button that re-checks an instance and repairs anything missing or damaged
@@ -87,4 +87,4 @@ minecraft launcher, fabric, pvp client, fps boost, mods, java edition, snowball
 
 ## Notes for certification (Partner Center > Submission options)
 
-Snowball Client is a launcher for Minecraft: Java Edition. On first launch it downloads the Minecraft game files from Mojang's official servers, a Java runtime from Mojang, and optional open-source mod loaders (Fabric, Quilt, Forge, NeoForge) and mods from their official sources, all verified by checksum. These downloads are the game the user already owns, not updates to the Snowball Client app itself. To test, sign in with a Microsoft account that owns Minecraft: Java Edition, create an instance and press Play.
+Amethyst Client is a launcher for Minecraft: Java Edition. On first launch it downloads the Minecraft game files from Mojang's official servers, a Java runtime from Mojang, and optional open-source mod loaders (Fabric, Quilt, Forge, NeoForge) and mods from their official sources, all verified by checksum. These downloads are the game the user already owns, not updates to the Amethyst Client app itself. To test, sign in with a Microsoft account that owns Minecraft: Java Edition, create an instance and press Play.

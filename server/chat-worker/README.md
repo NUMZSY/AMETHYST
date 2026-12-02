@@ -1,6 +1,6 @@
-# LUCID community backend
+# Amethyst community backend
 
-This optional Cloudflare Worker provides launcher chat, announcements, bug reports, ranks, in-game presence and cape review. The repository ships no hosted endpoint or admin account; a build without `lucidApiUrl` makes no requests to a LUCID backend. You can deploy this Worker to your own Cloudflare account and use that deployment instead.
+This optional Cloudflare Worker provides launcher chat, announcements, bug reports, ranks, in-game presence and cape review. The repository ships no hosted endpoint or admin account; a build without `lucidApiUrl` makes no requests to a Amethyst backend. You can deploy this Worker to your own Cloudflare account and use that deployment instead.
 
 ## What it does
 
@@ -34,7 +34,7 @@ The endpoint uses Cloudflare Durable Objects and may incur charges under Cloudfl
 
 ## Optional Stripe integration
 
-The Worker contains an optional webhook handler for LUCID+ subscriptions. It is not connected to any Snowball account, product, checkout page or webhook by default. Do not enable it until you have configured your own Stripe product, checkout flow, webhook URL and `STRIPE_WEBHOOK_SECRET` in your own Cloudflare account.
+The Worker contains an optional webhook handler for Amethyst+ subscriptions. It is not connected to any Amethyst account, product, checkout page or webhook by default. Do not enable it until you have configured your own Stripe product, checkout flow, webhook URL and `STRIPE_WEBHOOK_SECRET` in your own Cloudflare account.
 
 ## Tests
 

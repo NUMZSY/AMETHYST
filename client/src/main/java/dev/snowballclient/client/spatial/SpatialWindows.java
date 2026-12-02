@@ -15,7 +15,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Snowball's menus as windows standing in the world, as on a headset: each opens in front of the
+ * Amethyst's menus as windows standing in the world, as on a headset: each opens in front of the
  * player and stays where it is while they look and walk around. The crosshair is the pointer:
  * clicks, scrolling and dragging go to whatever window it is over, the bar under a window carries
  * it somewhere else, and the red dot beside the bar closes it. Several can be open at once; a view

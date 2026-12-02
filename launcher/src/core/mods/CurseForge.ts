@@ -90,7 +90,7 @@ export class CurseForgeService {
   async search(options: SearchOptions): Promise<{ hits: SearchHit[]; total: number; offset: number }> {
     if (!this.configured) throw new Error('CurseForge search is not configured. Set CURSEFORGE_API_KEY for this launcher build.');
     const response = await fetch(curseForgeSearchUrl(options), {
-      headers: { Accept: 'application/json', 'x-api-key': this.apiKey!.trim(), 'User-Agent': 'LUCID Launcher' },
+      headers: { Accept: 'application/json', 'x-api-key': this.apiKey!.trim(), 'User-Agent': 'Amethyst Launcher' },
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) throw new Error(`CurseForge search failed (${response.status}). Try again in a moment.`);

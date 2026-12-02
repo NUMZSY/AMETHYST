@@ -10,14 +10,14 @@ import dev.snowballclient.client.ui.Depth;
 import static dev.snowballclient.client.gui.ToggleWidget.scaleAlpha;
 
 /**
- * Draws Snowball's surfaces in the look chosen under Menu & Accessibility:
+ * Draws Amethyst's surfaces in the look chosen under Menu & Accessibility:
  *
  * <ul>
  *   <li><b>Liquid glass</b>: a see-through body that is lighter at the top, edges that catch the
  *       light (brightest on the side facing it), a soft sheen across the surface and a faint glow
  *       of the menu colour along the bottom edge.</li>
  *   <li><b>Frosted glass</b>: the same body and a quieter top edge, without the sheen.</li>
- *   <li><b>Classic</b>: the flat panels LUCID always had.</li>
+ *   <li><b>Classic</b>: the flat panels Amethyst always had.</li>
  * </ul>
  *
  * With 3D Menus on, panels also show their thickness on the side turned away from you, their

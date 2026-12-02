@@ -11,11 +11,11 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 
 /**
- * 3D Menus, in one of two styles. Windows: in a world, Snowball's menus open as panes of glass
+ * 3D Menus, in one of two styles. Windows: in a world, Amethyst's menus open as panes of glass
  * standing in front of you, as on a headset; they stay put while you look and walk around, the
  * crosshair points and clicks, the bar under a window carries it and the red dot closes it.
  * Lean: screens lean towards the mouse, their layers float apart and their panels show thick glass
- * edges. Either way only Snowball's own menus change; the HUD editor stays flat so things can be
+ * edges. Either way only Amethyst's own menus change; the HUD editor stays flat so things can be
  * placed exactly, the main menu stays still, and Minecraft's screens are left alone.
  */
 public final class Menu3D extends Module implements Depth.Settings {

@@ -6,7 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Who is playing on LUCID, and which rank each of them holds. You are always on the list;
+ * Who is playing on Amethyst, and which rank each of them holds. You are always on the list;
  * other players are added by whatever tells the client about them, so the player list only claims
  * what it actually knows. Ranks are never decided here - the backend sends them.
  */
@@ -32,7 +32,7 @@ public final class SnowballPlayers {
 		return selfRank;
 	}
 
-	/** The rank of a player, or null when they are not known to be on LUCID at all. */
+	/** The rank of a player, or null when they are not known to be on Amethyst at all. */
 	public static Rank rank(UUID id) {
 		if (id == null) return null;
 		if (id.equals(self)) return selfRank;
@@ -60,12 +60,12 @@ public final class SnowballPlayers {
 		USERS.remove(id);
 	}
 
-	/** Called when leaving a server: who was on LUCID there says nothing about the next one. */
+	/** Called when leaving a server: who was on Amethyst there says nothing about the next one. */
 	public static void forgetOthers() {
 		USERS.clear();
 	}
 
-	/** How many players in this world are known to be on Snowball, counting you. */
+	/** How many players in this world are known to be on Amethyst, counting you. */
 	public static int count() {
 		return USERS.size() + (self != null && !USERS.containsKey(self) ? 1 : 0);
 	}

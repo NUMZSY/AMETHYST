@@ -41,7 +41,7 @@ import java.util.function.Supplier;
 import static dev.snowballclient.gametest.ClientSteps.*;
 
 /**
- * Photographs the Snowball menu in glass in the running game, over bright, dark and busy worlds built
+ * Photographs the Amethyst menu in glass in the running game, over bright, dark and busy worlds built
  * with commands in the test world (snow and desert at noon, a village, a night sky, a cave, the
  * Nether), with HUD elements on so their glass shows too. Over the village it is also photographed in
  * another colour palette, leaning with 3D Menus, and with Menu &amp; Accessibility open. The pictures
@@ -129,7 +129,7 @@ public final class SnowglassGameTest implements FabricClientGameTest {
 			}
 			setGuiScale(context, before);
 		}
-		// Snowball's main menu, which replaces Minecraft's title screen.
+		// Amethyst's main menu, which replaces Minecraft's title screen.
 		setGuiScale(context, 2);
 		context.setScreen(TitleScreen::new);
 		context.waitTicks(60);
@@ -263,7 +263,7 @@ public final class SnowglassGameTest implements FabricClientGameTest {
 		setHudHidden(context, false);
 	}
 
-	/** What F1 does: hides the HUD, Snowball's elements with it. */
+	/** What F1 does: hides the HUD, Amethyst's elements with it. */
 	private static void setHudHidden(ClientGameTestContext context, boolean hidden) {
 		onClient(context, mc -> {
 			//? if >=26.1 {
@@ -276,7 +276,7 @@ public final class SnowglassGameTest implements FabricClientGameTest {
 		context.waitTicks(3);
 	}
 
-	/** A notification, then every other Snowball page, each opened over the village. */
+	/** A notification, then every other Amethyst page, each opened over the village. */
 	private static void surfaces(ClientGameTestContext context) {
 		onClient(context, mc -> {
 			NotificationCenter.post("Snowglass", "A notification over the HUD");

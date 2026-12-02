@@ -27,8 +27,8 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * The game's side of "who is playing with Snowball Client right now", against a stand-in for the
- * Snowball server and for Mojang's key service: the proof it sends has to verify, the access token
+ * The game's side of "who is playing with Amethyst Client right now", against a stand-in for the
+ * Amethyst server and for Mojang's key service: the proof it sends has to verify, the access token
  * may only ever go to Mojang, and switching the badge off has to take it down.
  */
 class SnowballPresenceTest {
@@ -117,7 +117,7 @@ class SnowballPresenceTest {
 		exchange.close();
 	}
 
-	/** The same check the Snowball server makes of the game's own signature. */
+	/** The same check the Amethyst server makes of the game's own signature. */
 	private boolean verifies(String body) {
 		try {
 			String pem = SnowballPresence.unescape(field(body, "publicKey"));
@@ -148,7 +148,7 @@ class SnowballPresenceTest {
 		assertEquals(nonce, field(proof, "nonce"));
 		assertEquals(String.valueOf(Instant.parse(EXPIRES).toEpochMilli()), field(proof, "expiresAt"));
 		assertEquals("c2lnbmVkLWJ5LW1vamFuZw==", field(proof, "keySignature"));
-		assertFalse(proof.contains(TOKEN), "the access token never goes to Snowball");
+		assertFalse(proof.contains(TOKEN), "the access token never goes to Amethyst");
 		assertEquals(List.of("/player/certificates"), tokensSeenBy, "only Mojang is shown the token");
 
 		SnowballPresence.beat(account, true);

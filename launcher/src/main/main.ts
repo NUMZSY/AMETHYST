@@ -35,7 +35,7 @@ function clientBuildDirs(): string[] {
   return app.isPackaged ? [join(process.resourcesPath, 'client')] : [join(app.getAppPath(), '..', 'client', 'build', 'libs', 'launcher')];
 }
 
-/** Optional, user-owned app registrations and self-hosted LUCID API endpoint; no upstream defaults. */
+/** Optional, user-owned app registrations and self-hosted Amethyst API endpoint; no upstream defaults. */
 function appConfig(): { microsoftClientId?: unknown; lucidApiUrl?: unknown; discordAppId?: unknown } {
   try {
     return JSON.parse(readFileSync(join(app.getAppPath(), 'app-config.json'), 'utf8')) as Record<string, unknown>;
@@ -76,9 +76,9 @@ async function createWindow(): Promise<void> {
     // is checked for overflow down to this size.
     minWidth: 800,
     minHeight: 460,
-    title: 'LUCID',
+    title: 'Amethyst',
     backgroundColor: '#05070a',
-    // The tile icon, so the window matches the .exe. The bare snowball stays the mark used
+    // The tile icon, so the window matches the .exe. The supplied shard stays the mark used
     // inside the interface.
     icon: join(__dirname, '..', 'renderer', 'assets', 'app-icon.png'),
     autoHideMenuBar: true,
@@ -262,16 +262,16 @@ if (!app.requestSingleInstanceLock()) {
     const code = (err as NodeJS.ErrnoException).code;
     const cause =
       code === 'EACCES' || code === 'EPERM'
-        ? 'Windows refused access to the LUCID folder. Antivirus software or folder permissions are the usual reason.'
+        ? 'Windows refused access to the Amethyst folder. Antivirus software or folder permissions are the usual reason.'
         : code === 'ENOSPC'
-          ? 'There is no free space left on the drive LUCID stores its files on.'
-          : 'A file LUCID needs could not be read or created.';
+          ? 'There is no free space left on the drive Amethyst stores its files on.'
+          : 'A file Amethyst needs could not be read or created.';
     dialog.showErrorBox(
-      'LUCID could not start',
+      'Amethyst could not start',
       `${cause}\n\nWhat you can try:\n` +
-        `  1. Restart Snowball.\n` +
+        `  1. Restart Amethyst.\n` +
         `  2. Restart your computer, in case a file is still in use.\n` +
-        `  3. Reinstall LUCID from the website — your instances and worlds are kept.\n\n` +
+        `  3. Reinstall Amethyst from the website — your instances and worlds are kept.\n\n` +
         `The full details are in:\n${join(defaultDataRoot(), 'logs')}\n\n` +
         `Technical detail: ${err.message}`,
     );

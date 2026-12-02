@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 import static dev.snowballclient.gametest.ClientSteps.*;
 
 /**
- * Watches every frame through the screen changes Snowball takes part in - its menus, Minecraft's
+ * Watches every frame through the screen changes Amethyst takes part in - its menus, Minecraft's
  * menus with the glass look, the loading screen during a reload, a new menu colour, a resize - and
  * fails if any single frame flashes. Screenshots are kept, so a failure can be looked at.
  */
@@ -34,7 +34,7 @@ public final class SnowballFlickerGameTest implements FabricClientGameTest {
 		}
 		List<String> flashes = new ArrayList<>();
 		// The test before this one may leave Minecraft's own title screen up; opening the title again
-		// brings Snowball's back, the same way the game does after leaving a world.
+		// brings Amethyst's back, the same way the game does after leaving a world.
 		context.setScreen(TitleScreen::new);
 		context.waitFor(mc -> title(mc) != null, 400);
 		context.getInput().resizeWindow(1280, 720);

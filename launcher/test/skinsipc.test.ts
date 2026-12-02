@@ -83,7 +83,7 @@ describe('the Skins page handlers', () => {
   it('list the library with each picture as a data URL, and the account skins are changed for', async () => {
     const { call, skins } = setup();
     const added = await skins.library.add(skinPng(), { name: 'Mine', source: 'file' });
-    const library = await call<Snowball.SkinLibrary>('skins:list');
+    const library = await call<Amethyst.SkinLibrary>('skins:list');
     expect(library.skins).toHaveLength(1);
     expect(library.skins[0]).toMatchObject({ id: added.id, name: 'Mine', variant: 'classic', favourite: false, texture: null });
     expect(library.skins[0].image).toBe(`data:image/png;base64,${skinPng().toString('base64')}`);
@@ -99,9 +99,9 @@ describe('the Skins page handlers', () => {
     const { call, skins } = setup();
     const { id } = await skins.library.add(skinPng(), { name: 'Mine', source: 'file' });
 
-    expect((await call<Snowball.SkinLibrary>('skins:rename', id, '  Winter coat ')).skins[0].name).toBe('Winter coat');
-    expect((await call<Snowball.SkinLibrary>('skins:set-favourite', id, true)).skins[0].favourite).toBe(true);
-    expect((await call<Snowball.SkinLibrary>('skins:set-variant', id, 'slim')).skins[0].variant).toBe('slim');
+    expect((await call<Amethyst.SkinLibrary>('skins:rename', id, '  Winter coat ')).skins[0].name).toBe('Winter coat');
+    expect((await call<Amethyst.SkinLibrary>('skins:set-favourite', id, true)).skins[0].favourite).toBe(true);
+    expect((await call<Amethyst.SkinLibrary>('skins:set-variant', id, 'slim')).skins[0].variant).toBe('slim');
 
     for (const bad of ['../../accounts', 'ABCDEF123456', 42, null]) await expect(call('skins:delete', bad)).rejects.toThrow(/Invalid skin id/);
     await expect(call('skins:rename', id, '')).rejects.toThrow('Skin names are 1 to 32 characters.');
@@ -110,7 +110,7 @@ describe('the Skins page handlers', () => {
     await expect(call('skins:set-variant', id, 'wide')).rejects.toThrow('Invalid arm model');
     await expect(call('skins:rename', 'abcdef123456', 'Nobody')).rejects.toThrow('That skin is no longer in your library.');
 
-    expect((await call<Snowball.SkinLibrary>('skins:delete', id)).skins).toEqual([]);
+    expect((await call<Amethyst.SkinLibrary>('skins:delete', id)).skins).toEqual([]);
   });
 
   it('add from a file the player picks in the dialog, never a path the page names', async () => {
@@ -122,7 +122,7 @@ describe('the Skins page handlers', () => {
     expect(await call('skins:import-file', '/etc/passwd')).toBeNull();
 
     electron.dialog = { canceled: false, filePaths: [picked] };
-    const result = await call<Snowball.SkinAdded>('skins:import-file', '/etc/passwd');
+    const result = await call<Amethyst.SkinAdded>('skins:import-file', '/etc/passwd');
     expect(result.existed).toBe(false);
     expect(result.library.skins.find((s) => s.id === result.id)).toMatchObject({ name: 'Frost Knight', source: 'file' });
     expect(existsSync(join(skinsDir, `${result.id}.png`))).toBe(true);
@@ -145,7 +145,7 @@ describe('the Skins page handlers', () => {
   it('equip for the chosen Microsoft account and say which skin is worn', async () => {
     const { call, skins, requests } = setup({ mojang: (_url, method) => (method === 'POST' ? json(profile('abc123')) : json({}, 503)) });
     const { id } = await skins.library.add(skinPng(), { name: 'Mine', source: 'file' });
-    const library = await call<Snowball.SkinLibrary>('skins:equip', id);
+    const library = await call<Amethyst.SkinLibrary>('skins:equip', id);
     expect(requests).toEqual([{ url: 'https://api.minecraftservices.com/minecraft/profile/skins', method: 'POST' }]);
     expect(library.equipped).toBe('abc123');
     expect(library.skins[0].texture).toBe('abc123');
@@ -165,7 +165,7 @@ describe('the Skins page handlers', () => {
   it('tell an offline account to sign in, and never ask Mojang for it', async () => {
     const { call, skins, requests } = setup({ accounts: [{ id: 'off', name: 'Steve', type: 'offline' }], mojang: () => json(profile('abc123')) });
     const { id } = await skins.library.add(skinPng(), { name: 'Mine', source: 'file' });
-    expect((await call<Snowball.SkinLibrary>('skins:list')).account).toEqual({ name: 'Steve', canEquip: false });
+    expect((await call<Amethyst.SkinLibrary>('skins:list')).account).toEqual({ name: 'Steve', canEquip: false });
     await expect(call('skins:equip', id)).rejects.toThrow(SKIN_MESSAGES.signIn);
     expect(await call<{ imported: string | null }>('skins:sync')).toMatchObject({ imported: null });
     expect(requests).toEqual([]);
@@ -174,14 +174,14 @@ describe('the Skins page handlers', () => {
   it('with no account at all, keep the library and refuse to equip', async () => {
     const { call, skins } = setup({ accounts: [] });
     const { id } = await skins.library.add(skinPng(), { name: 'Mine', source: 'file' });
-    expect((await call<Snowball.SkinLibrary>('skins:list')).account).toBeNull();
+    expect((await call<Amethyst.SkinLibrary>('skins:list')).account).toBeNull();
     await expect(call('skins:equip', id)).rejects.toThrow(SKIN_MESSAGES.signIn);
   });
 
   it('add the skin the account wears when the page opens', async () => {
     const worn = skinPng(true);
     const { call } = setup({ mojang: (url) => (url.endsWith('/minecraft/profile') ? json(profile('feed01')) : new Response(worn)) });
-    const result = await call<{ library: Snowball.SkinLibrary; imported: string | null }>('skins:sync');
+    const result = await call<{ library: Amethyst.SkinLibrary; imported: string | null }>('skins:sync');
     expect(result.imported).not.toBeNull();
     expect(result.library.equipped).toBe('feed01');
     expect(result.library.skins).toEqual([expect.objectContaining({ id: result.imported, name: "Snowy's skin", source: 'current', texture: 'feed01' })]);

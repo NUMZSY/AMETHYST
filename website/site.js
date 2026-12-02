@@ -1,6 +1,6 @@
 // Shared page behaviour for every page: the header, the phone menu, the screenshot tabs, the Time
 // Changer comparison and the fade-in as sections scroll into view. The menu demo lives in demo.js and
-// the Snowball+ checkout in store.js.
+// the Amethyst+ checkout in store.js.
 (function () {
   'use strict';
 

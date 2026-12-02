@@ -25,4 +25,4 @@ stonecutter {
     }
 }
 
-rootProject.name = "snowball-client"
+rootProject.name = "amethyst-client"
