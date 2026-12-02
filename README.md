@@ -1,284 +1,182 @@
-# LUCID
+# Amethyst Client
 
-LUCID is a derivative version of [Snowball Client](https://github.com/met4a/snowball-client), an
-open-source Minecraft client and launcher. This repository retains the upstream source and its MIT
-license; see `LICENSE` for the original copyright and license terms.
+![Amethyst Client](Amethyst.png)
 
-The launcher and in-game UI are branded LUCID. No Snowball-operated backend, admin account,
-Microsoft app registration or Discord app ID is configured by default. The optional backend source in
-`server/chat-worker/` can be deployed to your own Cloudflare account; see its README. The launcher
-still uses official Microsoft/Minecraft, Mojang, Modrinth and GitHub services for their normal
-functions.
+## A cleaner way to play Minecraft
 
-A Minecraft client and launcher: an instance-based launcher (in the spirit of Prism Launcher) and a
-Fabric client mod with a radial control menu, HUD and quality-of-life modules (in the spirit of
-Lunar Client).
+**Amethyst Client** is an open-source Minecraft client and launcher focused on beautiful interfaces, practical quality-of-life tools, smoother performance, and a calm, customizable experience.
 
-LUCID is a legitimate client-side customisation, accessibility and performance project.
-It contains no ESP, X-ray, combat automation, reach, aim assistance, player tracking or anti-cheat
-bypasses.
+It brings your instances, versions, mods, performance settings, skins, screenshots, and client controls together in one place—without turning Minecraft into a cluttered dashboard or a competitive advantage tool.
 
-```
-snowball-client/
-├── client/        LUCID (Fabric; one source tree built for Minecraft 26.2 and 1.21.11
-│                  with Stonecutter, and client/legacy for Minecraft 1.8.9 on Legacy Fabric,
-│                  sharing the same menus and settings). client/tools publishes the rank badges.
-├── launcher/      Electron + TypeScript launcher (Windows, macOS and Linux packaging)
-├── server/        Optional self-hosted Cloudflare Worker for chat, ranks and bug reports
-├── website/       The public site, published with GitHub Pages
-├── store/         Microsoft Store listing copy
-├── CHANGELOG.md   What changed in each release, written for players
-├── SECURITY.md    Reporting a security problem, and how updates are trusted
-├── brand/         LUCID app icon artwork
-└── README.md
-```
+> Built for customization, accessibility, performance, and everyday play.
 
-## Quick start (what you run)
+## Why Amethyst?
 
-Run the LUCID launcher for your operating system. The client mod is a `.jar` because Fabric can only
-load Java mods; the launcher bundles that jar and installs it into instances for you.
+Amethyst is designed to feel polished from the moment you open the launcher to the moment you join a world:
+
+- **A focused launcher** for managing isolated Minecraft instances
+- **A refined in-game interface** with an amethyst-inspired visual system
+- **Useful tools** for HUD customization, screenshots, skins, storage, chat, and navigation
+- **Performance profiles** that make it easier to choose between visual quality and frame rate
+- **Cross-version support** for modern and legacy Minecraft installations
+- **Transparent behavior** with no combat automation, wall vision, reach changes, aim assistance, or anti-cheat bypasses
+
+Amethyst is a client-side customization project. It is meant to make Minecraft more comfortable and expressive—not to give players an unfair advantage.
+
+## Highlights
+
+### Launcher
+
+- Create, edit, duplicate, and remove isolated instances
+- Select Minecraft versions, loaders, Java runtimes, memory, arguments, and window settings per instance
+- Install and manage Fabric, Quilt, Forge, and NeoForge profiles where supported
+- Browse and install mods from Modrinth with version and loader matching
+- Resolve required dependencies before installation
+- Import Modrinth `.mrpack` files as independent instances
+- Verify downloaded libraries, assets, natives, installers, and client files
+- Detect Java installations and download the runtime requested by Minecraft when needed
+- Capture game output in real time with readable activity updates
+- Detect crashes, crash reports, failed launches, and out-of-memory conditions
+- Keep authentication tokens protected by the operating system keychain
+
+### In-game client
+
+- Amethyst radial menu, opened by **Right Shift** by default
+- Customizable HUD with coordinates, direction, FPS, ping, armor, memory, keystrokes, CPS, and more
+- Fullbright, zoom, freelook, third-person camera, waypoints, potion HUD, and visual controls
+- Screenshot utility, container search, item counters, resource-pack and shader-pack tools
+- Chat improvements including timestamps, repeat stacking, mention highlighting, and quick copy
+- Emote wheel and local cosmetic controls
+- Skin library with previews, favorites, rename, delete, and equip support
+- Config profiles and module profiles for switching setups quickly
+- Liquid-glass, frosted, classic, high-contrast, opacity, scale, accent, and motion settings
+- Performance controls for rendering, particles, background FPS, animation, and memory use
+
+### Performance profiles
+
+Choose a starting point instead of tuning every setting by hand:
+
+- **Balanced** for an everyday mix of quality and performance
+- **FPS Boost** for smoother gameplay on modest hardware
+- **Maximum FPS** for prioritizing frame rate
+- **Visual Quality** for keeping more detail and effects enabled
+
+Profiles only manage files and settings they are responsible for, and existing user settings are treated carefully.
+
+## Supported Minecraft versions
+
+The client currently targets:
+
+- Minecraft **1.8.9**
+- Minecraft **1.21.11**
+- Minecraft **26.2**
+
+The launcher selects the compatible client build for each instance automatically. Minecraft Java Edition and a Microsoft account that owns the game are required for normal online play.
+
+## Getting started
+
+Download the Amethyst launcher for your operating system, create or import an instance, sign in through Microsoft's official login flow, and press **Play**.
+
+For local development, install:
+
+- **Node.js 22 or newer** and npm for the launcher
+- **JDK 21 or newer** for the client build
+- A desktop environment for running Minecraft and the graphical launcher
+
+### Build the launcher
 
 ```bash
 cd launcher
 npm install
-npm run dist             # Windows installer/portable packages
-npm run dist:linux       # Linux AppImage and Debian packages (x64)
+npm run dist
 ```
 
-Output (Windows):
+Linux packages can be produced with:
 
-- `launcher/release/LUCID-<version>-setup.exe` - installer
-- `launcher/release/LUCID-<version>-portable.exe` - single-file portable build
+```bash
+cd launcher
+npm run dist:linux
+```
 
-Output (Linux x64):
+Build output is written to `launcher/release/`. Linux builds include AppImage and Debian packages; Windows builds include installer, portable, and archive targets according to the local build configuration.
 
-- `launcher/release/LUCID-<version>-linux-x86_64.AppImage` - portable AppImage
-- `launcher/release/LUCID-<version>-linux-amd64.deb` - Debian/Ubuntu package
-
-The headless Linux CI artifact is a preview: it compiles the client but skips its actual Minecraft
-startup/gameplay test. Run `npm run dist:linux` on a desktop with a working display to include that
-test before treating a build as release-ready.
-
-Then `npm run verify:signature`, which prints the Authenticode status of everything in
-`release/` and refuses anything signed badly or by an unexpected publisher. Snowball has no
-certificate yet, so local builds report NotSigned - set `SNOWBALL_ALLOW_UNSIGNED=1` for those.
-
-## Requirements
-
-| Part | Needs |
-| --- | --- |
-| Client mod | JDK 21+ to run Gradle. Java 25 for compiling is downloaded automatically by the Gradle toolchain. |
-| Launcher | Node.js 22+ and npm. |
-| Playing | A Microsoft account that owns Minecraft: Java Edition (see *Accounts*). The launcher downloads the Java runtime Minecraft requests if none is installed. |
-
-## Client mod (`client/`)
+### Build the Minecraft client
 
 ```bash
 cd client
-./gradlew build buildAndCollect      # every Minecraft version: compile + unit tests + jars in build/libs/launcher/
-./gradlew :26.2:test                 # unit tests for one version
-./gradlew :1.21.11:runClient         # start Minecraft 1.21.11 with the client (development)
-./gradlew :26.2:runClientGameTest    # automated in-game UI test (opens a game window)
+./gradlew build buildAndCollect
 ```
 
-- Jars: `client/build/libs/launcher/snowball-client-<version>+<minecraft>.jar`, one per Minecraft version
-- Versions are listed in `settings.gradle.kts` with per-version dependencies in `stonecutter.properties.toml`.
-  `src/` is 26.2 code (keep 26.2 as the active version). Differences for older versions are either plain
-  renames in `stonecutter.gradle.kts` or `//? if >=26.1 { ... //?} else { /*...*/ //?}` blocks in the code.
-- In-game test screenshots: `client/build/run/clientGameTest/screenshots/`
+Client jars are collected under `client/build/libs/launcher/`.
 
-The in-game test creates a world, opens the menu at 1280x720, 1920x1080, 2560x1440 and 3840x2160,
-selects every category with the mouse, toggles a module with mouse and keyboard, checks that the
-mouse is re-captured on close and that `modules.json` persisted the change.
+Useful development commands include:
 
-### Using the client
+```bash
+./gradlew :1.21.11:runClient
+./gradlew :26.2:runClientGameTest
+```
 
-- **Right Shift** opens the radial menu (rebind it in Controls under *LUCID*).
-- Click a segment (or use Left/Right/Tab) to pick a category; the panel on the right lists its modules.
-- Every row shows the module name and a short description. Start typing to search all modules;
-  Esc clears the search.
-- Click a row or press Enter/Space to toggle. The ⋮ button or right-click opens module settings
-  (keybind, sliders, choices, colours, reset). Rows with › open a screen.
-- Esc or the menu key closes the menu.
-
-| Category | Modules |
-| --- | --- |
-| CLIENT | Client HUD, Custom Crosshair, FPS Counter, Ping Counter, Coordinates, Direction HUD, Speed, Combo Counter, Reach Display, Memory Usage, Pack Display, Armor HUD, Menu & Accessibility (look: liquid glass, frosted or classic), 3D Menus (windows standing in the world, or leaning screens), Skins (skin changer), Cosmetics (local capes; community cape studio requires a server) |
-| FPS BOOST | Boost (preset cards: Max FPS, Balanced, Quality, Off), Smart Culling (skips entities and block entities walls hide). Under Advanced: Faster Rendering (Sodium), Faster Game Logic (Lithium), Lower Memory Use (FerriteCore), Skip Hidden Mobs (Entity Culling), Faster HUD (ImmediatelyFast), Animation Optimization, Background FPS Limit, Particle Limiter, Performance Advisor |
-| RENDER | Boost, Fullbright, Zoom, Freelook, Third-Person Camera, Time Changer, Hit Colour, Crystal Glow, Block Outline, No Hurt Shake, Low Fire, FOV Settings, Render Distance, Entity Distance, Weather Effects, Potion HUD |
-| MISC | Chat Upgrades (stack repeats, mention highlight, right-click copy, timestamps), Emotes (wheel on B), Spotify (now playing, no sign-in), Nick Hider, Screenshot Utility, Notifications, Time Display, Server Information, Session Timer |
-| QOL | Keystrokes, Toggle Sprint, Zoom (with zoom level readout), Freelook, Snaplook, Third-Person Camera, Waypoints, CPS Counter, Coordinates |
-| STORAGE | Screenshots, Config Profiles, Mod Profiles, Resource Packs, Shader Packs, Container Preview, Container Search, Item Counter |
-
-Modules are discovered from `ModuleManager`: register a new module in `ModuleRegistry` and it appears
-in its category (use `alsoIn(...)` to list it in more than one, `markAdvanced()` to put it under the
-category's Advanced row).
-
-Boost remembers your video settings, applies the chosen preset and asks the launcher for the matching
-performance profile; switching it off restores your settings. The optimisation mod rows reflect
-separately installed mods. Mods cannot be loaded or unloaded while the game runs, so their toggles are
-written to `config/snowballclient/mod-requests.json` and applied by the launcher on the next launch
-(the row shows RESTART until then, or MISSING when the mod is not installed).
-
-All features are client-side and visual or informational only: no ESP, X-ray, reach changes, aim
-assist or auto clicking. Reach Display and Combo Counter only report the player's own hits.
-
-### Client configuration
-
-`<instance>/minecraft/config/snowballclient/`:
-
-| File | Contents |
-| --- | --- |
-| `client.json` | last category, menu options |
-| `modules.json` | enabled state and settings per module |
-| `keybinds.json` | module keybinds (the menu key is stored in `options.txt`) |
-| `gui.json` | theme: opacity, accent colours, scale, animation speed, high contrast |
-| `waypoints.json` | waypoints per world/server |
-| `profiles/*.json` | saved module setups |
-| `mod-requests.json` | mod toggles and performance profile requested from inside the game |
-
-Every file has a `schemaVersion` and migrations. An unreadable file is renamed to
-`<name>.corrupt-<time>.json` and defaults are used, so a broken config never crashes the game.
-
-## Launcher (`launcher/`)
+### Validate changes
 
 ```bash
 cd launcher
-npm install
-npm test             # unit tests (Vitest)
-npm run typecheck    # main + renderer
-npm start            # build and run the launcher in development
-npm run build:client # build the client mod jar that gets bundled
-npm run dist         # client mod + launcher -> launcher/release/*.exe
+npm run typecheck
+npm test
 ```
 
-Development reads the client jars from `client/build/libs/launcher/`; packaged builds include them in
-`resources/client/`. The launcher picks the build whose Minecraft range matches each instance.
+The project uses automated tests for launcher behavior, client systems, configuration migration, dependency handling, process supervision, and UI flows. Run the relevant checks before opening a pull request.
 
-Installer artwork (sidebar, header, icon) lives in `launcher/build-resources/installer/` and is
-regenerated with `npx electron scripts/installer-art.cjs`; page text is in `installer.nsh`.
+## Project layout
 
-### Data folder
-
-`%APPDATA%\SnowballClientLauncher` (Windows), `~/Library/Application Support/SnowballClientLauncher`
-(macOS), `~/.local/share/snowball-client-launcher` (Linux). Override with `SNOWBALLCLIENT_LAUNCHER_HOME`.
-
-```
-instances/<name>/instance.json      version, loader, Java, memory, arguments, window, profiles
-instances/<name>/minecraft/          isolated game directory: mods, config, saves, resourcepacks,
-                                     shaderpacks, screenshots, logs
-versions/ libraries/ assets/         shared, checksum-verified game files
-runtimes/                            Java runtimes downloaded from Mojang
-skins/skins.json, skins/<id>.png     the skin library, shared with the game (design/skins.md)
-logs/launcher-YYYY-MM-DD.log         structured JSON logs (tokens redacted)
-settings.json accounts.json
+```text
+client/       Fabric client source, shared UI, modules, tests, and version builds
+launcher/     Electron + TypeScript launcher and packaging configuration
+server/       Optional self-hosted Cloudflare Worker components
+website/      Public project website and release pages
+brand/        Amethyst visual assets
+store/        Store listing copy
+README.md     Project documentation
 ```
 
-### Features
+## Design principles
 
-- Instances with their own Minecraft version, loader, Java, memory, JVM/game arguments, window size,
-  mods and folders. Create, edit, duplicate, delete.
-- Minecraft versions from Mojang's manifest; inheritance merge for loader profiles; libraries,
-  natives and assets with SHA-1 verification, retries, `.part` staging and clear errors.
-- Mod loaders behind `IModLoader`: Fabric and Quilt (official meta profiles), Forge and NeoForge
-  (official installers, verified against the Maven `.sha1`, run headless).
-- Java detection (JAVA_HOME, PATH, common vendor folders), per-instance selection with version
-  validation, automatic Mojang runtime download, safe memory recommendations.
-- Mod manager: install, remove, enable/disable (renames the jar, never modifies it), duplicate,
-  loader, Minecraft-version and rendering-conflict detection (e.g. Sodium + OptiFine).
-- Missing dependencies: required mods from `fabric.mod.json`, `quilt.mod.json` and `mods.toml` are
-  checked against installed mods, their `provides` and bundled jar-in-jar mods, and shown as
-  "Iris Shaders needs Sodium to run." with a one-click install for well-known mods.
-- Mod browser (BROWSE page) on Modrinth's public API: search with sorting and version/loader
-  filters, one-click installs that pick the file for the instance's exact Minecraft version and
-  loader, required dependencies resolved before anything downloads, and updates from the MODS page.
-  Installed mods are recognised by SHA-1, so hand-added and profile-installed mods count too.
-- Import a Modrinth `.mrpack` as a separate instance. LUCID keeps its Minecraft/loader versions,
-  checks downloaded files against the pack's hashes, applies `overrides` and `client-overrides`, and
-  skips optional and server-only files. Press Play to finish downloading Minecraft itself.
-- Skin changer (SKINS page): saved skins with a turning 3D preview, added by a player's name, an
-  https link or a PNG file, Classic/Slim arms (detected from the picture), favourites, rename and
-  delete, and Equip through Mojang's API for the signed-in Microsoft account. The skin you are wearing
-  is added when the page opens, so changing skin never loses it. The library lives in
-  `<data folder>/skins/` and is passed to the game as `-Dlucid.skinsDir`, so the in-game Skins panel
-  shows the same skins; PNGs dropped into that folder are added too. Format and rules: `design/skins.md`.
-- New Fabric instances get the newest Fabric API for their exact Minecraft version once; if it cannot
-  be installed yet it is retried on launch, and removing it afterwards is respected.
-- LUCID is part of the launcher, not a mod in the instance (`src/core/snowball/`), the way
-  Lunar and Feather work. The launcher keeps a SHA-1 verified copy of each client build in
-  `<data folder>/client/` and loads it into the game with Fabric Loader's `-Dfabric.addMods=...`, so it
-  never appears in the mods folder or mod list and can't be deleted or turned off there. Every instance
-  with a matching build gets it automatically, with Fabric API, when it is created; before each launch
-  the copy is verified and restored if it is missing or damaged, and old copies found in a mods folder
-  are renamed to `.duplicate` (or `.unsupported` on versions without a build) so the client never loads
-  twice. In a Snowball instance (`.snowball/core.json`), Fabric API can be updated but `ModManager` and
-  performance profiles refuse to remove or turn it off. Client builds are found by reading each jar's
-  `fabric.mod.json` in `resources/client/` (development: `client/build/libs/`), so a build for another
-  Minecraft version is supported by adding its jar.
-- Readable output: the Home page shows an Activity timeline (`[Snowball] Starting Minecraft...`,
-  `Loading 56 mods`, `Joined the world`, crash and out-of-memory explanations) next to the technical
-  log, which reassembles Minecraft's Log4j XML console output into normal log lines.
-- Performance profiles (Balanced, FPS Boost, Maximum FPS, Visual Quality) that install compatible
-  Sodium-based stacks from Modrinth and only ever remove files they installed.
-- Launching in the background with live log capture, crash detection (exit code, crash reports,
-  crash markers), duplicate-launch prevention and process-tree stop.
+Amethyst follows a few simple principles:
 
-### Accounts
+1. **Useful over noisy.** Every control should help the player understand or enjoy the game.
+2. **Beautiful but readable.** The purple crystal identity supports the interface rather than overwhelming it.
+3. **Safe by default.** Account secrets stay protected, downloads are validated, and logs redact tokens.
+4. **Respect the game.** Amethyst does not include combat automation, ESP, X-ray, reach modification, aim assistance, player tracking, or anti-cheat bypasses.
+5. **Preserve player data.** Instance folders, worlds, screenshots, settings, profiles, and skins should remain portable and recoverable.
+6. **Keep compatibility practical.** Internal identifiers that exist for migrations or existing installations are preserved where changing them would damage user data or builds.
 
-"Sign in with Microsoft" opens Microsoft's own login window, where the player enters their email and
-password. The launcher never sees the password: it only receives a login code (OAuth authorization
-code with PKCE), then signs in to Xbox Live, XSTS and Minecraft services.
+## Security and privacy
 
-Microsoft only allows this for launchers registered with Microsoft and approved by Mojang, so the
-build needs an **Azure application (client) ID**:
+- Microsoft authentication uses the official login flow with authorization-code PKCE.
+- Passwords are entered into Microsoft's login surface rather than the launcher.
+- Refresh tokens are encrypted with the operating system keychain when available.
+- Access tokens remain in memory and are redacted from logs.
+- Downloads use HTTPS and are checked against expected metadata and checksums where available.
+- The launcher renderer uses context isolation, sandboxing, a restrictive content policy, and a limited IPC bridge.
+- Optional community services are not required for ordinary local Minecraft play.
 
-1. portal.azure.com > App registrations > New registration > "Personal Microsoft accounts only".
-2. Add a redirect URI of type "Mobile and desktop applications":
-   `https://login.microsoftonline.com/common/oauth2/nativeclient`
-3. Request Minecraft API access for that app through Mojang's app review form (aka.ms/mce-reviewappid).
-4. LUCID ships no Microsoft client ID. Enter your own registered and approved ID in Settings > Accounts,
-   or set `"microsoftClientId"` in `launcher/app-config.json` before building to supply it as a default.
+If you discover a security issue, please follow the private reporting instructions in [`SECURITY.md`](SECURITY.md) rather than opening a public issue with exploit details.
 
-Discord Rich Presence is disabled by default too. To use it, set your own Discord application ID in
-`launcher/app-config.json` before building; add an application asset named `lucid` if you want the
-client icon to appear in the activity.
+## Contributing
 
-Refresh tokens are encrypted with the operating system keychain (Electron `safeStorage`) and never
-written in plain text; access tokens stay in memory. Offline profiles (for singleplayer/LAN) can only
-be added after a Microsoft account.
+Contributions are welcome. Good first contributions include documentation improvements, accessibility fixes, UI polish, test coverage, performance investigations, and compatibility fixes.
 
-## Community features (off in the current build)
+Before submitting a change:
 
-This version is intentionally usable without a LUCID server. Launcher chat, admin tools, player
-lookup, online counts and bug reports are hidden. In-game player presence, rank badges, community
-capes, name colours and the cape studio are also off. Normal Minecraft play, local skins and bundled
-local capes still work.
+1. Explain the player problem the change solves.
+2. Keep the scope focused and avoid replacing working systems unnecessarily.
+3. Test the affected launcher or Minecraft version paths.
+4. Include screenshots or a short recording for visible UI changes when practical.
+5. Confirm that no credentials, private endpoints, or generated local data are included.
 
-The launcher has no community-server URL configured, so these features do not make requests to a
-LUCID or Snowball server. To add community features later, deploy the Worker described in
-[`server/chat-worker/README.md`](server/chat-worker/README.md), set its URL in
-`launcher/app-config.json`, then rebuild. The Worker owner UUID belongs in a Cloudflare secret, not
-in the source code.
+Please preserve the project's compatibility behavior when working on stored data, instance layouts, configuration migrations, or version-specific code.
 
-## Security notes
+## License
 
-- Downloaded metadata is validated; all paths from metadata and user input go through traversal checks.
-- Only HTTPS downloads; mod downloads are restricted to Modrinth's CDN; installers must match their published checksum.
-- The renderer is sandboxed with context isolation, a strict CSP and a whitelisted IPC bridge.
-- Logs redact access tokens, refresh tokens and authorisation headers.
+Amethyst Client is released under the [MIT License](LICENSE). The launcher includes Monocraft, which is distributed under the SIL Open Font License; see the font license included with the launcher assets.
 
-## Licenses
-
-Snowball Client is MIT licensed. The in-game menu uses Minecraft's own font. The launcher bundles
-Monocraft, a Minecraft-style font under the SIL Open Font License
-(`launcher/src/renderer/assets/fonts/OFL-Monocraft.txt`).
-
-
-## Home-page featured and promotion slots
-
-The launcher Home screen has three owner-configured feature/promotion cards. Edit
-`launcher/src/renderer/home-promotions.ts` to set the card text, optional local banner image, and
-HTTPS click-through URL. Store images under `launcher/src/renderer/assets/promotions/` and refer to
-them with a packaged path such as `assets/promotions/example.webp`. Links are opened in the system
-browser and the main process rejects anything except HTTPS. This is a manual content slot, not an
-ad network; no third-party ad scripts or trackers are loaded.
+Amethyst Client is an independent project and is not affiliated with Mojang Studios or Microsoft.
