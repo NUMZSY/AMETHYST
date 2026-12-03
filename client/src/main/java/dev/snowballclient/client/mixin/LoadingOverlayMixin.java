@@ -42,8 +42,6 @@ public class LoadingOverlayMixin {
 	private long fadeInStart;
 
 	@Unique
-	private final GuiCanvas snowball$canvas = new GuiCanvas();
-	@Unique
 	private final UiTexture snowball$logo = MinecraftTextures.INSTANCE.bundled("textures/gui/logo.png", 320, 320);
 	@Unique
 	private long snowball$firstFrame;
@@ -106,7 +104,9 @@ public class LoadingOverlayMixin {
 		// it on as the load finished would pop the words in a second before the screen fades. So the
 		// first start shows the shard and the bar; a reload while playing (fadeIn) shows the words too.
 		boolean textReady = minecraft.font != null && fadeIn;
-		LoadingArt.draw(snowball$canvas.wrap(graphics), currentProgress, alpha, theme,
+		// Some early-loading paths construct the overlay without running the mixin field initializer.
+		// Create the wrapper for this frame so the loading screen cannot dereference a null canvas.
+		LoadingArt.draw(new GuiCanvas().wrap(graphics), currentProgress, alpha, theme,
 				(now - snowball$firstFrame) / 1000.0F, textReady, snowball$logo);
 	}
 }
